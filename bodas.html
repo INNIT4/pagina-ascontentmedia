@@ -77,323 +77,125 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@300;400;500&display=swap"
-    onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@300;400;500&display=swap">
-  </noscript>
-  <link rel="stylesheet" href="/css/style.css">
-
-  <style>
-    .event-hero {
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 140px 32px 100px;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(184,150,62,0.07) 0%, transparent 70%),
-        var(--black);
-      position: relative;
-    }
-    .event-hero__inner { max-width: 760px; margin: 0 auto; }
-    .event-hero__tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 0.42em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 28px;
-    }
-    .event-hero__title {
-      font-family: var(--serif);
-      font-size: clamp(3rem, 7vw, 6rem);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 28px;
-    }
-    .event-hero__title em { font-style: italic; color: var(--gold-lt); }
-    .event-hero__sub {
-      font-size: 1rem;
-      color: var(--white-60);
-      line-height: 1.75;
-      margin-bottom: 52px;
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .event-hero__location {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(244,239,233,0.45);
-      margin-top: 40px;
-    }
-    .event-section {
-      padding: 100px 0;
-      background: var(--black);
-    }
-    .event-section--alt {
-      background: linear-gradient(180deg, var(--black) 0%, #0e0c08 50%, var(--black) 100%);
-    }
-    .event-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 60px;
-    }
-    .event-card {
-      padding: 36px 28px;
-      border: 1px solid var(--white-08);
-      border-radius: 4px;
-    }
-    .event-card__num {
-      font-family: var(--serif);
-      font-size: 2.5rem;
-      color: var(--gold);
-      opacity: 0.4;
-      line-height: 1;
-      margin-bottom: 16px;
-    }
-    .event-card h3 {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 300;
-      margin-bottom: 12px;
-    }
-    .event-card p {
-      font-size: 0.88rem;
-      color: var(--white-60);
-      line-height: 1.75;
-    }
-    .event-cta {
-      padding: 100px 0;
-      text-align: center;
-      background:
-        radial-gradient(ellipse 85% 65% at 50% 50%, #1e1408 0%, #0e0c08 50%, var(--black) 100%);
-    }
-    .event-cta__title {
-      font-family: var(--serif);
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      font-weight: 300;
-      margin-bottom: 20px;
-    }
-    .event-cta__title em { font-style: italic; color: var(--gold-lt); }
-    .event-cta__sub {
-      font-size: 0.93rem;
-      color: var(--white-60);
-      margin-bottom: 40px;
-    }
-    .event-cta__btns {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    @media (max-width: 720px) {
-      .event-grid { grid-template-columns: 1fr; }
-    }
-    .event-hero__btns {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .event-section__text {
-      text-align: center;
-      color: var(--white-60);
-      max-width: 600px;
-      margin: 32px auto 0;
-      font-size: 0.95rem;
-      line-height: 1.8;
-    }
-    @media (max-width: 480px) {
-      .event-hero__btns {
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-      }
-      .event-hero__btns .btn {
-        width: 100%;
-        justify-content: center;
-      }
-      .event-cta__btns {
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-      }
-      .event-cta__btns .btn {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home/styles.css">
+  <link rel="stylesheet" href="/css/home/sections.css?v=2">
+  <link rel="stylesheet" href="/css/home/visor.css">
+  <link rel="stylesheet" href="/css/home/evento.css">
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="grain"></div>
-  <nav class="nav" id="nav">
-    <a href="/" class="nav__logo" style="text-decoration:none">
-      <span class="nav__logo-as">AS</span>
-      <span class="nav__logo-sub">CONTENT MEDIA</span>
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="/" aria-label="AS Content Media, ir al inicio"><span class="mark"><img src="/logo/logo.jpeg" alt="" width="500" height="500"></span><span class="brand__name" aria-hidden="true">AS Content Media</span></a>
+    <nav class="nav__links" id="menu" aria-label="Secciones">
+      <a href="/#portafolio">Portafolio</a>
+      <a href="/#paquetes">Paquetes</a>
+      <a href="/#ana-sofia">Ana Sofía</a>
+      <a href="/#preguntas">Preguntas</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--quiet nav__wa" aria-label="Escribir por WhatsApp" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span class="nav__wa-label">WhatsApp</span>
     </a>
-    <ul class="nav__links" style="margin-left:auto">
-      <li><a href="/#portafolio" class="nav__link">Portafolio</a></li>
-      <li><a href="/#nosotros" class="nav__link">Nosotros</a></li>
-      <li><a href="/#contacto" class="nav__link">Contacto</a></li>
-    </ul>
-    <button class="nav__burger" id="navBurger" aria-label="Menú">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="/" class="mobile-link">Inicio</a></li>
-      <li><a href="/#portafolio" class="mobile-link">Portafolio</a></li>
-      <li><a href="/#nosotros" class="mobile-link">Nosotros</a></li>
-      <li><a href="/#contacto" class="mobile-link">Contacto</a></li>
-    </ul>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
+</header>
 
-  <section class="event-hero">
-    <div class="event-hero__inner">
-      <span class="event-hero__tag">Fotografía de bodas</span>
-      <h1 class="event-hero__title">Tu boda,<br><em>contada para siempre</em></h1>
-      <p class="event-hero__sub">Fotografía editorial y video cinematográfico para parejas que quieren recordar cada detalle, cada emoción y cada instante de su día más especial.</p>
-      <div class="event-hero__btns">
-        <a href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20mi%20boda" class="btn btn--white btn--lg" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-          Cotizar mi boda
-        </a>
-        <a href="/#portafolio" class="btn btn--ghost btn--lg">Ver portafolio</a>
+<main id="main">
+
+<section class="hero hero--evento" aria-labelledby="hero-title">
+  <div class="container grid hero__grid">
+    <div class="hero__text">
+      <span class="tag">Fotografía de bodas</span>
+      <h1 id="hero-title">Tu boda,<br><em>contada para siempre</em></h1>
+      <p class="lead">Fotografía editorial y video cinematográfico para parejas que quieren recordar cada detalle, cada emoción y cada instante de su día más especial.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20mi%20boda" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Cotizar mi boda</a>
+        <a class="link" href="#portafolio">Ver fotos</a>
       </div>
-      <div class="event-hero__location">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="13" height="13"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Huatabampo · Navojoa · Cd. Obregón · Álamos · San Carlos · Todo Sonora
-      </div>
+      <p class="hero__place">Huatabampo · Navojoa · Cd. Obregón · Álamos · San Carlos · Todo Sonora</p>
     </div>
-  </section>
+    <figure class="hero__photo">
+      <div class="frame"><img src="/img/home/bodas-01.jpg" width="1320" height="855" fetchpriority="high" style="object-position: 40% 40%" alt="Novios abrazados frente al mar al atardecer; ella lo mira sonriendo."></div>
+    </figure>
+  </div>
+</section>
 
-  <section class="event-section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Lo que incluye</span>
-        <h2 class="section-title">Cobertura <em>completa</em></h2>
-      </div>
-      <div class="event-grid">
-        <div class="event-card">
-          <div class="event-card__num">01</div>
-          <h3>Fotografía Editorial</h3>
-          <p>Cobertura completa desde la preparación hasta el baile. Fotos editadas con estilo cinematográfico entregadas en galería digital de alta resolución.</p>
-        </div>
-        <div class="event-card">
-          <div class="event-card__num">02</div>
-          <h3>Video Cinematográfico</h3>
-          <p>Highlight film de tu boda con música, color y ritmo personalizados. Un video que cuenta la historia de tu día como una película.</p>
-        </div>
-        <div class="event-card">
-          <div class="event-card__num">03</div>
-          <h3>Reel para Redes</h3>
-          <p>Reel dinámico optimizado para Instagram y TikTok. El recuerdo perfecto para compartir con familia y amigos el mismo día.</p>
-        </div>
-      </div>
+<section class="ev-gallery" id="portafolio" aria-labelledby="g-title">
+  <div class="container ev-gallery__head">
+    <h2 id="g-title">Fotos de bodas</h2>
+    <div class="rail-nav">
+      <button type="button" class="btn btn--quiet" data-rail="-1">Anterior</button>
+      <button type="button" class="btn btn--quiet" data-rail="1">Siguiente</button>
     </div>
-  </section>
+  </div>
+  <ul class="rail" tabindex="0" aria-label="Fotos de bodas" data-event="bodas"></ul>
+</section>
 
-  <section class="event-section event-section--alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Destinos</span>
-        <h2 class="section-title">Bodas en <em>todo Sonora</em></h2>
-      </div>
-      <p class="event-section__text">
-        Estamos basados en <strong>Huatabampo</strong> y cubrimos toda la geografía de Sonora — bodas íntimas en <strong>Navojoa</strong> y <strong>Ciudad Obregón</strong>, celebraciones coloniales en el pueblo mágico de <strong>Álamos</strong>, bodas en la playa en <strong>San Carlos</strong> y <strong>Guaymas</strong>, y eventos en <strong>Hermosillo</strong> y más. El costo de traslado fuera del municipio de Huatabampo se cotiza según la distancia.
-      </p>
+<section class="ev-section" aria-labelledby="s0">
+  <div class="container">
+    <div class="ev-head"><span class="ev-label">Lo que incluye</span><h2 id="s0">Cobertura <em>completa</em></h2></div>
+      <ol class="ev-cards">
+        <li class="ev-card"><span class="ev-card__num">01</span><h3>Fotografía Editorial</h3><p>Cobertura completa desde la preparación hasta el baile. Fotos editadas con estilo cinematográfico entregadas en galería digital de alta resolución.</p></li>
+        <li class="ev-card"><span class="ev-card__num">02</span><h3>Video Cinematográfico</h3><p>Highlight film de tu boda con música, color y ritmo personalizados. Un video que cuenta la historia de tu día como una película.</p></li>
+        <li class="ev-card"><span class="ev-card__num">03</span><h3>Reel para Redes</h3><p>Reel dinámico optimizado para Instagram y TikTok. El recuerdo perfecto para compartir con familia y amigos el mismo día.</p></li>
+      </ol>
+  </div>
+</section>
+
+<section class="ev-section" aria-labelledby="s1">
+  <div class="container">
+    <div class="ev-head"><span class="ev-label">Destinos</span><h2 id="s1">Bodas en <em>todo Sonora</em></h2></div>
+      <p class="ev-text">Estamos basados en <strong>Huatabampo</strong> y cubrimos toda la geografía de Sonora — bodas íntimas en <strong>Navojoa</strong> y <strong>Ciudad Obregón</strong>, celebraciones coloniales en el pueblo mágico de <strong>Álamos</strong>, bodas en la playa en <strong>San Carlos</strong> y <strong>Guaymas</strong>, y eventos en <strong>Hermosillo</strong> y más. El costo de traslado fuera del municipio de Huatabampo se cotiza según la distancia.</p>
+  </div>
+</section>
+
+<section class="ev-section" aria-labelledby="s2">
+  <div class="container">
+    <div class="ev-head"><span class="ev-label">Cómo trabajamos</span><h2 id="s2">El proceso <em>paso a paso</em></h2></div>
+      <ol class="ev-cards">
+        <li class="ev-card"><span class="ev-card__num">01</span><h3>Reserva tu fecha</h3><p>Escríbenos por WhatsApp con la fecha y ciudad de tu boda. Revisamos disponibilidad y te enviamos una cotización sin compromiso ese mismo día. Para bodas, recomendamos reservar con 2 a 3 meses de anticipación.</p></li>
+        <li class="ev-card"><span class="ev-card__num">02</span><h3>El día de tu boda</h3><p>Llegamos puntual, cubrimos desde la preparación de los novios hasta el baile final. Trabajamos de manera discreta y cercana — siempre presentes en los momentos importantes, sin interrumpir la magia del día.</p></li>
+        <li class="ev-card"><span class="ev-card__num">03</span><h3>Recibe tus recuerdos</h3><p>Fotos editadas en 2 a 3 semanas, video y reel en 3 a 4 semanas. Todo entregado en galería digital privada, accesible desde cualquier dispositivo, lista para descargar y compartir con familia y amigos.</p></li>
+      </ol>
+      <p class="ev-text">¿También buscas fotografía para otros momentos especiales? Cubrimos <a href="/baby-shower" class="link">baby showers</a>, <a href="/quincea%C3%B1eras" class="link">quinceañeras</a> y <a href="/bautizos" class="link">bautizos</a> en todo Sonora.</p>
+  </div>
+</section>
+
+<section class="ev-cta" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title">¿Lista para <em>reservar tu fecha</em>?</h2>
+    <p class="lead">Escríbenos por WhatsApp con la fecha y lugar de tu boda — respondemos el mismo día.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20mi%20boda" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <a class="link" href="/">Conoce más →</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="event-section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Cómo trabajamos</span>
-        <h2 class="section-title">El proceso <em>paso a paso</em></h2>
-      </div>
-      <div class="event-grid">
-        <div class="event-card">
-          <div class="event-card__num">01</div>
-          <h3>Reserva tu fecha</h3>
-          <p>Escríbenos por WhatsApp con la fecha y ciudad de tu boda. Revisamos disponibilidad y te enviamos una cotización sin compromiso ese mismo día. Para bodas, recomendamos reservar con 2 a 3 meses de anticipación.</p>
-        </div>
-        <div class="event-card">
-          <div class="event-card__num">02</div>
-          <h3>El día de tu boda</h3>
-          <p>Llegamos puntual, cubrimos desde la preparación de los novios hasta el baile final. Trabajamos de manera discreta y cercana — siempre presentes en los momentos importantes, sin interrumpir la magia del día.</p>
-        </div>
-        <div class="event-card">
-          <div class="event-card__num">03</div>
-          <h3>Recibe tus recuerdos</h3>
-          <p>Fotos editadas en 2 a 3 semanas, video y reel en 3 a 4 semanas. Todo entregado en galería digital privada, accesible desde cualquier dispositivo, lista para descargar y compartir con familia y amigos.</p>
-        </div>
-      </div>
-      <p style="text-align:center;margin-top:48px;color:var(--white-60);font-size:0.9rem">
-        ¿También buscas fotografía para otros momentos especiales? Cubrimos
-        <a href="/baby-shower" style="color:var(--gold-lt)">baby showers</a>,
-        <a href="/quincea%C3%B1eras" style="color:var(--gold-lt)">quinceañeras</a> y
-        <a href="/bautizos" style="color:var(--gold-lt)">bautizos</a> en todo Sonora.
-      </p>
-    </div>
-  </section>
+</main>
 
-  <section class="event-cta">
-    <div class="container">
-      <h2 class="event-cta__title">¿Lista para <em>reservar tu fecha</em>?</h2>
-      <p class="event-cta__sub">Escríbenos por WhatsApp con la fecha y lugar de tu boda — respondemos el mismo día.</p>
-      <div class="event-cta__btns">
-        <a href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20mi%20boda" class="btn btn--white btn--lg" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-        <a href="/" class="btn btn--ghost btn--lg">Conoce más →</a>
-      </div>
-    </div>
-  </section>
+<footer class="footer">
+  <div class="container footer__in">
+    <span class="mark" aria-hidden="true"><img src="/logo/logo.jpeg" alt="" width="500" height="500" loading="lazy"></span>
+    <p><strong>AS Content Media</strong>, fotografía y video de eventos de Ana Sofía, con base en Huatabampo, Sonora. En Instagram, <a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">@ascontentmedia</a>. Por evento: <a class="link" href="/bodas.html">Bodas</a>, <a class="link" href="/quincea%C3%B1eras.html">Quinceañeras</a>, <a class="link" href="/baby-shower.html">Baby shower</a> y <a class="link" href="/bautizos.html">Bautizos</a>. © 2026 AS Content Media. <a class="link" href="/politica-privacidad.html">Aviso de privacidad</a>. Desarrollado por <a class="link" href="https://ibanidigital.com" target="_blank" rel="noopener">Ibani Digital</a>.</p>
+  </div>
+</footer>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__logo">
-          <span class="footer__as">AS</span>
-          <span class="footer__sub">CONTENT MEDIA</span>
-        </div>
-        <p class="footer__tag">say cheese! &nbsp;&#128247;</p>
-        <p class="footer__copy">&copy; 2026 AS Content Media &nbsp;&middot;&nbsp; Sonora, M&eacute;xico &nbsp;&middot;&nbsp; <a href="/politica-privacidad.html" class="footer__privacy">Política de Privacidad</a></p>
-      </div>
-    </div>
-  </footer>
+<dialog class="visor" id="visor" aria-label="Foto del portafolio en tamaño completo">
+  <figure class="visor__stage"></figure>
+  <p class="visor__count" aria-live="polite"></p>
+  <button type="button" class="visor__btn visor__prev" aria-label="Foto anterior">‹</button>
+  <button type="button" class="visor__btn visor__next" aria-label="Foto siguiente">›</button>
+  <button type="button" class="visor__btn visor__close" aria-label="Cerrar">×</button>
+</dialog>
 
-  <script>
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
-
-    const burger = document.getElementById('navBurger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    burger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      burger.classList.toggle('open', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        burger.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-    });
-  </script>
-
+<script src="/js/home.js?v=2"></script>
+<script type="module" src="/js/home-portafolio.js?v=2"></script>
+<script type="module" src="/js/home-visor.js"></script>
 </body>
 </html>

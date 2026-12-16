@@ -50,8 +50,8 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-rail]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var panel = document.querySelector('#portafolio [role="tabpanel"]:not([hidden])');
-      var rail = panel && panel.querySelector('.rail');
+      // En la home: el riel de la pestaña visible. En las páginas de evento: su único riel.
+      var rail = document.querySelector('#portafolio [role="tabpanel"]:not([hidden]) .rail') || document.querySelector('#portafolio .rail');
       if (rail) rail.scrollBy({ left: Number(btn.dataset.rail) * rail.clientWidth * 0.6, behavior: still ? 'auto' : 'smooth' });
     });
   });

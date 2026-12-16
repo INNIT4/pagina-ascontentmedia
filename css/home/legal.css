@@ -1,0 +1,11 @@
+/* Política de privacidad: texto largo de lectura cómoda */
+.legal { max-width: calc(72ch + 2 * var(--gutter)); padding-block: var(--space-2xl) var(--section-gap-s); }
+.legal h1 { margin-block: var(--space-sm) var(--space-xs); font-size: var(--text-display-s); }
+.legal__date { margin-bottom: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
+.legal h2 { margin-block: var(--space-xl) var(--space-sm); font-size: var(--text-xl); }
+.legal p, .legal li { color: var(--color-ink-2); line-height: 1.65; }
+.legal p + p { margin-top: var(--space-sm); }
+.legal strong { color: var(--color-ink); }
+.legal ul { display: grid; gap: var(--space-xs); margin: var(--space-sm) 0; padding-left: 1.25em; }
+.legal__box { margin-top: var(--space-2xl); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.legal__box h2 { margin-top: 0; }
