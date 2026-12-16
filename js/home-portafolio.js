@@ -26,7 +26,14 @@ function crearMedio(item, titulo) {
   img.alt = `Foto de ${titulo} por AS Content Media`;
   img.loading = 'lazy';
   img.decoding = 'async';
-  return img;
+  // Botón que abre la foto en el visor (js/home-visor.js) en tamaño completo
+  const abrir = document.createElement('button');
+  abrir.type = 'button';
+  abrir.className = 'rail__open';
+  abrir.dataset.full = item.url.includes('res.cloudinary.com') ? item.url.replace('/upload/', '/upload/f_auto,q_auto/') : item.url;
+  abrir.setAttribute('aria-label', `Ver en grande: ${img.alt}`);
+  abrir.appendChild(img);
+  return abrir;
 }
 
 function llenarRiel(riel, items) {
