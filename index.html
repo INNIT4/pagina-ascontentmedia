@@ -39,7 +39,8 @@
   <script>document.documentElement.classList.add('js');</script>
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/home/styles.css">
-  <link rel="stylesheet" href="css/home/sections.css">
+  <link rel="stylesheet" href="css/home/sections.css?v=2">
+  <link rel="stylesheet" href="css/home/visor.css">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -631,7 +632,16 @@
   </div>
 </footer>
 
+<dialog class="visor" id="visor" aria-label="Foto del portafolio en tamaño completo">
+  <figure class="visor__stage"></figure>
+  <p class="visor__count" aria-live="polite"></p>
+  <button type="button" class="visor__btn visor__prev" aria-label="Foto anterior">‹</button>
+  <button type="button" class="visor__btn visor__next" aria-label="Foto siguiente">›</button>
+  <button type="button" class="visor__btn visor__close" aria-label="Cerrar">×</button>
+</dialog>
+
 <script src="js/home.js"></script>
-<script type="module" src="js/home-portafolio.js"></script>
+<script type="module" src="js/home-portafolio.js?v=2"></script>
+<script type="module" src="js/home-visor.js"></script>
 </body>
 </html>
