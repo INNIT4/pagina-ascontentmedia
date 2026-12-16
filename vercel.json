@@ -2,9 +2,9 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "pagina-ascontentmedia.vercel.app" }],
-      "destination": "https://www.ascontentmedia.com/:path*",
+      "destination": "https://www.ascontentmedia.com/$1",
       "permanent": true
     }
   ],
