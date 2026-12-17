@@ -39,8 +39,25 @@ Huatabampo (base), Navojoa, Ciudad Obregón, Álamos, San Carlos, Guaymas, Hermo
 
 ## Páginas principales
 
-- /: Landing principal con servicios, FAQ completo y testimoniales
+- /: Inicio con servicios, paquetes, testimonios y preguntas frecuentes
+- /sobre-mi: Quién es Ana Sofía y cómo trabaja
+- /contacto: Formulario para cotizar; arma el mensaje y lo envía por WhatsApp
+- /blog: Historias de eventos fotografiados por Ana Sofía
+
+## Eventos
+
 - /bodas: Fotografía y video cinematográfico para bodas en Sonora
-- /baby-shower: Fotografía de baby showers en Sonora
 - /quinceañeras: Fotografía y video para XV años y quinceañeras en Sonora
+- /baby-shower: Fotografía de baby showers en Sonora
 - /bautizos: Fotografía para bautizos en Sonora
+- /cumpleanos: Fotografía y video de cumpleaños
+- /bridal-shower: Fotografía de bridal showers
+- /deportes: Fotografía de eventos deportivos
+- /festivales: Fotografía y video de festivales
+
+## Sesiones
+
+- /sesion-xv-anos: Sesión de fotos previa a los XV años
+- /maternidad: Sesión de maternidad
+- /familia: Sesión de familia
+- /parejas: Sesión de pareja y preboda
