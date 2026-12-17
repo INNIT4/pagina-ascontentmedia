@@ -16,12 +16,17 @@ const CLOUDINARY_PRESET = 'anasofia';
 /* ---- Event metadata ---- */
 const eventMeta = {
   bodas:           { title: 'Bodas' },
+  quinceaneras:    { title: 'XV años' },
   'baby-shower':   { title: 'Baby Shower' },
   cumpleanos:      { title: 'Cumpleaños' },
   'bridal-shower': { title: 'Bridal Shower' },
   bautizo:         { title: 'Bautizo' },
   deportes:        { title: 'Deportes' },
   festivales:      { title: 'Festivales' },
+  'sesion-xv':     { title: 'Sesión de XV' },
+  maternidad:      { title: 'Maternidad' },
+  familia:         { title: 'Familia' },
+  parejas:         { title: 'Parejas' },
   eventos:         { title: 'Eventos' },
 };
 

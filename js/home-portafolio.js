@@ -40,7 +40,7 @@ function llenarRiel(riel, items) {
   const titulo = riel.getAttribute('aria-label').replace(/^Fotos de /, '');
   const conUrl = items.filter(i => i.url);
   if (!conUrl.length) {
-    riel.innerHTML = '<li class="rail__empty">Pronto subiremos fotos de este evento.</li>';
+    riel.innerHTML = '<li class="rail__empty">Pronto subiremos fotos aquí.</li>';
     return;
   }
   riel.replaceChildren(...conUrl.map(item => {
