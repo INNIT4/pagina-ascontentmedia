@@ -1,0 +1,32 @@
+/* Promo: la promo activa desde el admin (sitio/promo) o el aviso de que no hay.
+   Las tarjetas de paquete usan .plan de sections.css. */
+.promo { padding-block: var(--space-2xl) var(--section-gap-s); }
+.promo__aviso { color: var(--color-ink-2); }
+[data-promo-caja] > h1 { font-size: var(--text-display-s); }
+[data-promo-caja] > .lead { margin-top: var(--space-md); color: var(--color-ink-2); }
+.promo__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-xl); }
+
+.promo__hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: center; }
+.promo__txt { grid-column: 1 / 7; display: grid; gap: var(--space-md); justify-items: start; }
+.promo__hero:not(:has(.promo__foto)) .promo__txt { grid-column: 1 / 9; }
+.promo__txt h1 { font-size: var(--text-display-s); }
+.promo__txt .lead { color: var(--color-ink-2); }
+.promo__foto { grid-column: 8 / -1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
+.promo__datos { display: grid; gap: var(--space-xs); margin: var(--space-xs) 0 var(--space-sm); }
+.promo__datos div { display: flex; gap: var(--space-md); }
+.promo__datos dt { min-width: 4.5rem; color: var(--color-ink-2); }
+.promo__datos dd { margin: 0; font-weight: 600; }
+
+.promo__paquetes { padding-top: var(--section-gap-s); }
+.promo__paquetes h2 { margin-bottom: var(--space-xl); }
+/* con 1 o 2 paquetes, las tarjetas no se estiran a todo lo ancho; en celular queda el carrusel de sections.css */
+@media (min-width: 60.0625rem) {
+  .promo__paquetes .plans__list[data-n="1"] { grid-template-columns: minmax(0, 26rem); }
+  .promo__paquetes .plans__list[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 26rem)); }
+}
+.plan__name .plan__precio { font-size: var(--text-3xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 60rem) {
+  .promo__txt, .promo__foto, .promo__hero:not(:has(.promo__foto)) .promo__txt { grid-column: 1 / -1; }
+  .promo__foto { aspect-ratio: 3 / 2; }
+}

@@ -1,5 +1,8 @@
 /* Admin: secciones del sitio (Blog) y ajustes de la barra lateral. Usa las variables de admin.css. */
 
+/* .btn-ghost-sm trae display: block, que le ganaba al atributo hidden */
+[hidden] { display: none !important; }
+
 /* La barra ya tiene muchas secciones: que se pueda desplazar si no cabe */
 .sidebar-nav { overflow-y: auto; }
 .nav-titulo {
@@ -30,6 +33,7 @@
 
 /* ---- Formulario ---- */
 .blog-form { display: grid; gap: 22px; max-width: 720px; margin-top: 8px; }
+.blog-form .login-error { text-align: left; }
 .blog-form__titulo { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; }
 .field-label {
   font-size: 0.68rem;
@@ -67,6 +71,10 @@
 .blog-form__botones { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .blog-form__botones .btn-primary { margin-top: 0; }
 .blog-form__botones .btn-danger { flex: 0 0 auto; margin-left: auto; }
+
+/* ---- Promo: un bloque por paquete ---- */
+.promo-paquete { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--border2); }
+.promo-paquete legend { padding: 0 8px; font-family: var(--serif); font-size: 1.2rem; }
 
 @media (max-width: 768px) {
   /* la barra va arriba a todo lo ancho; en fila empujaba el contenido fuera de la pantalla */

@@ -8,6 +8,7 @@ import {
 
 import { subirArchivo, nuevoId } from './admin/cloudinary.js';
 import { abrirBlog } from './admin/blog.js';
+import { abrirPromo } from './admin/promo.js';
 
 /* ---- Event metadata ---- */
 const eventMeta = {
@@ -85,8 +86,8 @@ logoutBtn.addEventListener('click', () => signOut(auth));
 /* =============================================
    SIDEBAR NAV
    ============================================= */
-// Los botones con data-panel (Blog) abren su propio panel; los demás, el portafolio de un evento.
-const abrirPanel = { blog: abrirBlog };
+// Los botones con data-panel (Blog, Promo) abren su propio panel; los demás, el portafolio de un evento.
+const abrirPanel = { blog: abrirBlog, promo: abrirPromo };
 
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
