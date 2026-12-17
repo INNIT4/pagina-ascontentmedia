@@ -39,11 +39,11 @@
   <script>document.documentElement.classList.add('js');</script>
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home/styles.css?v=865dd9a6">
-  <link rel="stylesheet" href="/css/home/nav.css?v=1447e25d">
-  <link rel="stylesheet" href="/css/home/pie.css?v=8dbe851a">
-  <link rel="stylesheet" href="/css/home/ph.css?v=2513da33">
+  <link rel="stylesheet" href="/css/home/nav.css?v=d142a746">
+  <link rel="stylesheet" href="/css/home/pie.css?v=931eba47">
+  <link rel="stylesheet" href="/css/home/ph.css?v=c24e0b8b">
   <link rel="stylesheet" href="/css/home/sections.css?v=5a824373">
-  <link rel="stylesheet" href="/css/home/visor.css?v=3d6bd015">
+  <link rel="stylesheet" href="/css/home/inicio.css?v=bf010841">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -244,7 +244,7 @@
         "name": "¿Cubren Huatabampo, Navojoa y sur de Sonora?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí — estamos basados en Huatabampo y cubrimos todo el sur de Sonora: Navojoa, Ciudad Obregón, Álamos, San Carlos, Guaymas y más. También cubrimos el norte del estado incluyendo Hermosillo. Para eventos fuera del municipio de Huatabampo se considera un costo de traslado según la distancia."
+          "text": "Sí, estamos basados en Huatabampo y cubrimos todo el sur de Sonora: Navojoa, Ciudad Obregón, Álamos, San Carlos, Guaymas y más. También cubrimos el norte del estado incluyendo Hermosillo. Para eventos fuera del municipio de Huatabampo se considera un costo de traslado según la distancia."
         }
       },
       {
@@ -252,7 +252,7 @@
         "name": "¿Cómo se entrega la galería digital?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "La galería digital se entrega a través de un enlace privado accesible desde cualquier dispositivo — celular, tablet o computadora. Puedes ver, descargar y compartir todas tus fotos y videos en alta resolución sin necesidad de instalar ninguna aplicación."
+          "text": "La galería digital se entrega a través de un enlace privado accesible desde cualquier dispositivo: celular, tablet o computadora. Puedes ver, descargar y compartir todas tus fotos y videos en alta resolución sin necesidad de instalar ninguna aplicación."
         }
       },
       {
@@ -276,7 +276,7 @@
         "name": "¿Cuánto cuesta contratar a AS Content Media?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "El precio varía según el tipo de evento, la duración de la cobertura y el paquete elegido. Ofrecemos tres paquetes base — Fotografía, Foto + Video + Reel, y Video + Reel. Escríbenos por WhatsApp con el tipo de evento y la fecha, y te enviamos una cotización personalizada sin compromiso."
+          "text": "El precio varía según el tipo de evento, la duración de la cobertura y el paquete elegido. Ofrecemos tres paquetes base: Fotografía, Foto + Video + Reel, y Video + Reel. Escríbenos por WhatsApp con el tipo de evento y la fecha, y te enviamos una cotización personalizada sin compromiso."
         }
       }
     ]
@@ -338,7 +338,7 @@
     </ul>
     <a class="brand" href="/" aria-label="AS Content Media, ir al inicio">
       <span class="mark"><img src="/logo/logo.jpeg" alt="" width="500" height="500"></span>
-      <span class="brand__txt" aria-hidden="true"><span class="brand__name">AS Content Media</span><span class="brand__sub">Foto y video · Huatabampo</span></span>
+      <span class="brand__txt" aria-hidden="true"><span class="brand__name">AS Content Media</span><span class="brand__sub">Foto y video en Huatabampo</span></span>
     </a>
     <ul class="nav__list nav__list--der" id="menu-der">
       <li><a href="/bodas">Bodas</a></li>
@@ -371,84 +371,69 @@
 
 <main id="main">
 
-<section class="hero" id="inicio" aria-labelledby="hero-title">
-  <div class="container grid hero__grid">
-    <div class="hero__text">
-      <h1 id="hero-title">Fotografía y video de eventos en Huatabampo</h1>
+<section class="portada" aria-labelledby="hero-title">
+  <figure class="portada__foto">
+    <img src="/img/home/bodas-02.jpg" width="1320" height="850" fetchpriority="high" style="object-position: 36% 28%" alt="Novia riéndose a carcajadas mientras el novio la toma de la mano en la playa, al atardecer.">
+  </figure>
+  <div class="container grid portada__texto">
+    <h1 id="hero-title">Fotografía y video de eventos en Huatabampo</h1>
+    <div class="portada__lado">
       <p class="lead">Soy Ana Sofía y retrato bodas y fiestas de familia en Sonora.</p>
       <div class="actions">
         <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">Reserva tu fecha por WhatsApp</a>
-        <a class="link" href="#paquetes">Ver los paquetes</a>
+        <a class="link" href="#servicios">Ver los servicios</a>
       </div>
-      <nav class="hero__index" aria-label="Fotos por tipo de evento">
-        <ul class="index">
-          <li><a href="#portafolio" data-tab="bodas" aria-current="true" data-src="img/home/bodas-02.jpg" data-pos="36% 50%" data-cap="Una boda en la playa, al atardecer." data-alt="Novia riéndose a carcajadas mientras el novio la toma de la mano en la playa, al atardecer."><span class="index__name">Bodas</span></a></li>
-          <li><a href="#portafolio" data-tab="baby-shower" data-src="img/home/baby-shower-02.jpg" data-pos="50% 22%" data-cap="Retrato de baby shower, frente a un muro de piedra." data-alt="Futura mamá con vestido azul rey, las manos sobre el vientre, frente a un muro de piedra."><span class="index__name">Baby shower</span></a></li>
-          <li><a href="#portafolio" data-tab="cumpleanos" data-src="img/home/cumpleanos-05.jpg" data-pos="50% 36%" data-cap="Un cumpleaños: mamá e hijo junto al pastel." data-alt="Mamá e hijo abrazados junto al pastel de cumpleaños."><span class="index__name">Cumpleaños</span></a></li>
-          <li><a href="#portafolio" data-tab="bridal-shower" data-src="img/home/bridal-shower-01.jpg" data-pos="50% 45%" data-cap="Un bridal shower al aire libre, bajo las luces." data-alt="Mesas largas al aire libre bajo series de luces y sombrillas blancas."><span class="index__name">Bridal shower</span></a></li>
-          <li><a href="#portafolio" data-tab="bautizo" data-src="img/home/bautizo-01.jpg" data-pos="50% 40%" data-cap="Un bautizo: una sonrisa en brazos." data-alt="Bebé con vestido blanco y collar de perlas sonriendo en brazos."><span class="index__name">Bautizos</span></a></li>
-          <li><a href="#portafolio" data-tab="deportes" data-src="img/home/deportes-03.jpg" data-pos="50% 42%" data-cap="Béisbol: el bateador espera el lanzamiento." data-alt="Bateador con casco rojo esperando el lanzamiento en un campo de béisbol."><span class="index__name">Deportes</span></a></li>
-          <li><a href="#portafolio" data-tab="festivales" data-src="img/home/festivales-02.jpg" data-pos="50% 55%" data-cap="Un festival de arte, con la iglesia al fondo." data-alt="Pintura en un caballete con una iglesia al fondo, vista desde una carpa."><span class="index__name">Festivales</span></a></li>
-        </ul>
-      </nav>
     </div>
-    <figure class="hero__photo">
-      <div class="frame">
-        <img id="hero-img" src="img/home/bodas-02.jpg" width="1320" height="850" fetchpriority="high" style="object-position: 36% 50%" alt="Novia riéndose a carcajadas mientras el novio la toma de la mano en la playa, al atardecer.">
-      </div>
-      <figcaption class="caption" id="hero-cap" aria-live="polite">Una boda en la playa, al atardecer.</figcaption>
-    </figure>
   </div>
 </section>
 
-<section class="work" id="portafolio" aria-labelledby="work-title">
-  <div class="switch" data-switch="portafolio">
-    <div class="container work__head">
-      <h2 id="work-title">De la boda al béisbol</h2>
-      <div class="work__bar">
-        <div class="tabs" role="tablist" aria-label="Tipo de evento">
-        <button type="button" role="tab" id="t-bodas" data-key="bodas" aria-controls="p-bodas" aria-selected="true">Bodas</button>
-        <button type="button" role="tab" id="t-baby-shower" data-key="baby-shower" aria-controls="p-baby-shower" aria-selected="false" tabindex="-1">Baby shower</button>
-        <button type="button" role="tab" id="t-cumpleanos" data-key="cumpleanos" aria-controls="p-cumpleanos" aria-selected="false" tabindex="-1">Cumpleaños</button>
-        <button type="button" role="tab" id="t-bridal-shower" data-key="bridal-shower" aria-controls="p-bridal-shower" aria-selected="false" tabindex="-1">Bridal shower</button>
-        <button type="button" role="tab" id="t-bautizo" data-key="bautizo" aria-controls="p-bautizo" aria-selected="false" tabindex="-1">Bautizos</button>
-        <button type="button" role="tab" id="t-deportes" data-key="deportes" aria-controls="p-deportes" aria-selected="false" tabindex="-1">Deportes</button>
-        <button type="button" role="tab" id="t-festivales" data-key="festivales" aria-controls="p-festivales" aria-selected="false" tabindex="-1">Festivales</button>
-        </div>
-        <div class="rail-nav">
-          <button type="button" class="btn btn--quiet" data-rail="-1">Anterior</button>
-          <button type="button" class="btn btn--quiet" data-rail="1">Siguiente</button>
-        </div>
+<section class="hola" aria-labelledby="hola-title">
+  <div class="container grid">
+    <div class="hola__foto">
+      <div class="ph ph--retrato" role="img" aria-label="Foto pendiente: Ana Sofía con su cámara, de medio cuerpo, sonriendo, con luz natural (vertical)">
+        <span class="ph__tag">Aquí irá una foto</span>
+        <p class="ph__txt">Ana Sofía con su cámara, de medio cuerpo, sonriendo, con luz natural. Vertical.</p>
       </div>
     </div>
-    <div class="panel" role="tabpanel" id="p-bodas" aria-labelledby="t-bodas">
-      <div class="container"><p class="panel__note"><strong>Bodas</strong> El día más especial, inmortalizado.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de bodas" data-event="bodas"></ul>
+    <div class="hola__texto">
+      <h2 id="hola-title">Hola, soy Ana Sofía</h2>
+      <p>Fotografío y grabo eventos desde Huatabampo, con un enfoque cercano y cinematográfico: foto documental y retratos dirigidos.</p>
+      <p>Mi objetivo es que revivas tu día exactamente como fue: lleno de emoción, de detalle y de vida.</p>
+      <blockquote class="hola__cita"><p>“Las imágenes más poderosas no son las perfectas, sino las honestas.”</p></blockquote>
+      <a class="btn btn--quiet" href="/sobre-mi">Más sobre mí</a>
     </div>
-    <div class="panel" role="tabpanel" id="p-baby-shower" aria-labelledby="t-baby-shower">
-      <div class="container"><p class="panel__note"><strong>Baby shower</strong> Celebrando la llegada de un nuevo amor.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de baby shower" data-event="baby-shower"></ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-cumpleanos" aria-labelledby="t-cumpleanos">
-      <div class="container"><p class="panel__note"><strong>Cumpleaños</strong> Cada año es una historia nueva.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de cumpleaños" data-event="cumpleanos"></ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-bridal-shower" aria-labelledby="t-bridal-shower">
-      <div class="container"><p class="panel__note"><strong>Bridal shower</strong> La despedida perfecta antes del gran día.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de bridal shower" data-event="bridal-shower"></ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-bautizo" aria-labelledby="t-bautizo">
-      <div class="container"><p class="panel__note"><strong>Bautizos</strong> Un momento de fe y familia.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de bautizos" data-event="bautizo"></ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-deportes" aria-labelledby="t-deportes">
-      <div class="container"><p class="panel__note"><strong>Deportes</strong> La emoción del deporte, capturada.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de deportes" data-event="deportes"></ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-festivales" aria-labelledby="t-festivales">
-      <div class="container"><p class="panel__note"><strong>Festivales</strong> La vibra del momento en cada toma.</p></div>
-      <ul class="rail" tabindex="0" aria-label="Fotos de festivales" data-event="festivales"></ul>
-    </div>
+  </div>
+</section>
+
+<section class="servicios" id="servicios" aria-labelledby="serv-title">
+  <div class="container">
+    <h2 id="serv-title">¿Qué vamos a celebrar?</h2>
+    <ul class="servicios__lista">
+      <li><a class="tile" href="/bodas">
+        <span class="frame tile__foto"><img src="/img/home/bodas-01.jpg" width="1320" height="855" loading="lazy" decoding="async" style="object-position: 40% 40%" alt="Novios abrazados frente al mar al atardecer; ella lo mira sonriendo."></span>
+        <div class="tile__txt"><h3>Bodas</h3><p>El día más especial, inmortalizado.</p></div>
+      </a></li>
+      <li><a class="tile" href="/quincea%C3%B1eras">
+        <span class="ph tile__foto" role="img" aria-label="Foto pendiente: una quinceañera con su vestido, de cuerpo completo (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Una quinceañera con su vestido, de cuerpo completo. Vertical.</span></span>
+        <div class="tile__txt"><h3>XV años</h3><p>Su noche, de la misa al vals.</p></div>
+      </a></li>
+      <li><a class="tile" href="/baby-shower">
+        <span class="frame tile__foto"><img src="/img/home/baby-shower-02.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="object-position: 50% 22%" alt="Futura mamá con vestido azul rey, las manos sobre el vientre, frente a un muro de piedra."></span>
+        <div class="tile__txt"><h3>Baby shower</h3><p>Celebrando la llegada de un nuevo amor.</p></div>
+      </a></li>
+      <li><a class="tile" href="/bautizos">
+        <span class="frame tile__foto"><img src="/img/home/bautizo-01.jpg" width="1600" height="1068" loading="lazy" decoding="async" style="object-position: 50% 40%" alt="Bebé con vestido blanco y collar de perlas sonriendo en brazos."></span>
+        <div class="tile__txt"><h3>Bautizos</h3><p>Un momento de fe y familia.</p></div>
+      </a></li>
+      <li><a class="tile" href="/cumpleanos">
+        <span class="frame tile__foto"><img src="/img/home/cumpleanos-05.jpg" width="854" height="1280" loading="lazy" decoding="async" style="object-position: 50% 36%" alt="Mamá e hijo abrazados junto al pastel de cumpleaños."></span>
+        <div class="tile__txt"><h3>Cumpleaños</h3><p>Cada año es una historia nueva.</p></div>
+      </a></li>
+      <li><a class="tile" href="/sesion-xv-anos">
+        <span class="ph tile__foto" role="img" aria-label="Foto pendiente: una sesión en exteriores, por ejemplo una familia o una pareja caminando (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Una sesión en exteriores: una familia o una pareja caminando. Vertical.</span></span>
+        <div class="tile__txt"><h3>Sesiones</h3><p>XV años, maternidad, familia y parejas.</p></div>
+      </a></li>
+    </ul>
   </div>
 </section>
 
@@ -504,23 +489,6 @@
   </div>
 </section>
 
-<section class="words" aria-label="Lo que Ana Sofía busca en cada foto">
-  <div class="container grid">
-    <figure class="statement">
-      <blockquote><p>“Las imágenes más poderosas no son las perfectas, sino las honestas.”</p></blockquote>
-      <figcaption>Ana Sofía</figcaption>
-    </figure>
-    <figure class="words__a">
-      <div class="frame"><img src="img/home/bodas-01.jpg" width="1320" height="855" loading="lazy" decoding="async" style="object-position: 40% 40%" alt="Novios abrazados frente al mar al atardecer; ella lo mira sonriendo."></div>
-      <figcaption class="caption">La mirada entre dos personas.</figcaption>
-    </figure>
-    <figure class="words__b">
-      <div class="frame"><img src="img/home/bautizo-02.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="object-position: 50% 32%" alt="Niño sonriendo de oreja a oreja junto a una mujer, sentados en un sillón."></div>
-      <figcaption class="caption">La sonrisa que nadie esperaba.</figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="voices" id="testimonios" aria-labelledby="voices-title">
   <div class="container grid switch" data-switch="testimonios">
     <div class="voices__side">
@@ -558,18 +526,13 @@
   </div>
 </section>
 
-<section class="about" id="ana-sofia" aria-labelledby="about-title">
-  <div class="container grid">
-    <div class="about__text">
-      <h2 id="about-title">Ana Sofía, desde Huatabampo</h2>
-      <p>Fotografío y grabo eventos desde Huatabampo, con un enfoque cercano y cinematográfico: foto documental y retratos dirigidos.</p>
-      <p>Mi objetivo es que revivas tu día exactamente como fue: lleno de emoción, de detalle y de vida.</p>
-      <p class="about__sign"><span class="mark"><img src="logo/logo.jpeg" alt="" width="500" height="500" loading="lazy"></span><strong>Ana Sofía</strong> <a class="link" href="https://www.instagram.com/anasofiaiba" target="_blank" rel="noopener">@anasofiaiba</a></p>
+<section class="blog-ini" aria-labelledby="blog-title" data-blog-inicio hidden>
+  <div class="container">
+    <div class="blog-ini__head">
+      <h2 id="blog-title">Historias recientes</h2>
+      <a class="link" href="/blog">Ver todo el blog</a>
     </div>
-    <figure class="about__photo">
-      <div class="frame"><img src="img/home/bodas-03.jpg" width="1173" height="1594" loading="lazy" decoding="async" style="object-position: 50% 75%" alt="Novios arrodillados frente al altar de la Virgen de Guadalupe, con el velo extendido sobre el piso; en la esquina, el monograma AS."></div>
-      <figcaption class="caption">Una boda frente a la Virgen de Guadalupe. Abajo a la derecha, su firma.</figcaption>
-    </figure>
+    <ul class="blog-ini__lista" data-blog-lista data-limite="3"></ul>
   </div>
 </section>
 
@@ -594,11 +557,11 @@
       </details>
       <details>
         <summary>¿Cubren Huatabampo, Navojoa y sur de Sonora?</summary>
-        <p>Sí — estamos basados en Huatabampo y cubrimos todo el sur de Sonora: Navojoa, Ciudad Obregón, Álamos, San Carlos, Guaymas y más. También cubrimos el norte del estado incluyendo Hermosillo. Para eventos fuera del municipio de Huatabampo se considera un costo de traslado según la distancia.</p>
+        <p>Sí, estamos basados en Huatabampo y cubrimos todo el sur de Sonora: Navojoa, Ciudad Obregón, Álamos, San Carlos, Guaymas y más. También cubrimos el norte del estado incluyendo Hermosillo. Para eventos fuera del municipio de Huatabampo se considera un costo de traslado según la distancia.</p>
       </details>
       <details>
         <summary>¿Cómo se entrega la galería digital?</summary>
-        <p>La galería digital se entrega a través de un enlace privado accesible desde cualquier dispositivo — celular, tablet o computadora. Puedes ver, descargar y compartir todas tus fotos y videos en alta resolución sin necesidad de instalar ninguna aplicación.</p>
+        <p>La galería digital se entrega a través de un enlace privado accesible desde cualquier dispositivo: celular, tablet o computadora. Puedes ver, descargar y compartir todas tus fotos y videos en alta resolución sin necesidad de instalar ninguna aplicación.</p>
       </details>
       <details>
         <summary>¿Tienen paquetes personalizados para mi evento?</summary>
@@ -610,42 +573,22 @@
       </details>
       <details>
         <summary>¿Cuánto cuesta contratar a AS Content Media?</summary>
-        <p>El precio varía según el tipo de evento, la duración de la cobertura y el paquete elegido. Ofrecemos tres paquetes base — Fotografía, Foto + Video + Reel, y Video + Reel. Escríbenos por WhatsApp con el tipo de evento y la fecha, y te enviamos una cotización personalizada sin compromiso.</p>
+        <p>El precio varía según el tipo de evento, la duración de la cobertura y el paquete elegido. Ofrecemos tres paquetes base: Fotografía, Foto + Video + Reel, y Video + Reel. Escríbenos por WhatsApp con el tipo de evento y la fecha, y te enviamos una cotización personalizada sin compromiso.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contacto" aria-labelledby="contact-title">
-  <div class="container grid">
-    <div class="contact__main">
-      <h2 id="contact-title">Cuéntanos tu fecha y tu ciudad</h2>
-      <p class="lead">Te ayudamos a elegir el paquete y te mandamos la cotización sin compromiso.</p>
-      <a class="contact__phone" href="tel:+526471581483"><span class="visually-hidden">Llamar al </span>+52 647 158 1483</a>
-      <div class="actions">
-        <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-          Escribir por WhatsApp
-        </a>
-        <a class="btn btn--quiet" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
-          @ascontentmedia
-        </a>
-      </div>
+<section class="cierre" aria-labelledby="cierre-title">
+  <img class="cierre__foto" src="/img/home/bautizo-02.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="object-position: 50% 32%" alt="Niño sonriendo de oreja a oreja junto a una mujer, sentados en un sillón.">
+  <div class="container cierre__in">
+    <h2 id="cierre-title">¿Hacemos juntos tus recuerdos?</h2>
+    <p class="lead">Cuéntame la fecha y la ciudad de tu evento y te mando la cotización sin compromiso.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Escribir por WhatsApp</a>
+      <a class="btn btn--quiet" href="/contacto">Llenar el formulario</a>
     </div>
-    <div class="contact__places">
-      <h3>Dónde trabajamos</h3>
-      <ul class="cities">
-        <li>Huatabampo <span class="tag tag--on">Base</span></li>
-        <li>Navojoa</li>
-        <li>Cd. Obregón</li>
-        <li>Álamos</li>
-        <li>San Carlos</li>
-        <li>Guaymas</li>
-        <li>Hermosillo</li>
-      </ul>
-      <p class="caption">Fuera del municipio de Huatabampo se suma el traslado según la distancia.</p>
-    </div>
+    <p class="cierre__ig">Más fotos en Instagram: <a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">@ascontentmedia</a></p>
   </div>
 </section>
 
@@ -680,21 +623,16 @@
     </div>
   </div>
   <div class="container pie__base">
-    <p>© 2026 AS Content Media · <a class="link" href="/politica-privacidad">Aviso de privacidad</a> · Desarrollado por <a class="link" href="https://ibanidigital.com" target="_blank" rel="noopener">Ibani Digital</a></p>
+    <ul>
+      <li>© 2026 AS Content Media</li>
+      <li><a class="link" href="/politica-privacidad">Aviso de privacidad</a></li>
+      <li>Desarrollado por <a class="link" href="https://ibanidigital.com" target="_blank" rel="noopener">Ibani Digital</a></li>
+    </ul>
   </div>
 </footer>
 
-<dialog class="visor" id="visor" aria-label="Foto del portafolio en tamaño completo">
-  <figure class="visor__stage"></figure>
-  <p class="visor__count" aria-live="polite"></p>
-  <button type="button" class="visor__btn visor__prev" aria-label="Foto anterior">‹</button>
-  <button type="button" class="visor__btn visor__next" aria-label="Foto siguiente">›</button>
-  <button type="button" class="visor__btn visor__close" aria-label="Cerrar">×</button>
-</dialog>
 
 <script src="/js/home.js?v=c005efcf"></script>
-<script type="module" src="/js/home-portafolio.js?v=3842c385"></script>
-<script type="module" src="/js/home-visor.js?v=c1930b22"></script>
 <a class="wa-flota" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="visually-hidden">Escribir por WhatsApp</span></a>
 <script src="/js/nav.js?v=8f60f39a"></script>
 </body>

@@ -4,5 +4,5 @@
 .ph--horizontal { aspect-ratio: 3 / 2; }
 .ph--ancha { aspect-ratio: 16 / 9; }
 .ph--cuadrada { aspect-ratio: 1 / 1; }
-.ph__tag { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-2); }
-.ph__txt { max-width: 34ch; font-size: var(--text-sm); line-height: 1.45; }
+.ph__tag { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.ph__txt { display: block; max-width: 34ch; font-size: var(--text-sm); line-height: 1.45; }
