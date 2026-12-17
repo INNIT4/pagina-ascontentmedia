@@ -1,0 +1,10 @@
+/* Tarjeta de una entrada del blog: la usan el inicio (Historias recientes) y /blog. */
+.entrada-tarjeta a { display: grid; gap: var(--space-sm); justify-items: start; color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); }
+.entrada-tarjeta img, .entrada-tarjeta__sinfoto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card); margin-bottom: var(--space-xs); }
+.entrada-tarjeta__sinfoto { background: var(--color-paper-3); }
+.entrada-tarjeta h2, .entrada-tarjeta h3 { font-size: var(--text-xl); overflow-wrap: break-word; min-width: 0; }
+.entrada-tarjeta p { color: var(--color-ink-2); }
+.entrada-tarjeta .caption { margin-top: 0; }
+.entrada-tarjeta a:hover :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.entrada-tarjeta a:focus-visible { outline-offset: 6px; }
+.entrada-aviso { color: var(--color-ink-2); }

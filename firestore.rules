@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// Reglas de Firestore para AS Content Media.
+// Se pegan a mano en la consola de Firebase: Firestore Database > Reglas > Publicar.
+// Este archivo no se publica en el sitio (está en .vercelignore).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Quien inicia sesión en admin.html. En Firebase > Authentication > Configuración,
+    // deja apagado "Habilitar creación (registro)" para que nadie más pueda hacerse una cuenta.
+    function esAdmin() {
+      return request.auth != null;
+    }
+
+    // Fotos y videos de cada evento o sesión.
+    match /portafolio/{evento} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    // Entradas del blog: el público solo lee las publicadas; el admin lee y escribe todas.
+    match /blog/{slug} {
+      allow read: if resource.data.publicado == true || esAdmin();
+      allow write: if esAdmin();
+    }
+
+    // Datos del sitio, como la promo (sitio/promo).
+    match /sitio/{doc} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+  }
+}

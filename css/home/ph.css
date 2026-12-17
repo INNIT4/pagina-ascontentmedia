@@ -1,0 +1,8 @@
+/* Cuadro de foto pendiente: ocupa el lugar de una foto que Ana Sofía todavía no ha mandado. */
+.ph { display: grid; align-content: center; justify-items: center; gap: var(--space-sm); width: 100%; height: 100%; padding: var(--space-lg); border: 1.5px dashed var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-muted); text-align: center; }
+.ph--retrato { aspect-ratio: 3 / 4; }
+.ph--horizontal { aspect-ratio: 3 / 2; }
+.ph--ancha { aspect-ratio: 16 / 9; }
+.ph--cuadrada { aspect-ratio: 1 / 1; }
+.ph__tag { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.ph__txt { display: block; max-width: 34ch; font-size: var(--text-sm); line-height: 1.45; }

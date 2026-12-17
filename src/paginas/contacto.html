@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cotiza la fotografía y el video de tu evento en Huatabampo, Navojoa, Ciudad Obregón y todo Sonora. Cuéntanos la fecha y la ciudad por WhatsApp.">
+  <title>Contacto: cotiza tu evento | AS Content Media</title>
+  <link rel="canonical" href="https://www.ascontentmedia.com/contacto">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AS Content Media">
+  <meta property="og:title" content="Contacto: cotiza tu evento | AS Content Media">
+  <meta property="og:description" content="Cuéntanos la fecha y la ciudad de tu evento y te mandamos la cotización por WhatsApp.">
+  <meta property="og:url" content="https://www.ascontentmedia.com/contacto">
+  <meta property="og:image" content="https://www.ascontentmedia.com/og-image.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://www.ascontentmedia.com/contacto#webpage",
+        "url": "https://www.ascontentmedia.com/contacto",
+        "name": "Contacto: cotiza tu evento",
+        "inLanguage": "es-MX",
+        "isPartOf": { "@id": "https://www.ascontentmedia.com/#website" },
+        "about": { "@id": "https://www.ascontentmedia.com/#business" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.ascontentmedia.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://www.ascontentmedia.com/contacto" }
+        ]
+      }
+    ]
+  }
+  </script>
+<!-- @comun -->
+  <link rel="stylesheet" href="/css/home/contacto.css">
+</head>
+<body>
+<!-- @nav -->
+
+<main id="main">
+
+<section class="ct" aria-labelledby="ct-title">
+  <div class="container grid">
+    <div class="ct__cabeza">
+      <h1 id="ct-title">Cuéntame de tu evento</h1>
+      <p class="lead">Llena el formulario y se abre WhatsApp con tu mensaje listo para enviar. Respondemos el mismo día.</p>
+    </div>
+
+    <form class="ct__form" id="form-contacto" novalidate>
+      <div class="campo">
+        <label for="c-nombre">Tu nombre</label>
+        <input id="c-nombre" name="nombre" type="text" autocomplete="name" required>
+        <p class="campo__error" id="c-nombre-error" hidden>Escribe tu nombre.</p>
+      </div>
+      <div class="campo">
+        <label for="c-tipo">Tipo de evento o sesión</label>
+        <select id="c-tipo" name="tipo" required>
+          <option value="">Elige uno</option>
+          <optgroup label="Eventos">
+            <option>Boda</option><option>XV años</option><option>Baby shower</option><option>Bautizo</option>
+            <option>Cumpleaños</option><option>Bridal shower</option><option>Evento deportivo</option><option>Festival</option>
+          </optgroup>
+          <optgroup label="Sesiones">
+            <option>Sesión de XV</option><option>Sesión de maternidad</option><option>Sesión familiar</option><option>Sesión de pareja</option>
+          </optgroup>
+          <option>Otro</option>
+        </select>
+        <p class="campo__error" id="c-tipo-error" hidden>Elige el tipo de evento.</p>
+      </div>
+      <div class="campo campo--mitad">
+        <label for="c-fecha">Fecha <span class="campo__opc">(si ya la tienes)</span></label>
+        <input id="c-fecha" name="fecha" type="date">
+      </div>
+      <div class="campo campo--mitad">
+        <label for="c-ciudad">Ciudad</label>
+        <input id="c-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Huatabampo">
+      </div>
+      <fieldset class="campo">
+        <legend>¿Cómo prefieres que te contactemos?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="via" value="WhatsApp" checked> WhatsApp</label>
+          <label class="opcion"><input type="radio" name="via" value="una llamada"> Llamada</label>
+        </div>
+      </fieldset>
+      <div class="campo">
+        <label for="c-mensaje">Mensaje <span class="campo__opc">(opcional)</span></label>
+        <textarea id="c-mensaje" name="mensaje" rows="4" placeholder="Horario, número de invitados, lo que te gustaría"></textarea>
+      </div>
+      <button class="btn ct__enviar" type="submit"><!-- @icono-wa --> Enviar por WhatsApp</button>
+      <p class="ct__nota">No guardamos tus datos: el mensaje se envía desde tu WhatsApp.</p>
+    </form>
+
+    <aside class="ct__lado" aria-label="Otras formas de contacto">
+      <p class="ct__tit">Llámanos o escríbenos</p>
+      <a class="ct__tel" href="tel:+526471581483"><span class="visually-hidden">Llamar al </span>+52 647 158 1483</a>
+      <a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">Instagram @ascontentmedia</a>
+      <p class="ct__tit ct__tit--sep">Dónde trabajamos</p>
+      <ul class="ct__ciudades">
+        <li>Huatabampo <span class="tag tag--on">Base</span></li>
+        <li>Navojoa</li>
+        <li>Cd. Obregón</li>
+        <li>Álamos</li>
+        <li>San Carlos</li>
+        <li>Guaymas</li>
+        <li>Hermosillo</li>
+      </ul>
+      <p class="caption">Fuera del municipio de Huatabampo se suma el traslado según la distancia.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- @pie -->
+
+<script src="/js/contacto.js"></script>
+<!-- @scripts -->
+</body>
+</html>

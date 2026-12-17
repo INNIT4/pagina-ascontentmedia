@@ -1,22 +1,22 @@
-/* Páginas de evento (bodas, baby shower, bautizos, quinceañeras): mismo sistema que la home */
+/* Páginas de servicio (eventos y sesiones), armadas con src/plantillas/servicio.mjs. Mismo sistema que el inicio. */
 h1 em, h2 em { font-style: normal; font-weight: 400; }
 
-/* hero: el de la home, sin el índice de eventos */
+/* portada: el hero del sistema, sin el índice de eventos */
 .hero--evento .hero__text { justify-content: center; }
 .hero--evento .tag { align-self: flex-start; }
 .hero--evento .hero__text .lead { max-width: 44ch; }
 .hero--evento .btn svg { width: 20px; height: 20px; fill: currentColor; }
-.hero--solo .hero__text { grid-column: 1 / 10; padding-block: var(--space-2xl); }
-.hero__place { font-size: var(--text-sm); color: var(--color-muted); }
+.hero__place { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-muted); }
+.hero__photo .ph--alta { height: var(--hero-photo-h); }
 
-/* galería del evento (fotos del admin) */
+/* galería del servicio (fotos del admin) */
 .ev-gallery { padding-block: var(--section-gap-s) 0; }
 .ev-gallery__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-lg); }
 
 /* secciones de texto con tarjetas numeradas */
 .ev-section { padding-block: var(--section-gap-s) 0; }
 .ev-head { display: grid; gap: var(--space-sm); margin-bottom: var(--space-xl); }
-.ev-label { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.ev-label { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
 .ev-text { max-width: 68ch; margin: 0 0 var(--space-xl); font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); }
 .ev-text strong { color: var(--color-ink); }
 .ev-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: 0 0 var(--space-xl); padding: 0; list-style: none; }
@@ -25,16 +25,27 @@ h1 em, h2 em { font-style: normal; font-weight: 400; }
 .ev-card h3 { font-size: var(--text-title); }
 .ev-card p { color: var(--color-ink-2); }
 
+/* paquetes, testimonio y preguntas: los componentes del inicio, con menos aire arriba */
+.plans--servicio { padding-top: var(--section-gap-s); }
+.ev-voz { margin-top: var(--section-gap-s); padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.ev-faq { padding-top: var(--section-gap-s); }
+
+/* otros servicios */
+.ev-otros { padding-block: var(--section-gap-s) 0; }
+.ev-otros h2 { margin-bottom: var(--space-lg); font-size: var(--text-2xl); }
+.ev-otros ul { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+
 /* cierre en negro, igual que la tarjeta destacada de los paquetes */
 .ev-cta { margin-top: var(--section-gap-s); padding-block: var(--section-gap-s); background: var(--color-ink); color: var(--color-paper); }
 .ev-cta .container { display: grid; gap: var(--space-lg); justify-items: start; }
-.ev-cta .lead { color: oklch(85% 0 0); }
+.ev-cta .lead { color: var(--color-paper-3); }
 .ev-cta .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
 .ev-cta .btn:hover { background: var(--color-paper-3); }
+.ev-cta .btn:focus-visible { outline-color: var(--color-paper); }
 .ev-cta .link { color: var(--color-paper); }
 
 @media (max-width: 60rem) {
-  .hero--solo .hero__text { grid-column: 1; padding-block: var(--space-xl) 0; }
+  .hero__photo .ph--alta { height: auto; aspect-ratio: 4 / 5; border-radius: 0; }
   .ev-gallery__head { flex-direction: column; align-items: flex-start; }
   .ev-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .ev-cta .btn { width: 100%; }

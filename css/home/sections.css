@@ -4,28 +4,15 @@
   --rail-pad: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
 }
 
-/* ---------- portafolio: pestañas por evento y un riel de fotos ---------- */
-.work { padding-block: var(--section-gap) 0; }
-.work__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-.work__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
-.tabs { display: flex; gap: var(--space-xs); min-width: 0; overflow-x: auto; scrollbar-width: none; padding: var(--space-3xs); }
-.tabs [role="tab"] { flex: none; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.tabs [role="tab"]:hover { background: var(--color-paper-2); }
-.tabs [role="tab"]:active { background: var(--color-paper-3); }
-.tabs [role="tab"][aria-selected="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
-.rail-nav { display: flex; flex: none; gap: var(--space-xs); }
-.rail-nav .btn { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-sm); }
-html:not(.js) .tabs, html:not(.js) .rail-nav { display: none; }
-
-.panel { margin-top: var(--space-lg); }
-html:not(.js) .panel + .panel { margin-top: var(--space-2xl); }
-.panel__note { margin-bottom: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
-.panel__note strong { margin-right: var(--space-2xs); color: var(--color-ink); }
+/* ---------- riel de fotos (galerías de cada servicio) ---------- */
 .rail { container-type: inline-size; display: flex; gap: var(--space-xs); margin: 0; padding: 0 var(--rail-pad) var(--space-sm); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-pad); scrollbar-width: thin; }
 .rail > li { flex: none; scroll-snap-align: start; }
 .rail img, .rail video { height: var(--rail-h); width: auto; min-width: calc(var(--rail-h) * 2 / 3); max-width: calc(100cqi - 2 * var(--gutter)); object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
 .rail__empty { padding-block: var(--space-md); color: var(--color-muted); }
 .rail:focus-visible { outline-offset: -2px; }
+.rail-nav { display: flex; flex: none; gap: var(--space-xs); }
+.rail-nav .btn { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-sm); }
+html:not(.js) .rail-nav { display: none; }
 
 /* ---------- paquetes: tres filas con su WhatsApp ---------- */
 .plans { padding-block: var(--section-gap-s) 0; }
@@ -46,27 +33,6 @@ html:not(.js) .panel + .panel { margin-top: var(--space-2xl); }
 .plan--pick .plan__inc { border-top-color: oklch(38% 0 0); }
 .plan--pick .tag--on, .plan--pick .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
 .plan--pick .btn:hover { background: var(--color-paper-3); }
-
-/* ---------- sus palabras sobre sus fotos ---------- */
-.words { padding-block: var(--section-gap) var(--section-gap-s); }
-.statement { grid-column: 1 / 11; margin: 0 0 var(--space-2xl); }
-.statement blockquote { margin: 0; }
-.statement p { font-family: var(--font-display); font-size: var(--text-display-s); font-weight: var(--display-weight); line-height: 1.05; letter-spacing: var(--tracking-display); text-indent: -0.42em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-.statement figcaption { margin-top: var(--space-lg); color: var(--color-ink-2); }
-.words__a { grid-column: 1 / 8; margin: 0; }
-.words__b { grid-column: 8 / -1; margin: 0; }
-.words .frame { height: clamp(320px, 36vw, 520px); }
-
-/* ---------- sobre Ana Sofía ---------- */
-.about { padding-block: var(--section-gap-s) 0; }
-.about__text { grid-column: 1 / 7; display: grid; gap: var(--space-lg); align-content: center; }
-.about__text h2 { margin-bottom: var(--space-xs); }
-.about__text p { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.5; max-width: 40ch; }
-.about__text .about__sign { font-size: var(--text-md); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-md); }
-.about__sign strong { font-size: var(--text-lg); color: var(--color-ink); }
-.about__photo { grid-column: 8 / -1; margin: 0; }
-.about__photo .frame { aspect-ratio: 4 / 5; }
-.about__sign .mark { --mark-w: 40px; align-self: center; }
 
 /* ---------- testimonios: cinco familias, una a la vez ---------- */
 .voices { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
@@ -104,28 +70,9 @@ html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
 .faq summary:active { color: var(--color-ink-2); }
 .faq details p { max-width: 62ch; padding-bottom: var(--space-lg); color: var(--color-ink-2); }
 
-/* ---------- contacto y dónde trabaja ---------- */
-.contact { padding-block: var(--section-gap-l) var(--section-gap); }
-.contact__main { grid-column: 1 / 7; display: grid; gap: var(--space-lg); justify-items: start; align-content: start; }
-.contact__main .lead { color: var(--color-ink-2); }
-.contact__phone { margin-block: var(--space-sm); font-family: var(--font-display); font-size: var(--text-display-s); font-weight: var(--display-weight); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
-.contact__phone:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-.contact__phone:active { color: var(--color-ink-2); }
-.contact__places { grid-column: 8 / -1; display: grid; gap: var(--space-md); align-content: start; }
-.cities { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
-.cities li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 52px; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-lg); font-weight: 600; }
-
-/* ---------- pie ---------- */
-.footer { padding-block: var(--space-2xl) var(--space-3xl); border-top: var(--rule-hair) solid var(--color-rule); }
-.footer__in { display: flex; align-items: flex-start; gap: var(--space-lg); }
-.footer p { max-width: 70ch; font-size: var(--text-sm); color: var(--color-ink-2); }
-.footer strong { color: var(--color-ink); font-weight: 600; }
-
 /* ---------- pantallas medianas y móviles ---------- */
 @media (max-width: 60rem) {
-  .work__bar { flex-direction: column; align-items: stretch; }
   .rail-nav { display: none; }
-  .tabs { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
 
   .plans__head h2, .plans__note { grid-column: 1 / -1; }
   /* en el celular las tarjetas se deslizan de lado, una por pantalla */
@@ -133,33 +80,20 @@ html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
   .plan { scroll-snap-align: start; }
   .plan--pick { margin-block: 0; padding-block: var(--space-xl); }
 
-  .statement, .words__a, .words__b { grid-column: 1 / -1; }
-  .words__b { margin-top: var(--space-lg); }
-  .words .frame { height: auto; aspect-ratio: 3 / 2; }
-
-  .about__text, .about__photo { grid-column: 1 / -1; }
-  .about__photo { margin-top: var(--space-2xl); }
-
   .voices__side, .voices__quotes { grid-column: 1 / -1; }
   .voices__quotes { min-height: 0; margin-top: var(--space-xl); }
   .voices__tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-top: 0; gap: var(--space-xs); }
   .voices__tabs [role="tab"] { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); align-content: center; }
   .voices__tabs [role="tab"] span { display: none; }
-  .quote p { font-size: var(--text-xl); }
-  .statement p, .quote p { text-indent: 0; }
+  .quote p { font-size: var(--text-xl); text-indent: 0; }
 
   .faq__head, .faq__list { grid-column: 1 / -1; }
   .faq__head { position: static; margin-bottom: var(--space-xl); }
   .faq summary { font-size: var(--text-md); padding-block: var(--space-md); }
-
-  .contact__main, .contact__places { grid-column: 1 / -1; }
-  .contact__places { margin-top: var(--space-2xl); }
-  .contact__main .actions { width: 100%; }
-  .contact__main .btn { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tabs [role="tab"], .voices__tabs [role="tab"], .faq summary::after, .contact__phone { transition: none; }
+  .voices__tabs [role="tab"], .faq summary::after { transition: none; }
 }
 
 /* Las respuestas cerradas no ocupan lugar. */

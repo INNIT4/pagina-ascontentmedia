@@ -1,0 +1,73 @@
+/* Inicio del sitio de varias páginas. Extiende el sistema de styles.css y tokens.css (el sello de Hallmark está en styles.css). */
+:root {
+  --color-velo: oklch(16% 0 0 / 0.66);
+  --color-velo-0: oklch(16% 0 0 / 0);
+  --portada-h: clamp(320px, 52vh, 600px);
+}
+
+/* portada: la foto a todo lo ancho y, debajo, el título con su acción */
+.portada__foto { margin: 0; height: var(--portada-h); overflow: hidden; background: var(--color-paper-2); }
+.portada__foto img { width: 100%; height: 100%; object-fit: cover; }
+.portada__texto { align-items: end; row-gap: var(--space-lg); padding-top: var(--space-xl); }
+.portada__texto h1 { grid-column: 1 / 8; max-width: 18ch; font-size: var(--text-display-s); line-height: 1.02; }
+.portada__lado { grid-column: 8 / -1; display: grid; gap: var(--space-lg); justify-items: start; }
+.portada__lado .lead { color: var(--color-ink-2); }
+
+/* hola, soy Ana Sofía */
+.hola { padding-block: var(--section-gap) 0; }
+.hola__foto { grid-column: 1 / 6; }
+.hola__texto { grid-column: 7 / -1; align-self: center; display: grid; gap: var(--space-lg); justify-items: start; }
+.hola__texto > p { max-width: 44ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.hola__cita { margin: 0; padding-left: var(--space-lg); border-left: 2px solid var(--color-accent); }
+.hola__cita p { max-width: 34ch; font-size: var(--text-xl); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--color-ink); }
+
+/* servicios: seis tarjetas con foto */
+.servicios { padding-block: var(--section-gap) 0; }
+.servicios h2 { margin-bottom: var(--space-2xl); }
+.servicios__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.tile { display: grid; gap: var(--space-md); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); }
+.tile__foto { display: block; aspect-ratio: 4 / 5; height: auto; }
+.tile__txt { display: grid; gap: var(--space-2xs); }
+.tile h3 { font-size: var(--text-xl); }
+.tile:hover h3 { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.tile p { font-size: var(--text-sm); color: var(--color-ink-2); }
+.tile:focus-visible { outline-offset: 6px; }
+
+/* las últimas entradas del blog (se muestra solo si hay) */
+.blog-ini { padding-block: var(--section-gap) 0; }
+.blog-ini__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.blog-ini__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+
+/* cierre sobre una foto */
+.cierre { position: relative; display: grid; align-items: end; min-height: clamp(440px, 72vh, 680px); margin-top: var(--section-gap); overflow: hidden; color: var(--color-paper); background: var(--color-ink); }
+.cierre__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cierre::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--color-velo) 0%, var(--color-velo) 40%, var(--color-velo-0) 100%); }
+.cierre__in { position: relative; z-index: 2; display: grid; gap: var(--space-lg); justify-items: start; padding-block: var(--space-3xl); }
+.cierre h2 { color: var(--color-paper); }
+.cierre .lead { max-width: 44ch; color: var(--color-paper); }
+.cierre .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.cierre .btn:hover { background: var(--color-paper-3); }
+.cierre .btn--quiet { background: transparent; border-color: var(--color-paper); color: var(--color-paper); }
+.cierre .btn--quiet:hover { background: var(--color-velo); }
+.cierre .btn:focus-visible { outline-color: var(--color-paper); }
+.cierre .link { color: var(--color-paper); }
+.cierre__ig { font-size: var(--text-sm); }
+
+@media (max-width: 60rem) {
+  :root { --portada-h: auto; }
+  .portada__foto { aspect-ratio: 4 / 3; }
+  .portada__texto h1, .portada__lado { grid-column: 1 / -1; }
+  .portada__lado .btn { width: 100%; }
+
+  .hola__foto, .hola__texto { grid-column: 1 / -1; }
+  .hola__texto { margin-top: var(--space-xl); }
+
+  .servicios__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+  .tile h3 { font-size: var(--text-lg); }
+
+  .blog-ini__head { flex-direction: column; align-items: flex-start; }
+  .blog-ini__lista { grid-template-columns: minmax(0, 1fr); }
+
+  .cierre .actions { width: 100%; }
+  .cierre .btn { flex: 1 1 100%; }
+}

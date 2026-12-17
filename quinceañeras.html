@@ -74,51 +74,79 @@
     ]
   }
   </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
   <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/home/styles.css">
-  <link rel="stylesheet" href="/css/home/sections.css?v=2">
-  <link rel="stylesheet" href="/css/home/visor.css">
-  <link rel="stylesheet" href="/css/home/evento.css">
+  <link rel="stylesheet" href="/css/home/styles.css?v=ad0b6234">
+  <link rel="stylesheet" href="/css/home/nav.css?v=d142a746">
+  <link rel="stylesheet" href="/css/home/pie.css?v=931eba47">
+  <link rel="stylesheet" href="/css/home/ph.css?v=c24e0b8b">
+  <link rel="stylesheet" href="/css/home/sections.css?v=04715d63">
+  <link rel="stylesheet" href="/css/home/visor.css?v=5486443f">
+  <link rel="stylesheet" href="/css/home/servicio.css?v=4a4902ba">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="nav">
-  <div class="container nav__in">
-    <a class="brand" href="/" aria-label="AS Content Media, ir al inicio"><span class="mark"><img src="/logo/logo.jpeg" alt="" width="500" height="500"></span><span class="brand__name" aria-hidden="true">AS Content Media</span></a>
-    <nav class="nav__links" id="menu" aria-label="Secciones">
-      <a href="/#portafolio">Portafolio</a>
-      <a href="/#paquetes">Paquetes</a>
-      <a href="/#ana-sofia">Ana Sofía</a>
-      <a href="/#preguntas">Preguntas</a>
-      <a href="/#contacto">Contacto</a>
-    </nav>
-    <a class="btn btn--quiet nav__wa" aria-label="Escribir por WhatsApp" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      <span class="nav__wa-label">WhatsApp</span>
+  <nav class="container nav__in" aria-label="Principal">
+    <ul class="nav__list nav__list--izq" id="menu-izq">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/sobre-mi">Sobre mí</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+    <a class="brand" href="/" aria-label="AS Content Media, ir al inicio">
+      <span class="mark"><img src="/logo/logo.jpeg" alt="" width="500" height="500"></span>
+      <span class="brand__txt" aria-hidden="true"><span class="brand__name">AS Content Media</span><span class="brand__sub">Foto y video en Huatabampo</span></span>
     </a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-  </div>
+    <ul class="nav__list nav__list--der" id="menu-der">
+      <li><a href="/bodas">Bodas</a></li>
+      <li><a href="/quincea%C3%B1eras" aria-current="page">XV años</a></li>
+      <li class="nav__grupo">
+        <button type="button" class="nav__drop" aria-expanded="false" aria-controls="sub-eventos">Eventos</button>
+        <ul class="nav__sub" id="sub-eventos">
+          <li><a href="/baby-shower">Baby shower</a></li>
+          <li><a href="/bautizos">Bautizos</a></li>
+          <li><a href="/cumpleanos">Cumpleaños</a></li>
+          <li><a href="/bridal-shower">Bridal shower</a></li>
+          <li><a href="/deportes">Deportes</a></li>
+          <li><a href="/festivales">Festivales</a></li>
+        </ul>
+      </li>
+      <li class="nav__grupo">
+        <button type="button" class="nav__drop" aria-expanded="false" aria-controls="sub-sesiones">Sesiones</button>
+        <ul class="nav__sub" id="sub-sesiones">
+          <li><a href="/sesion-xv-anos">Sesión de XV</a></li>
+          <li><a href="/maternidad">Maternidad</a></li>
+          <li><a href="/familia">Familia</a></li>
+          <li><a href="/parejas">Parejas</a></li>
+        </ul>
+      </li>
+      <li data-promo hidden><a href="/promo">Promo</a></li>
+    </ul>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-izq menu-der">Menú</button>
+  </nav>
 </header>
 
 <main id="main">
 
-<section class="hero hero--evento hero--solo" aria-labelledby="hero-title">
+<section class="hero hero--evento" aria-labelledby="hero-title">
   <div class="container grid hero__grid">
     <div class="hero__text">
-      <span class="tag">Quinceañeras · XV Años</span>
+      <span class="tag">Quinceañeras y XV años</span>
       <h1 id="hero-title">Un día que<br><em>recordarás siempre</em></h1>
       <p class="lead">Fotografía y video cinematográfico para tus XV años. Capturamos la elegancia, la emoción y cada instante de la celebración más importante de tu vida.</p>
       <div class="actions">
         <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20una%20quinceañera" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Cotizar mis XV años</a>
         <a class="link" href="#portafolio">Ver fotos</a>
       </div>
-      <p class="hero__place">Huatabampo · Cd. Obregón · Álamos · Hermosillo · Todo Sonora</p>
+      <ul class="hero__place" aria-label="Dónde trabajamos"><li>Huatabampo</li><li>Cd. Obregón</li><li>Álamos</li><li>Hermosillo</li><li>Todo Sonora</li></ul>
     </div>
+    <figure class="hero__photo">
+      <div class="ph ph--alta" role="img" aria-label="Foto pendiente: una quinceañera con su vestido, de cuerpo completo, en la fiesta o en la sesión previa (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">una quinceañera con su vestido, de cuerpo completo, en la fiesta o en la sesión previa (vertical).</span></div>
+    </figure>
   </div>
 </section>
 
@@ -137,9 +165,9 @@
   <div class="container">
     <div class="ev-head"><span class="ev-label">Lo que incluye</span><h2 id="s0">Cobertura <em>completa</em></h2></div>
       <ol class="ev-cards">
-        <li class="ev-card"><span class="ev-card__num">01</span><h3>Fotografía de XV Años</h3><p>Desde la preparación hasta el último baile. Fotos editadas con estilo editorial — el vals, la sorpresa, los chambelanes, la familia y todos los momentos únicos.</p></li>
+        <li class="ev-card"><span class="ev-card__num">01</span><h3>Fotografía de XV Años</h3><p>Desde la preparación hasta el último baile. Fotos editadas con estilo editorial, el vals, la sorpresa, los chambelanes, la familia y todos los momentos únicos.</p></li>
         <li class="ev-card"><span class="ev-card__num">02</span><h3>Video Cinematográfico</h3><p>Film de tus XV años con música, narrativa y edición profesional. Un video que se ve como película y que podrás atesorar toda la vida.</p></li>
-        <li class="ev-card"><span class="ev-card__num">03</span><h3>Reel para Instagram</h3><p>Reel dinámico con los mejores momentos de tu noche. Optimizado para Instagram y TikTok — perfecto para compartir con tus amigos al día siguiente.</p></li>
+        <li class="ev-card"><span class="ev-card__num">03</span><h3>Reel para Instagram</h3><p>Reel dinámico con los mejores momentos de tu noche. Optimizado para Instagram y TikTok, perfecto para compartir con tus amigos al día siguiente.</p></li>
       </ol>
   </div>
 </section>
@@ -151,29 +179,113 @@
       <ol class="ev-cards">
         <li class="ev-card"><span class="ev-card__num">01</span><h3>Aparta tu fecha</h3><p>Escríbenos con al menos 2 meses de anticipación para asegurar tu fecha. Te enviamos cotización personalizada con todos los detalles del paquete.</p></li>
         <li class="ev-card"><span class="ev-card__num">02</span><h3>El día de los XV</h3><p>Desde la preparación hasta el último vals. Capturamos la sorpresa, los chambelanes, el brindis, los retratos en familia y cada instante de tu noche más especial.</p></li>
-        <li class="ev-card"><span class="ev-card__num">03</span><h3>Video y galería listos</h3><p>Fotos en 2 a 3 semanas, video y reel en 3 a 4 semanas. El reel queda optimizado para Instagram — el recuerdo perfecto para compartir con tus amigos.</p></li>
+        <li class="ev-card"><span class="ev-card__num">03</span><h3>Video y galería listos</h3><p>Fotos en 2 a 3 semanas, video y reel en 3 a 4 semanas. El reel queda optimizado para Instagram, el recuerdo perfecto para compartir con tus amigos.</p></li>
       </ol>
       <p class="ev-text">¿Buscas fotografía para otros eventos? También cubrimos <a href="/bodas" class="link">bodas</a>, <a href="/baby-shower" class="link">baby showers</a> y <a href="/bautizos" class="link">bautizos</a> en Sonora.</p>
   </div>
 </section>
 
+<section class="plans plans--servicio" aria-labelledby="plans-title">
+  <div class="container">
+    <div class="plans__head">
+      <h2 id="plans-title">Paquetes para tus XV años</h2>
+      <div class="plans__note"><p class="lead">Te cotizamos según tu evento, las horas y la ciudad.</p></div>
+    </div>
+    <ol class="plans__list">
+      <li class="plan">
+        <div class="plan__name"><h3>Fotografía</h3><p>Tu evento en fotos llenas de emoción y detalle.</p></div>
+        <ul class="plan__inc"><li>Sesión completa del evento</li><li>Fotografías editadas</li><li>Galería digital</li></ul>
+        <a class="btn btn--quiet plan__cta" href="https://wa.me/526471581483?text=Hola%2C%20me%20interesa%20el%20paquete%20Fotograf%C3%ADa%20para%20mis%20XV%20a%C3%B1os.%20%C2%BFMe%20pasas%20el%20precio%3F" target="_blank" rel="noopener" aria-label="Consultar precio del paquete Fotografía por WhatsApp">Consultar precio</a>
+      </li>
+      <li class="plan plan--pick">
+        <div class="plan__name"><h3>Foto + Video + Reel</h3><span class="tag tag--on">Más popular</span><p>La experiencia completa: fotos, video y un reel para tus redes.</p></div>
+        <ul class="plan__inc"><li>Fotografías editadas</li><li>Video completo del evento</li><li>Reel para redes sociales</li><li>Galería digital</li></ul>
+        <a class="btn plan__cta" href="https://wa.me/526471581483?text=Hola%2C%20me%20interesa%20el%20paquete%20Foto%20%2B%20Video%20%2B%20Reel%20para%20mis%20XV%20a%C3%B1os.%20%C2%BFMe%20pasas%20el%20precio%3F" target="_blank" rel="noopener" aria-label="Consultar precio del paquete Foto + Video + Reel por WhatsApp">Consultar precio</a>
+      </li>
+      <li class="plan">
+        <div class="plan__name"><h3>Video + Reel</h3><p>Video cinematográfico de tu evento, con su reel.</p></div>
+        <ul class="plan__inc"><li>Video completo del evento</li><li>Reel para redes sociales</li><li>Edición profesional</li></ul>
+        <a class="btn btn--quiet plan__cta" href="https://wa.me/526471581483?text=Hola%2C%20me%20interesa%20el%20paquete%20Video%20%2B%20Reel%20para%20mis%20XV%20a%C3%B1os.%20%C2%BFMe%20pasas%20el%20precio%3F" target="_blank" rel="noopener" aria-label="Consultar precio del paquete Video + Reel por WhatsApp">Consultar precio</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="ev-voz" aria-label="Lo que dicen las familias">
+  <div class="container">
+    <figure class="quote">
+      <blockquote><p>“La quinceañera de nuestra hija quedó de película. Desde el primer mensaje fueron muy profesionales y atentos. El video lo vemos una y otra vez. Totalmente recomendados.”</p></blockquote>
+      <figcaption><strong>Familia Mendoza</strong> Quinceañera en Cd. Obregón, Sonora</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="faq ev-faq" aria-labelledby="faq-title">
+  <div class="container grid">
+    <div class="faq__head"><h2 id="faq-title">Preguntas frecuentes</h2></div>
+    <div class="faq__list">
+      <details><summary>¿Con cuánta anticipación debo reservar mi fecha?</summary><p>Recomendamos reservar con al menos 4 a 6 semanas de anticipación para garantizar disponibilidad, especialmente en temporada alta (mayo a diciembre). Para bodas y eventos grandes como quinceañeras, lo ideal es apartar la fecha con 2 a 3 meses de anticipación.</p></details>
+      <details><summary>¿En cuánto tiempo recibo mis fotos y videos?</summary><p>Las fotografías editadas se entregan en un plazo de 2 a 3 semanas después del evento. Los videos cinematográficos y reels tienen un tiempo de entrega de 3 a 4 semanas, ya que cada pieza lleva una edición cuidadosa con música, color y ritmo personalizados.</p></details>
+      <details><summary>¿Cubren Huatabampo, Navojoa y sur de Sonora?</summary><p>Sí, estamos basados en Huatabampo y cubrimos todo el sur de Sonora: Navojoa, Ciudad Obregón, Álamos, San Carlos, Guaymas y más. También cubrimos el norte del estado incluyendo Hermosillo. Para eventos fuera del municipio de Huatabampo se considera un costo de traslado según la distancia.</p></details>
+      <details><summary>¿Cómo se entrega la galería digital?</summary><p>La galería digital se entrega a través de un enlace privado accesible desde cualquier dispositivo: celular, tablet o computadora. Puedes ver, descargar y compartir todas tus fotos y videos en alta resolución sin necesidad de instalar ninguna aplicación.</p></details>
+    </div>
+  </div>
+</section>
+
+<nav class="ev-otros" aria-labelledby="otros-title">
+  <div class="container">
+    <h2 id="otros-title">También fotografiamos</h2>
+    <ul><li><a class="btn btn--quiet" href="/bodas">Bodas</a></li><li><a class="btn btn--quiet" href="/baby-shower">Baby shower</a></li><li><a class="btn btn--quiet" href="/bautizos">Bautizos</a></li><li><a class="btn btn--quiet" href="/cumpleanos">Cumpleaños</a></li><li><a class="btn btn--quiet" href="/bridal-shower">Bridal shower</a></li><li><a class="btn btn--quiet" href="/deportes">Deportes</a></li><li><a class="btn btn--quiet" href="/festivales">Festivales</a></li></ul>
+  </div>
+</nav>
+
 <section class="ev-cta" aria-labelledby="cta-title">
   <div class="container">
     <h2 id="cta-title">Reserva tu <em>fecha especial</em></h2>
-    <p class="lead">Escríbenos con la fecha y la ciudad — respondemos el mismo día con disponibilidad y cotización sin compromiso.</p>
+    <p class="lead">Escríbenos con la fecha y la ciudad, respondemos el mismo día con disponibilidad y cotización sin compromiso.</p>
     <div class="actions">
       <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20una%20quinceañera" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-      <a class="link" href="/">Conoce más →</a>
+      <a class="link" href="/contacto">Ir al formulario de contacto</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="footer">
-  <div class="container footer__in">
-    <span class="mark" aria-hidden="true"><img src="/logo/logo.jpeg" alt="" width="500" height="500" loading="lazy"></span>
-    <p><strong>AS Content Media</strong>, fotografía y video de eventos de Ana Sofía, con base en Huatabampo, Sonora. En Instagram, <a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">@ascontentmedia</a>. Por evento: <a class="link" href="/bodas.html">Bodas</a>, <a class="link" href="/quincea%C3%B1eras.html">Quinceañeras</a>, <a class="link" href="/baby-shower.html">Baby shower</a> y <a class="link" href="/bautizos.html">Bautizos</a>. © 2026 AS Content Media. <a class="link" href="/politica-privacidad.html">Aviso de privacidad</a>. Desarrollado por <a class="link" href="https://ibanidigital.com" target="_blank" rel="noopener">Ibani Digital</a>.</p>
+<footer class="pie">
+  <div class="container pie__in">
+    <div class="pie__col">
+      <p class="pie__tit">Hablemos</p>
+      <a class="pie__tel" href="tel:+526471581483"><span class="visually-hidden">Llamar al </span>+52 647 158 1483</a>
+      <ul class="pie__links">
+        <li><a class="link" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="link" href="/contacto">Formulario de contacto</a></li>
+        <li><a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">Instagram @ascontentmedia</a></li>
+      </ul>
+    </div>
+    <div class="pie__marca">
+      <span class="mark" aria-hidden="true"><img src="/logo/logo.jpeg" alt="" width="500" height="500" loading="lazy"></span>
+      <p class="pie__nombre">AS Content Media</p>
+      <p>Fotografía y video de eventos de Ana Sofía, con base en Huatabampo, Sonora.</p>
+    </div>
+    <div class="pie__col pie__col--der">
+      <p class="pie__tit">Servicios</p>
+      <ul class="pie__links">
+        <li><a class="link" href="/bodas">Bodas</a></li>
+        <li><a class="link" href="/quincea%C3%B1eras">XV años</a></li>
+        <li><a class="link" href="/baby-shower">Baby shower</a></li>
+        <li><a class="link" href="/bautizos">Bautizos</a></li>
+        <li><a class="link" href="/cumpleanos">Cumpleaños</a></li>
+        <li><a class="link" href="/sesion-xv-anos">Sesiones</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container pie__base">
+    <ul>
+      <li>© 2026 AS Content Media</li>
+      <li><a class="link" href="/politica-privacidad">Aviso de privacidad</a></li>
+      <li>Desarrollado por <a class="link" href="https://ibanidigital.com" target="_blank" rel="noopener">Ibani Digital</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -185,8 +297,11 @@
   <button type="button" class="visor__btn visor__close" aria-label="Cerrar">×</button>
 </dialog>
 
-<script src="/js/home.js?v=2"></script>
-<script type="module" src="/js/home-portafolio.js?v=2"></script>
-<script type="module" src="/js/home-visor.js"></script>
+<script src="/js/home.js?v=716e8788"></script>
+<script type="module" src="/js/home-portafolio.js?v=992d6fc7"></script>
+<script type="module" src="/js/home-visor.js?v=327ab4d0"></script>
+<a class="wa-flota" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="visually-hidden">Escribir por WhatsApp</span></a>
+<script src="/js/nav.js?v=8f60f39a"></script>
+<script type="module" src="/js/sitio-promo.js?v=109055be"></script>
 </body>
 </html>
