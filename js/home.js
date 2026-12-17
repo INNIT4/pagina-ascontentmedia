@@ -1,20 +1,5 @@
-// Menú móvil, índice de eventos del hero y pestañas (portafolio y testimonios).
+// Índice de eventos del hero, pestañas (portafolio y testimonios) y botones del riel. El menú está en nav.js.
 (function () {
-  // Menú móvil
-  var toggle = document.querySelector('.nav__toggle');
-  var menu = document.getElementById('menu');
-  if (toggle && menu) {
-    var setOpen = function (open) {
-      toggle.setAttribute('aria-expanded', String(open));
-      menu.classList.toggle('is-open', open);
-    };
-    toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
-    });
-  }
-
   // Pestañas accesibles: flechas, Inicio y Fin mueven el foco y la selección
   function setupTabs(root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
