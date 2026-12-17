@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/blog/:slug", "destination": "/entrada.html" }
+    { "source": "/blog/:slug", "destination": "/entrada" }
   ],
   "redirects": [
     {
