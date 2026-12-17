@@ -6,12 +6,8 @@ import {
   signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js';
 
-/* =============================================
-   CLOUDINARY CONFIG
-   Llena estos dos valores con los tuyos
-   ============================================= */
-const CLOUDINARY_CLOUD  = 'dxvmswmpn';
-const CLOUDINARY_PRESET = 'anasofia';
+import { subirArchivo, nuevoId } from './admin/cloudinary.js';
+import { abrirBlog } from './admin/blog.js';
 
 /* ---- Event metadata ---- */
 const eventMeta = {
@@ -89,10 +85,16 @@ logoutBtn.addEventListener('click', () => signOut(auth));
 /* =============================================
    SIDEBAR NAV
    ============================================= */
+// Los botones con data-panel (Blog) abren su propio panel; los demás, el portafolio de un evento.
+const abrirPanel = { blog: abrirBlog };
+
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    const panel = btn.dataset.panel || 'portafolio';
+    document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== `panel-${panel}`; });
+    if (abrirPanel[panel]) return abrirPanel[panel]();
     currentEvent = btn.dataset.event;
     loadCurrentEvent();
   });
@@ -297,9 +299,7 @@ async function uploadFile(file) {
   const isImage = file.type.startsWith('image/');
   if (!isVideo && !isImage) return;
 
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const resourceType = isVideo ? 'video' : 'image';
-  const apiUrl = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/${resourceType}/upload`;
+  const id = nuevoId();
 
   // Add queue item
   const queueItem = createQueueItem(file, isVideo);
@@ -308,29 +308,9 @@ async function uploadFile(file) {
   const statusEl   = queueItem.querySelector('.queue-item__status');
 
   try {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('upload_preset', CLOUDINARY_PRESET);
-    formData.append('folder', `portafolio/${currentEvent}`);
-    formData.append('public_id', id);
-
-    // XHR para progreso
-    const result = await new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', apiUrl);
-      xhr.upload.addEventListener('progress', e => {
-        if (e.lengthComputable) {
-          const pct = Math.round(e.loaded / e.total * 100);
-          progressBar.style.width = pct + '%';
-          statusEl.textContent = `Subiendo... ${pct}%`;
-        }
-      });
-      xhr.addEventListener('load', () => {
-        if (xhr.status === 200) resolve(JSON.parse(xhr.responseText));
-        else reject(new Error(xhr.responseText));
-      });
-      xhr.addEventListener('error', () => reject(new Error('Error de red')));
-      xhr.send(formData);
+    const result = await subirArchivo(file, `portafolio/${currentEvent}`, id, pct => {
+      progressBar.style.width = pct + '%';
+      statusEl.textContent = `Subiendo... ${pct}%`;
     });
 
     // Cloudinary genera thumbnails de video automáticamente

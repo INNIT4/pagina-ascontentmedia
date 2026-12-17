@@ -40,7 +40,8 @@ function versionar(html) {
   return html.replace(/(href|src)="(\/(?:css|js)\/[^"?]+)(?:\?v=[^"]*)?"/g, (m, attr, ruta) => {
     const archivo = join(raiz, decodeURIComponent(ruta));
     if (!existsSync(archivo)) throw new Error(`Falta ${ruta}`);
-    const huella = createHash('sha1').update(readFileSync(archivo)).digest('hex').slice(0, 8);
+    // Sin \r: git puede dejar el archivo con CRLF o LF según la rama, y la huella no debe cambiar por eso
+    const huella = createHash('sha1').update(readFileSync(archivo, 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
     return `${attr}="${ruta}?v=${huella}"`;
   });
 }
