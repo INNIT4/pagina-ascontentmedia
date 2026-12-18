@@ -24,7 +24,6 @@ const eventMeta = {
   maternidad:      { title: 'Maternidad' },
   familia:         { title: 'Familia' },
   parejas:         { title: 'Parejas' },
-  eventos:         { title: 'Eventos' },
 };
 
 /* ---- State ---- */
