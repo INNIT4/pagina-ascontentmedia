@@ -1,6 +1,6 @@
 # Plan de acción SEO: AS Content Media
 
-> **Avance (18 dic 2026):** hechas en el código A4, A5, M1 (parcial), M3, M5, M6, M7, M8, M9, B1, B2, B4, B5, B6, B7 y A2 (schema). Solo faltan por publicar (deploy) y lo que depende de fotos, textos y blog: C1, C2, A1, A3, M2 (falta que Ana Sofía describa sus fotos), M4, M10 y B8–B9. Detalle al final del archivo.
+> **Avance (18 dic 2026):** hechas en el código A4, A5, M1 (parcial), M3, M5, M6, M7, M8, M9, B1, B2, B4, B5, B6, B7 y A2 (schema). Solo falta lo que depende de fotos, textos y blog: C1, C2, A1, A3, M2 (falta que Ana Sofía describa sus fotos), M4, M10 y B8–B9. Detalle al final del archivo.
 
 **Sitio:** https://www.ascontentmedia.com
 **Fecha:** 18 de diciembre de 2026
@@ -133,7 +133,7 @@ No se pudo revisar desde aquí. Para "fotógrafa en Huatabampo" el mapa local su
 
 ---
 
-## Avance del 18 de diciembre de 2026 (hecho en el código, pendiente de publicar)
+## Avance del 18 de diciembre de 2026 (hecho y publicado)
 
 | Tarea | Qué se hizo |
 |---|---|
@@ -155,6 +155,6 @@ No se pudo revisar desde aquí. Para "fotógrafa en Huatabampo" el mapa local su
 | B6 | Quitada la regla inútil de `/admin.html` en `robots.txt` |
 | B7 | Open Graph y favicon en `politica-privacidad` |
 
-**Medido en local (Lighthouse móvil):** bodas 88 → 99 (LCP 3.1 → 2.0 s); inicio 82 → 86, con FCP 3.1 → 1.4 s y sin recursos que bloqueen el dibujado. El LCP del inicio sigue cerca de 4 s en la prueba local por el carrusel que arma las fotos con JavaScript; confirmar en producción.
+**Medido en el sitio en vivo (Lighthouse):** inicio en celular 82 → 96 (LCP 4.0 → 2.7 s, FCP 3.1 → 1.6 s); inicio en escritorio 84 → 97; bodas 88 → 97; maternidad 97 → 100. SEO, accesibilidad y buenas prácticas en 100. Al LCP del inicio en celular le faltan unas décimas para los 2.5 s de Google; Lighthouse aún ve ~660 KiB de ahorro posible en imágenes y 113 KiB en caché.
 
 **Se dejó para después, a propósito:** quitar `/blog` del sitemap y del menú, y generar las entradas estáticas (A3), porque dependen del blog.
