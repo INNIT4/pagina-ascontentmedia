@@ -10,6 +10,7 @@
 .sm-gustos, .sm-detras { padding-block: var(--section-gap-s) 0; }
 .sm-gustos h2, .sm-detras h2 { margin-bottom: var(--space-xl); }
 .sm-gustos__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.sm-gustos__lista .ph { height: auto; } /* sin esto toma el alto de la tarjeta y el texto se encima en la siguiente */
 .sm-gustos__lista p { margin-top: var(--space-sm); font-weight: 600; }
 .sm-detras__fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 
@@ -17,4 +18,9 @@
   .sm-historia h2, .sm-historia__texto { grid-column: 1 / -1; }
   .sm-historia h2 { margin-bottom: var(--space-lg); }
   .sm-gustos__lista, .sm-detras__fotos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* teléfono: retrato cuadrado para que el botón de WhatsApp quede arriba del botón flotante */
+@media (max-width: 40rem) {
+  .hero--evento .hero__photo .ph--alta { aspect-ratio: 1 / 1; }
 }
