@@ -1,56 +1,84 @@
-// Tira de fotos de la portada: puntitos, arrastre con el mouse, avance automático cada 5 s y botón de pausa.
+// Tira de fotos de la portada: da la vuelta sin fin (siempre hay una foto a cada lado de la del centro),
+// puntitos, arrastre con el mouse, avance automático cada 5 s y botón de pausa.
 (function () {
   var tira = document.querySelector('.tira');
   if (!tira) return;
   var pista = tira.querySelector('.tira__pista');
-  var items = Array.prototype.slice.call(pista.children);
+  var originales = Array.prototype.slice.call(pista.children);
+  var N = originales.length;
   var cajaPuntos = tira.querySelector('[data-tira="puntos"]');
   var btnPausa = tira.querySelector('[data-tira="pausa"]');
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pausado = quieto;
   var encima = false;
+  var arrastre = null;
   var reloj;
 
-  function margen() { return parseFloat(getComputedStyle(pista).scrollPaddingInlineStart) || 0; }
-  function alFinal() { return pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 2; }
+  // Una copia de todas las fotos antes y otra después: al llegar a una copia se salta sin animación a la original
+  function copias() {
+    var f = document.createDocumentFragment();
+    originales.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.inert = true;
+      c.querySelectorAll('img').forEach(function (img) { img.removeAttribute('fetchpriority'); img.loading = 'lazy'; });
+      f.appendChild(c);
+    });
+    return f;
+  }
+  pista.insertBefore(copias(), pista.firstChild);
+  pista.appendChild(copias());
+  var items = Array.prototype.slice.call(pista.children); // copias, originales, copias
 
-  // La foto que está pegada al inicio de la tira (al final, la última)
+  function centroDe(li) { return li.offsetLeft + li.offsetWidth / 2; }
   function actual() {
-    if (alFinal() && pista.scrollLeft > 0) return items.length - 1;
-    var x = pista.scrollLeft + margen(), mejor = 0, dist = Infinity;
+    var c = pista.scrollLeft + pista.clientWidth / 2, mejor = 0, dist = Infinity;
     items.forEach(function (li, i) {
-      var d = Math.abs(li.offsetLeft - x);
+      var d = Math.abs(centroDe(li) - c);
       if (d < dist) { dist = d; mejor = i; }
     });
     return mejor;
   }
+  function irA(i, sinAnimar) {
+    i = Math.min(Math.max(i, 0), items.length - 1);
+    pista.scrollTo({ left: centroDe(items[i]) - pista.clientWidth / 2, behavior: sinAnimar || quieto ? 'auto' : 'smooth' });
+  }
+  function siguiente() { irA(actual() + 1); }
 
-  function irA(i) { pista.scrollTo({ left: items[i].offsetLeft - margen(), behavior: quieto ? 'auto' : 'smooth' }); }
-  function siguiente() { alFinal() ? irA(0) : irA(actual() + 1); }
+  // Si la tira quedó en una copia, pasa a la foto original equivalente (se ve igual, así que no se nota)
+  function normalizar() {
+    if (arrastre) return;
+    var a = actual();
+    if (a < N) irA(a + N, true);
+    else if (a >= 2 * N) irA(a - N, true);
+  }
 
   // Un puntito por foto
-  var puntos = items.map(function (li, i) {
+  var puntos = originales.map(function (li, i) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'tira__punto';
-    b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de ' + items.length);
-    b.addEventListener('click', function () { irA(i); reiniciar(); });
+    b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de ' + N);
+    b.addEventListener('click', function () { irA(N + i); reiniciar(); });
     cajaPuntos.appendChild(b);
     return b;
   });
   function pintarPuntos() {
-    var a = actual();
+    var a = actual() % N;
     puntos.forEach(function (p, i) { p.setAttribute('aria-current', String(i === a)); });
   }
-  var pendiente = false;
+
+  var pendiente = false, espera;
   pista.addEventListener('scroll', function () {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(function () { pendiente = false; pintarPuntos(); });
+    if (!pendiente) {
+      pendiente = true;
+      requestAnimationFrame(function () { pendiente = false; pintarPuntos(); });
+    }
+    clearTimeout(espera);
+    espera = setTimeout(normalizar, 150);
   }, { passive: true });
 
   // Arrastrar con el mouse (en celular ya se desliza con el dedo)
-  var arrastre = null;
   pista.addEventListener('pointerdown', function (e) {
     reiniciar();
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -71,7 +99,7 @@
     if (!movio) return;
     // termina en la foto más cercana; con un arrastre corto, pasa a la de al lado
     var a = actual();
-    if (a === inicio && Math.abs(dx) > 40) a = Math.min(Math.max(a + (dx > 0 ? 1 : -1), 0), items.length - 1);
+    if (a === inicio && Math.abs(dx) > 40) a += dx > 0 ? 1 : -1;
     irA(a);
   }
   pista.addEventListener('pointerup', soltar);
@@ -97,6 +125,14 @@
   tira.addEventListener('focusin', function () { encima = true; });
   tira.addEventListener('focusout', function () { encima = false; });
 
+  // Al cambiar el tamaño de la ventana, vuelve a centrar la foto actual
+  var reacomodo;
+  window.addEventListener('resize', function () {
+    clearTimeout(reacomodo);
+    reacomodo = setTimeout(function () { irA(N + actual() % N, true); }, 150);
+  });
+
+  irA(N, true); // empieza en la primera foto, con la última asomando a la izquierda
   pintarPausa();
   pintarPuntos();
   reiniciar();

@@ -1,14 +1,15 @@
-/* Portada: tira de fotos que se arrastra y avanza sola, con puntitos abajo. Cada foto conserva su forma. */
+/* Portada: tira de fotos que se arrastra y avanza sola, con puntitos abajo. Cada foto conserva su forma.
+   La foto actual queda al centro, con la anterior y la siguiente asomando a los lados (las copias para dar la vuelta las pone portada.js). */
 :root { --tira-h: clamp(360px, calc(100svh - var(--nav-h) - 64px), 760px); }
 
-.tira__pista { container-type: inline-size; position: relative; display: flex; align-items: center; gap: var(--space-xs); height: var(--tira-h); margin: 0; padding: 0 var(--rail-pad); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-pad); scrollbar-width: none; cursor: grab; }
+.tira__pista { container-type: inline-size; position: relative; display: flex; align-items: center; gap: var(--space-xs); height: var(--tira-h); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
 .tira__pista::-webkit-scrollbar { display: none; }
 .tira__pista:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .tira__pista.is-arrastrando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
-.tira__pista > li { flex: none; scroll-snap-align: start; }
+.tira__pista > li { flex: none; scroll-snap-align: center; }
 
 /* --r es el ancho entre el alto de cada foto: así se reserva su lugar antes de que cargue */
-.tira__pista img, .tira__pista .ph { display: block; width: min(100cqi, var(--tira-h) * var(--r)); height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); -webkit-user-drag: none; }
+.tira__pista img, .tira__pista .ph { display: block; width: min(86cqi, var(--tira-h) * var(--r)); height: auto; aspect-ratio: var(--r); object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); -webkit-user-drag: none; }
 
 /* puntitos y pausa */
 .tira__control { display: flex; justify-content: center; align-items: center; gap: var(--space-sm); padding-top: var(--space-sm); }
@@ -39,6 +40,7 @@ html:not(.js) .tira__control { display: none; }
 
 @media (max-width: 60rem) {
   :root { --tira-h: clamp(240px, 38svh, 320px); }
+  .tira__pista img, .tira__pista .ph { width: min(74cqi, var(--tira-h) * var(--r)); }
   .tira__punto { width: 22px; }
   .tira__control { gap: var(--space-xs); }
   .portada__servicios { font-size: var(--text-lg); letter-spacing: 0.05em; }
