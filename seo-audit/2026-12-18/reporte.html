@@ -195,8 +195,8 @@ footer p{color:oklch(85% .003 100);font-size:15px}
 
 <section class="band" id="avance">
   <div class="in">
-    <h2>Ya hecho en el código el 18 de diciembre</h2>
-    <p>Todo lo del plan que no depende de fotos, textos ni del blog está en el código y compilado. <b>Falta publicarlo</b>: el sitio en vivo sigue igual hasta el próximo deploy, y la nota de arriba (67) es la de antes de estos cambios.</p>
+    <h2>Ya hecho y publicado el 18 de diciembre</h2>
+    <p>Todo lo del plan que no depende de fotos, textos ni del blog está publicado en el sitio. La nota de arriba (67) es la de antes de estos cambios.</p>
     <div class="grid2">
       <div>
         <div class="scroll"><table class="stack"><thead><tr><th>Tarea</th><th>Qué se hizo</th></tr></thead><tbody>
@@ -220,12 +220,14 @@ footer p{color:oklch(85% .003 100);font-size:15px}
         </tbody></table></div>
       </div>
     </div>
-    <h3>Medido en una copia local (Lighthouse móvil)</h3>
-    <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Nota antes</th><th class="n">Nota ahora</th><th class="n">FCP</th><th class="n">LCP</th></tr></thead><tbody>
-      <tr><td>Bodas</td><td class="n">88</td><td class="n good">99</td><td class="n">3.0 → 1.2 s</td><td class="n good">3.1 → 2.0 s</td></tr>
-      <tr><td>Inicio</td><td class="n">82</td><td class="n">86</td><td class="n good">3.1 → 1.4 s</td><td class="n meh">4.0 → 4.2 s</td></tr>
+    <h3>Medido en el sitio en vivo (Lighthouse)</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Nota antes</th><th class="n">Nota ahora</th><th class="n">FCP</th><th class="n">LCP</th><th class="n">Peso</th></tr></thead><tbody>
+      <tr><td>Inicio, celular</td><td class="n">82</td><td class="n good">96</td><td class="n">3.1 → 1.6 s</td><td class="n meh">4.0 → 2.7 s</td><td class="n">1,734 → 1,178 KiB</td></tr>
+      <tr><td>Inicio, escritorio</td><td class="n">84</td><td class="n good">97</td><td class="n">1.6 → 0.8 s</td><td class="n good">1.8 → 1.2 s</td><td class="n">1,734 → 1,452 KiB</td></tr>
+      <tr><td>Bodas, celular</td><td class="n">88</td><td class="n good">97</td><td class="n">3.0 → 1.9 s</td><td class="n good">3.1 → 1.9 s</td><td class="n">550 → 439 KiB</td></tr>
+      <tr><td>Maternidad, celular</td><td class="n">97</td><td class="n good">100</td><td class="n">2.2 → 1.5 s</td><td class="n good">2.2 → 1.5 s</td><td class="n">96 → 85 KiB</td></tr>
     </tbody></table></div>
-    <p class="small muted">El LCP del inicio sigue cerca de 4 s porque el carrusel arma las fotos con JavaScript, y el servidor local es más lento que Vercel. Hay que medirlo en producción después de publicar.</p>
+    <p class="small muted">SEO, accesibilidad y buenas prácticas quedaron en 100 en todas. Ya no hay recursos que frenen el dibujado. Al inicio en celular le faltan unas décimas para el límite de 2.5 s de Google; Lighthouse aún ve unos 660 KiB de ahorro posible en imágenes y 113 KiB en caché.</p>
     <h3>Lo que queda, a propósito</h3>
     <p>Fotos y textos (C1, C2, A1, M4), el blog (A3), el perfil de Google Business (M10) y decidir si los testimonios visibles son de clientes reales.</p>
   </div>
@@ -469,8 +471,8 @@ footer p{color:oklch(85% .003 100);font-size:15px}
 
 <section class="band sec" id="rendimiento">
   <div class="in">
-    <div class="head"><h2>Rendimiento: el inicio en celular tarda 4 s en mostrar la foto principal</h2><span class="pill">72 / 100</span></div>
-    <p>Sin datos de usuarios reales de Chrome (CrUX): el sitio todavía tiene poco tráfico. Datos de laboratorio con Lighthouse 12 local; varían ±0.5 s entre corridas. Google considera bueno un LCP menor a 2.5 s.</p>
+    <div class="head"><h2>Rendimiento: el inicio en celular tardaba 4 s en mostrar la foto principal</h2><span class="pill">72 / 100</span></div>
+    <p>Sin datos de usuarios reales de Chrome (CrUX): el sitio todavía tiene poco tráfico. <b>Estos son los datos de antes de los cambios; los de ahora están en “Ya hecho y publicado”.</b> Datos de laboratorio con Lighthouse 12 local; varían ±0.5 s entre corridas. Google considera bueno un LCP menor a 2.5 s.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th>Dispositivo</th><th class="n">Nota</th><th class="n">FCP</th><th class="n">LCP</th><th class="n">TBT</th><th class="n">CLS</th></tr></thead><tbody>
       <tr><td>Inicio</td><td>Móvil</td><td class="n">82</td><td class="n">3.1 s</td><td class="n bad">4.0 s</td><td class="n">0 ms</td><td class="n">0</td></tr>
       <tr><td>Inicio</td><td>Escritorio</td><td class="n">84</td><td class="n">1.6 s</td><td class="n good">1.8 s</td><td class="n">0 ms</td><td class="n">0.001</td></tr>
