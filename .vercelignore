@@ -2,3 +2,4 @@
 /scripts
 *.md
 firestore.rules
+/seo-audit

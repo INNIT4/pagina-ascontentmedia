@@ -8,6 +8,8 @@ img.portada-serv__foto { object-fit: cover; }
 .portada-serv__sobre { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-lg); padding-block: var(--space-3xl); text-align: center; }
 .portada-serv__sobre h1 { max-width: 22ch; font-size: var(--text-3xl); font-weight: 400; line-height: 1.15; }
 .portada-serv__sobre .lead { max-width: 44ch; font-size: var(--text-md); }
+/* Primera línea del h1: el servicio y la ciudad, en chico (la palabra clave para buscadores) */
+.portada-serv__clave { display: block; margin-bottom: var(--space-sm); font-size: var(--text-sm); font-weight: 500; line-height: 1.4; letter-spacing: 0; }
 .portada-serv__sobre .actions { justify-content: center; }
 
 /* con foto: velo oscuro y texto claro */

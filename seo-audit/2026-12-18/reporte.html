@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría SEO AS Content Media</title>
+<meta name="claude:search" content="Reporte de auditoría SEO de un sitio de fotografía y video de eventos, con nota general de 67 sobre 100. Muestra la nota por categoría en barras, los problemas críticos, un plan de acción por prioridad y los hallazgos técnicos, de contenido, schema, rendimiento, imágenes y búsqueda con IA. Página de lectura en tipografía Epilogue sobre fondo papel con acento verde azulado, estilo informe editorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(oklch(99.5% .003 100),oklch(16% .004 190));
+  --bg2:light-dark(oklch(96.5% .004 100),oklch(20% .006 190));
+  --ink:light-dark(oklch(16% 0 0),oklch(95% .003 100));
+  --muted:light-dark(oklch(44% 0 0),oklch(72% .004 100));
+  --rule:light-dark(oklch(89% .004 100),oklch(30% .006 190));
+  --acc:light-dark(oklch(50% .095 188),oklch(72% .1 188));
+  --acc-soft:light-dark(oklch(93% .05 190),oklch(28% .05 190));
+  --hot:light-dark(oklch(52% .19 27),oklch(70% .16 27));
+  --warn:light-dark(oklch(50% .12 65),oklch(78% .13 75));
+  --ok:light-dark(oklch(50% .12 150),oklch(74% .12 150));
+  --band:light-dark(oklch(16% 0 0),oklch(10% .004 190));
+  --band-ink:oklch(97% .003 100)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Epilogue,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3vw,38px);max-width:26ch;margin-bottom:.6em}
+h3{font-size:22px;margin:1.6em 0 .5em;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--acc)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+code{font-size:.92em;background:var(--bg2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+
+/* portada */
+.top{background:var(--band);color:var(--band-ink)}
+.top .meta{font-size:15px;opacity:.78;margin-bottom:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.score{display:flex;align-items:baseline;gap:10px;margin:28px 0 8px}
+.score b{font-size:clamp(84px,12vw,148px);font-weight:600;line-height:.9;letter-spacing:-.04em;color:oklch(78% .1 188)}
+.score span{font-size:22px;opacity:.8}
+.top p{color:oklch(88% .003 100)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:oklch(30% .01 190);overflow:hidden}
+.bar i s{display:block;height:100%;border-radius:7px;background:oklch(78% .1 188)}
+.bar i s.lo{background:oklch(72% .16 27)}
+.bar i s.mid{background:oklch(80% .13 75)}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.bar small{display:block;font-size:13px;opacity:.65}
+.cap{font-size:13px;opacity:.7;margin-top:14px}
+
+/* índice */
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--acc-soft)}
+@media(max-width:900px){nav.scroll{position:static}}
+
+/* críticos */
+.crit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(28px,5vw,64px);align-items:start}
+ol.big{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:22px}
+ol.big li{counter-increment:c;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 14px}
+ol.big li::before{content:counter(c);font-size:28px;font-weight:600;color:var(--hot);line-height:1.1}
+ol.big b{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-bottom:4px}
+ol.big p{margin:0}
+figure{margin:0}
+figure img{display:block;width:100%;max-width:300px;border-radius:14px;border:1px solid var(--rule);box-shadow:0 18px 40px oklch(20% 0 0 / .14)}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:300px}
+.quick{margin-top:40px;background:var(--acc-soft);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.quick h3{margin-top:0}
+.quick ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+
+/* plan */
+.alt{background:var(--bg2)}
+.tier{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:clamp(16px,4vw,48px);padding-block:28px;border-top:1px solid var(--rule)}
+.tier:first-of-type{border-top:0}
+.tier>header b{display:inline-block;font-size:15px;font-weight:600;padding:5px 12px;border-radius:999px;color:#fff}
+.tier>header p{margin-top:10px;font-size:14px;color:var(--muted)}
+.c>header b{background:oklch(52% .19 27)}.h>header b{background:oklch(52% .15 50)}.m>header b{background:oklch(50% .095 188)}.l>header b{background:oklch(45% 0 0)}
+.task{padding-bottom:18px;margin-bottom:18px;border-bottom:1px dashed var(--rule)}
+.task:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.task h3{margin:0 0 6px;font-size:17px;font-weight:600;line-height:1.35}
+.task p{margin:0 0 6px;font-size:15.5px}
+.task .k{color:var(--muted)}
+ul.tight{margin:6px 0 0;padding-left:1.2em;font-size:15.5px}
+ul.tight li{margin-bottom:4px}
+.hecho{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin-inline-start:8px;vertical-align:middle;background:var(--acc-soft);color:var(--ink);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.steps div{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.steps b{display:block;font-size:30px;font-weight:600;color:var(--acc);line-height:1}
+.steps span{display:block;font-size:13px;color:var(--muted);margin:6px 0 8px}
+.steps p{font-size:14.5px;margin:0}
+@media(max-width:820px){.hero,.crit,.tier{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* tablas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 18px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--muted)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:var(--hot);font-weight:600}.good{color:var(--ok);font-weight:600}.meh{color:var(--warn);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.sec{border-top:1px solid var(--rule)}
+.sec .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:10px}
+.pill{font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--acc-soft);white-space:nowrap}
+.sim{display:grid;gap:8px;margin:10px 0 18px}
+.sim div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.sim i{height:12px;border-radius:6px;background:var(--rule);overflow:hidden;display:block}
+.sim i s{display:block;height:100%;background:var(--acc)}
+.sim i s.lo{background:var(--hot)}
+.sim em{font-style:normal;text-align:end;font-weight:600}
+@media(max-width:600px){.sim div{grid-template-columns:minmax(0,1fr) 3em}.sim i{grid-column:1/-1;grid-row:2}}
+footer{background:var(--band);color:var(--band-ink)}
+footer p{color:oklch(85% .003 100);font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.2em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+  <div class="in hero">
+    <div>
+      <div class="meta">Auditoría SEO · www.ascontentmedia.com · 18 de diciembre de 2026</div>
+      <h1>La base técnica está bien hecha; lo que baja la nota es el contenido que se ve hoy</h1>
+      <div class="score"><b>67</b><span>/ 100</span></div>
+      <p>Redirecciones, HTTPS, canonicals, sitemap y schema están en orden, y Lighthouse da 100 en SEO, accesibilidad y buenas prácticas. Pero el sitio está publicado con marcadores de “Aquí irá una foto”, cinco servicios no tienen ni una foto real y el blog está vacío.</p>
+      <p class="small" style="opacity:.75"><b>Esta nota es de antes de los cambios del 18 de diciembre</b> (ver “Ya hecho en el código”). Al terminar las tareas críticas y altas, la nota estimada sube a unos 80. La auditoría de marzo (71) se hizo sobre <code style="background:oklch(26% 0 0)">pagina-ascontentmedia.vercel.app</code> con un sitio casi distinto, así que las notas no se comparan directo.</p>
+    </div>
+    <div>
+      <div class="bars" role="list" aria-label="Nota por categoría">
+        <div class="bar" role="listitem"><span>SEO técnico<small>25 %</small></span><i><s style="width:82%"></s></i><em>82</em></div>
+        <div class="bar" role="listitem"><span>Contenido<small>25 %</small></span><i><s class="lo" style="width:48%"></s></i><em>48</em></div>
+        <div class="bar" role="listitem"><span>On-page<small>20 %</small></span><i><s class="mid" style="width:72%"></s></i><em>72</em></div>
+        <div class="bar" role="listitem"><span>Schema<small>10 %</small></span><i><s class="mid" style="width:68%"></s></i><em>68</em></div>
+        <div class="bar" role="listitem"><span>Rendimiento<small>10 %</small></span><i><s class="mid" style="width:72%"></s></i><em>72</em></div>
+        <div class="bar" role="listitem"><span>Imágenes<small>5 %</small></span><i><s class="lo" style="width:45%"></s></i><em>45</em></div>
+        <div class="bar" role="listitem"><span>Búsqueda con IA<small>5 %</small></span><i><s style="width:75%"></s></i><em>75</em></div>
+      </div>
+      <p class="cap">Nota de cada categoría sobre 100 y su peso en la nota total.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#criticos">Problemas graves</a>
+  <a href="#avance">Ya hecho</a>
+  <a href="#plan">Plan de acción</a>
+  <a href="#tecnico">Técnico</a>
+  <a href="#contenido">Contenido</a>
+  <a href="#onpage">On-page</a>
+  <a href="#schema">Schema</a>
+  <a href="#rendimiento">Rendimiento</a>
+  <a href="#imagenes">Imágenes</a>
+  <a href="#ia">Búsqueda con IA</a>
+  <a href="#marzo">Desde marzo</a>
+  <a href="#metodo">Metodología</a>
+</nav>
+
+<section class="band" id="criticos">
+  <div class="in">
+    <h2>Cinco problemas que pesan más que todo lo demás</h2>
+    <div class="crit">
+      <ol class="big">
+        <li><div><b>Marcadores de contenido pendiente en el sitio publicado</b><p>Siguen visibles aunque cargue el JavaScript: 15 en el inicio, 6 en Sobre mí y 2 en cada una de quinceañeras, sesión de XV, maternidad, familia y parejas. Google los lee como texto de la página.</p></div></li>
+        <li><div><b>Cinco páginas de servicio sin ninguna foto real</b><p>Quinceañeras, sesión de XV, maternidad, familia y parejas no tienen categoría en el portafolio de Firestore. En maternidad, lo más grande que ve el celular al abrir la página (el LCP) es el recuadro gris.</p></div></li>
+        <li><div><b>Sobre mí no tiene la historia de Ana Sofía ni fotos de ella</b><p>En un negocio de una sola persona es la página que más cuenta para demostrar experiencia y dar confianza. Hoy son 399 palabras con 6 huecos.</p></div></li>
+        <li><div><b>Reseñas del propio negocio con 5 estrellas en el schema</b><p>Google no muestra estrellas de reseñas que el negocio publica sobre sí mismo. No se pudo comprobar que los 5 testimonios sean de clientes reales; si no lo son, hay que quitarlos.</p></div></li>
+        <li><div><b>Blog vacío, pero en el menú y en el sitemap</b><p><code>/blog</code> dice “Pronto habrá historias aquí” y cualquier <code>/blog/lo-que-sea</code> responde 200 en lugar de 404.</p></div></li>
+      </ol>
+      <figure>
+        <img src="capturas/lh-maternidad-mobile.jpg" width="250" height="500" alt="Captura de celular de la página de maternidad: título “La espera, en fotos”, botón de cotizar y, donde debería ir la foto, un recuadro gris con el texto “Aquí irá una foto”.">
+        <figcaption>Maternidad en un celular, captura de Lighthouse del 18 de diciembre. La portada es un recuadro con “Aquí irá una foto”.</figcaption>
+      </figure>
+    </div>
+    <div class="quick">
+      <h3>Cinco arreglos rápidos</h3>
+      <ol>
+        <li>Quitar <code>politica-privacidad</code> del sitemap: tiene <code>noindex</code> y las dos señales se contradicen.</li>
+        <li>Redirigir <code>/quinceaneras</code> a <code>/quinceañeras</code>: hoy da 404 a quien lo escribe sin ñ.</li>
+        <li>Acortar los títulos de servicio a unos 60 caracteres (hoy miden 75–88 y Google los corta).</li>
+        <li>Caché de un año con <code>immutable</code> para CSS y JS, que ya llevan <code>?v=hash</code>.</li>
+        <li>Darle <code>&lt;h1&gt;</code> y título descriptivo a <code>/promo</code>, o <code>noindex</code> mientras no haya promoción.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="avance">
+  <div class="in">
+    <h2>Ya hecho en el código el 18 de diciembre</h2>
+    <p>Todo lo del plan que no depende de fotos, textos ni del blog está en el código y compilado. <b>Falta publicarlo</b>: el sitio en vivo sigue igual hasta el próximo deploy, y la nota de arriba (67) es la de antes de estos cambios.</p>
+    <div class="grid2">
+      <div>
+        <div class="scroll"><table class="stack"><thead><tr><th>Tarea</th><th>Qué se hizo</th></tr></thead><tbody>
+          <tr><td>A4</td><td>Títulos de las 12 páginas de servicio de 58 a 65 caracteres</td></tr>
+          <tr><td>A5</td><td>CSS dentro de cada página (antes 12–15 archivos) y Epilogue servida desde el propio sitio, sin Google Fonts</td></tr>
+          <tr><td>M1</td><td>Fotos de <code>img/home/</code> en WebP con <code>srcset</code> de 640, 1024 y tamaño original</td></tr>
+          <tr><td>M2</td><td>El admin tiene “Agregar descripción” en cada foto y el sitio la usa como <code>alt</code>. Falta que Ana Sofía las escriba</td></tr>
+          <tr><td>M3</td><td><code>alt</code> en las fotos de precios de bodas y bautizos</td></tr>
+          <tr><td>M5</td><td>Política de privacidad fuera del sitemap. <code>/blog</code> se queda hasta que haya entradas</td></tr>
+          <tr><td>M6</td><td><code>/quinceaneras</code> redirige a <code>/quinceañeras</code></td></tr>
+        </tbody></table></div>
+      </div>
+      <div>
+        <div class="scroll"><table class="stack"><thead><tr><th>Tarea</th><th>Qué se hizo</th></tr></thead><tbody>
+          <tr><td>M7</td><td><code>/promo</code> con <code>&lt;h1&gt;</code> y título propios en el HTML</td></tr>
+          <tr><td>M8</td><td>Instagram personal en <code>founder.sameAs</code> y <code>Person</code> de Ana Sofía en Sobre mí</td></tr>
+          <tr><td>M9</td><td>Caché de 1 año para <code>/fonts/</code>; imágenes 7 días; CSS y JS siguen en 1 día</td></tr>
+          <tr><td>A2</td><td>Quitados <code>aggregateRating</code> y los <code>Review</code> del schema. Los testimonios visibles no se tocaron</td></tr>
+          <tr><td>B1, B2</td><td>H1 de servicio con una línea “Fotografía de bodas en Huatabampo”; descripciones largas acortadas</td></tr>
+          <tr><td>B4 a B7</td><td><code>FAQPage</code> en cada servicio, <code>favicon.ico</code>, regla inútil de <code>robots.txt</code> quitada, Open Graph en la política</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <h3>Medido en una copia local (Lighthouse móvil)</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Nota antes</th><th class="n">Nota ahora</th><th class="n">FCP</th><th class="n">LCP</th></tr></thead><tbody>
+      <tr><td>Bodas</td><td class="n">88</td><td class="n good">99</td><td class="n">3.0 → 1.2 s</td><td class="n good">3.1 → 2.0 s</td></tr>
+      <tr><td>Inicio</td><td class="n">82</td><td class="n">86</td><td class="n good">3.1 → 1.4 s</td><td class="n meh">4.0 → 4.2 s</td></tr>
+    </tbody></table></div>
+    <p class="small muted">El LCP del inicio sigue cerca de 4 s porque el carrusel arma las fotos con JavaScript, y el servidor local es más lento que Vercel. Hay que medirlo en producción después de publicar.</p>
+    <h3>Lo que queda, a propósito</h3>
+    <p>Fotos y textos (C1, C2, A1, M4), el blog (A3), el perfil de Google Business (M10) y decidir si los testimonios visibles son de clientes reales.</p>
+  </div>
+</section>
+
+<section class="band alt" id="plan">
+  <div class="in">
+    <h2>Plan de acción, de lo urgente a lo opcional</h2>
+    <p class="muted">Las páginas se generan con <code>node scripts/build.mjs</code> a partir de <code>src/</code>. Los cambios van en <code>src/</code>, no en los <code>.html</code> de la raíz.</p>
+
+    <div class="tier c">
+      <header><b>Crítico</b><p>Arreglar ya</p></header>
+      <div>
+        <div class="task"><h3>C1. Quitar del sitio todos los marcadores “Aquí irá…”</h3>
+          <p><span class="k">Dónde:</span> <code>src/paginas/index.html</code>, <code>src/paginas/sobre-mi.html</code> y <code>src/plantillas/servicio.mjs</code> (quinceañeras, sesión XV, maternidad, familia, parejas).</p>
+          <p><span class="k">Cómo:</span> por cada hueco, poner la foto o el texto real, o no generar el bloque hasta tenerlo.</p>
+          <p><span class="k">Verificar:</span> <code>curl -s https://www.ascontentmedia.com/ | grep -c "Aquí irá"</code> da 0 en todas las páginas, también en el HTML ya renderizado.</p></div>
+        <div class="task"><h3>C2. Subir fotos para los 5 servicios que no tienen ninguna</h3>
+          <p><span class="k">Dónde:</span> admin → portafolio. Hoy solo existen baby-shower, bautizo, bodas, bridal-shower, cumpleanos, deportes y festivales.</p>
+          <p><span class="k">Si aún no hay fotos:</span> sacar esas páginas del sitemap y del menú, con <code>noindex</code>, hasta tener 4–6 fotos.</p>
+          <p><span class="k">Verificar:</span> cada servicio muestra una foto real en la portada del celular y ningún marcador.</p></div>
+      </div>
+    </div>
+
+    <div class="tier h">
+      <header><b>Alto</b><p>Esta semana</p></header>
+      <div>
+        <div class="task"><h3>A1. Escribir “Mi historia” en Sobre mí y poner fotos de Ana Sofía</h3>
+          <p>En sus palabras: desde cuándo fotografía, cuántos eventos lleva, lugares donde ha trabajado (Huatabampo, Navojoa, Álamos), equipo, por qué hace video además de fotos. Retrato y 1–2 fotos trabajando. Unas 600 palabras o más.</p></div>
+        <div class="task"><h3>A2. Decidir qué hacer con los testimonios y quitar <code>aggregateRating</code> <span class="hecho">Hecho en parte</span></h3>
+          <p><span class="k">Dónde:</span> <code>src/paginas/index.html</code>, JSON-LD del negocio (línea ~98) y el bloque de <code>Review</code>.</p>
+          <ul class="tight"><li>Quitar <code>aggregateRating</code> en cualquier caso.</li><li>Si son clientes reales: dejar los testimonios visibles, quitar el JSON-LD de <code>Review</code> y pedirles la reseña en Google Business Profile.</li><li>Si no son reales: quitarlos del sitio.</li></ul></div>
+        <div class="task"><h3>A3. Que <code>/blog/&lt;inexistente&gt;</code> dé 404 y que el blog no dependa solo de JavaScript</h3>
+          <p><span class="k">Dónde:</span> <code>vercel.json</code> (rewrite a <code>/entrada</code>), <code>js/blog-entrada.js</code>, <code>scripts/build.mjs</code>.</p>
+          <p><span class="k">Mientras esté vacío:</span> quitar <code>/blog</code> del sitemap y del menú (la sección del inicio ya se oculta sola).</p>
+          <p><span class="k">Con entradas:</span> generar cada una como HTML estático en el build, con título, descripción, canonical y <code>BlogPosting</code>, y meterlas al sitemap.</p>
+          <p><span class="k">Verificar:</span> <code>curl -o /dev/null -w "%{http_code}" https://www.ascontentmedia.com/blog/no-existe</code> → 404.</p></div>
+        <div class="task"><h3>A4. Títulos de servicio de unos 60 caracteres <span class="hecho">Hecho</span></h3>
+          <p><span class="k">Dónde:</span> campo <code>head</code> de cada <code>src/servicios/*.mjs</code> (<code>&lt;title&gt;</code>, <code>og:title</code>, <code>twitter:title</code> y <code>WebPage.name</code>).</p>
+          <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Hoy</th><th>Propuesta</th></tr></thead><tbody>
+            <tr><td>Bodas</td><td class="n">80</td><td>Fotógrafa de Bodas en Huatabampo y Navojoa | AS Content</td></tr>
+            <tr><td>Quinceañeras</td><td class="n">87</td><td>Fotos y Video de XV Años en Huatabampo | AS Content Media</td></tr>
+            <tr><td>Maternidad</td><td class="n">78</td><td>Sesión de Fotos de Embarazo en Huatabampo | AS Content</td></tr>
+            <tr><td>Bridal shower</td><td class="n">88</td><td>Fotos de Bridal Shower en Huatabampo y Navojoa | AS Content</td></tr>
+          </tbody></table></div>
+          <p><span class="k">Verificar:</span> ningún <code>&lt;title&gt;</code> indexable pasa de 65 caracteres.</p></div>
+        <div class="task"><h3>A5. Menos CSS que bloquee el dibujado (LCP móvil del inicio: 4.0 s) <span class="hecho">Hecho</span></h3>
+          <ul class="tight"><li>Quitar los <code>@import</code> de <code>styles.css</code> (tokens.css y base.css).</li><li>Que el build junte las 12–15 hojas de cada página en una sola.</li><li>Servir Epilogue (woff2) desde el propio dominio con <code>font-display: swap</code> y <code>preload</code>.</li></ul>
+          <p><span class="k">Verificar:</span> Lighthouse móvil del inicio con LCP menor a 2.5 s.</p></div>
+      </div>
+    </div>
+
+    <div class="tier m">
+      <header><b>Medio</b><p>Este mes</p></header>
+      <div>
+        <div class="task"><h3>M1. Fotos locales en WebP y con <code>srcset</code> <span class="hecho">Hecho en parte</span></h3><p>Las 10 fotos de <code>img/home/</code> son JPG de hasta 1600 px (1.6 MB en el inicio). Versiones de 640, 1024 y 1600 px, o servirlas desde Cloudinary como el portafolio. Ahorro estimado: ~1 MB.</p></div>
+        <div class="task"><h3>M2. Texto alternativo propio para las 27 fotos del portafolio <span class="hecho">Hecho en parte</span></h3><p>Campo <code>alt</code> en el admin, usado en <code>js/home-portafolio.js</code> (hoy todas dicen “Foto de bodas por AS Content Media”). Describir lo que se ve y dónde.</p></div>
+        <div class="task"><h3>M3. <code>alt</code> en la segunda foto de cada servicio <span class="hecho">Hecho</span></h3><p><code>bodas-02.jpg</code>, <code>bautizo-02.jpg</code> y similares tienen <code>alt=""</code> en las páginas de servicio. Reutilizar el que ya tienen en el inicio.</p></div>
+        <div class="task"><h3>M4. Diferenciar las páginas de servicio más parecidas</h3><p>Reescribir preguntas frecuentes y “Así trabajamos” con detalles de cada evento. Meta: menos de 40 % de texto compartido (ver <a href="#contenido">Contenido</a>).</p></div>
+        <div class="task"><h3>M5. Corregir el sitemap <span class="hecho">Hecho en parte</span></h3><p>Quitar <code>politica-privacidad</code> (tiene <code>noindex</code>) y <code>/blog</code> mientras esté vacío.</p></div>
+        <div class="task"><h3>M6. Redirigir <code>/quinceaneras</code> → <code>/quinceañeras</code> <span class="hecho">Hecho</span></h3><p>En <code>vercel.json</code>, <code>redirects</code>: <code>{ "source": "/quinceaneras", "destination": "/quinceañeras", "permanent": true }</code>.</p></div>
+        <div class="task"><h3>M7. Resolver <code>/promo</code> <span class="hecho">Hecho</span></h3><p>Con promoción: <code>&lt;h1&gt;</code> y título en el HTML (no solo por JS) y entrada en el sitemap. Sin promoción: <code>noindex</code> y fuera del menú.</p></div>
+        <div class="task"><h3>M8. Schema de la fundadora y redes <span class="hecho">Hecho</span></h3><ul class="tight"><li><code>founder.sameAs</code> → <code>instagram.com/anasofiaiba</code> (hoy apunta al del negocio).</li><li>Agregar Facebook, TikTok y Google Business a <code>sameAs</code>, si existen.</li><li><code>Person</code> con <code>@id #ana-sofia</code>, <code>image</code>, <code>jobTitle</code> en Sobre mí.</li></ul></div>
+        <div class="task"><h3>M9. Caché larga <span class="hecho">Hecho</span></h3><p>En <code>vercel.json</code>: <code>/css/*</code> y <code>/js/*</code> con <code>public, max-age=31536000, immutable</code>; imágenes, al menos 30 días.</p></div>
+        <div class="task"><h3>M10. Perfil de Google Business</h3><p>No se pudo revisar. Para “fotógrafa en Huatabampo” el mapa local suele pesar más que el sitio: confirmar que existe, que nombre, teléfono y ciudad coinciden, que enlaza al dominio y pedir reseñas a clientas reales.</p></div>
+      </div>
+    </div>
+
+    <div class="tier l">
+      <header><b>Bajo</b><p>Cuando haya tiempo</p></header>
+      <div>
+        <ul class="tight">
+          <li><b>B1.</b> <span class="hecho">Hecho</span> H1 de servicio con la palabra clave además de la frase (“Fotos de embarazo en Huatabampo” sobre “La espera, en fotos”).</li>
+          <li><b>B2.</b> <span class="hecho">Hecho</span> Meta descriptions de inicio, bodas, baby shower, bautizos y quinceañeras a menos de 160 caracteres.</li>
+          <li><b>B3.</b> Enlaces dentro del texto entre servicios relacionados (bodas → parejas, baby shower → maternidad, quinceañeras → sesión de XV).</li>
+          <li><b>B4.</b> <span class="hecho">Hecho</span> <code>FAQPage</code> en las preguntas de cada servicio.</li>
+          <li><b>B5.</b> <span class="hecho">Hecho</span> Copiar <code>favicon.png</code> como <code>/favicon.ico</code>.</li>
+          <li><b>B6.</b> <span class="hecho">Hecho</span> Borrar <code>Disallow: /admin.html</code> de <code>robots.txt</code> (la URL real es <code>/admin</code> y ya tiene <code>noindex</code>).</li>
+          <li><b>B7.</b> <span class="hecho">Hecho</span> Open Graph en <code>politica-privacidad</code>.</li>
+          <li><b>B8.</b> Publicar un rango de precios (“paquetes desde $X”), si el negocio lo acepta.</li>
+          <li><b>B9.</b> Sitemap de imágenes del portafolio, cuando tengan <code>alt</code> propio (M2).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Orden sugerido</h3>
+    <div class="steps">
+      <div><b>~74</b><span>Semana 1</span><p>C1, C2, A2, M5, M6</p></div>
+      <div><b>~78</b><span>Semana 2</span><p>A1, A4, A3 (quitar blog vacío)</p></div>
+      <div><b>~82</b><span>Semanas 3–4</span><p>A5, M1, M2, M3, M9</p></div>
+      <div><b>85+</b><span>Mes 2</span><p>M4, M7, M8, M10, blog estático y tareas bajas</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="tecnico">
+  <div class="in">
+    <div class="head"><h2>SEO técnico: casi todo en orden</h2><span class="pill">82 / 100</span></div>
+    <div class="grid2">
+      <div>
+        <h3>Lo que está bien</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Revisión</th><th>Resultado</th></tr></thead><tbody>
+          <tr><td><code>http://</code> y dominio sin www → <code>https://www.</code></td><td class="good">308, máximo 2 saltos</td></tr>
+          <tr><td><code>pagina-ascontentmedia.vercel.app</code> → dominio propio</td><td class="good">308</td></tr>
+          <tr><td><code>/index.html</code>, <code>/bodas.html</code> → URL limpia</td><td class="good">308 (<code>cleanUrls</code>)</td></tr>
+          <tr><td>Canonical de cada página</td><td class="good">URL limpia final en las 30</td></tr>
+          <tr><td>Sitemap</td><td class="good">17 URLs limpias, <code>lastmod</code> 17 dic</td></tr>
+          <tr><td>Página inexistente</td><td class="good">404 real</td></tr>
+          <tr><td>HSTS y headers de seguridad</td><td class="good">Todos presentes</td></tr>
+          <tr><td><code>lang="es-MX"</code> y viewport</td><td class="good">En todas</td></tr>
+          <tr><td><code>/admin</code></td><td class="good"><code>noindex, nofollow</code></td></tr>
+          <tr><td>Galerías <code>/galeria-*</code></td><td class="good"><code>noindex, follow</code>, fuera del sitemap</td></tr>
+          <tr><td>Archivos internos (<code>.md</code>, <code>src/</code>, <code>scripts/</code>)</td><td class="good">No se publican (404)</td></tr>
+        </tbody></table></div>
+      </div>
+      <div>
+        <h3>Problemas</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Problema</th><th>Prioridad</th></tr></thead><tbody>
+          <tr><td><code>/blog/&lt;lo-que-sea&gt;</code> responde 200; la entrada no encontrada solo agrega <code>noindex</code> con JavaScript (soft 404).</td><td class="bad">Alta</td></tr>
+          <tr><td>Las entradas del blog se pintan solo con JS desde Firestore: el HTML trae título genérico, sin canonical ni descripción. Los bots de IA no ejecutan JS y no entran al sitemap.</td><td class="bad">Alta</td></tr>
+          <tr><td><code>politica-privacidad</code> en el sitemap con <code>noindex</code>.</td><td class="meh">Media</td></tr>
+          <tr><td><code>/promo</code> indexable, sin <code>&lt;h1&gt;</code>, 121 palabras, título “Promo | AS Content Media”, fuera del sitemap.</td><td class="meh">Media</td></tr>
+          <tr><td><code>/quinceaneras</code> da 404; la galería usa <code>galeria-quinceaneras</code> sin ñ.</td><td class="meh">Media</td></tr>
+          <tr><td><code>robots.txt</code> bloquea <code>/admin.html</code>, pero la URL real es <code>/admin</code>. No hace daño (tiene <code>noindex</code>), pero la regla no hace nada.</td><td>Baja</td></tr>
+          <tr><td><code>/favicon.ico</code> da 404 (el <code>favicon.png</code> declarado sí funciona).</td><td>Baja</td></tr>
+          <tr><td>Política de privacidad y galerías sin Open Graph; la política tampoco declara favicon.</td><td>Baja</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec alt" id="contenido">
+  <div class="in">
+    <div class="head"><h2>Contenido: el producto son las fotos, y faltan donde más se notan</h2><span class="pill">48 / 100</span></div>
+    <p>Google evalúa si la página demuestra experiencia real. Una página de maternidad sin fotos de maternidad no lo demuestra.</p>
+    <div class="grid2">
+      <div>
+        <h3>Marcadores visibles después de cargar el JavaScript</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Marcadores</th><th>Qué falta</th></tr></thead><tbody>
+          <tr><td>Inicio</td><td class="n bad">15</td><td>Retrato de Ana Sofía; tarjetas de quinceañera, maternidad, familia, pareja y sesión en exteriores (repetidas en el carrusel)</td></tr>
+          <tr><td>Sobre mí</td><td class="n bad">6</td><td>Texto “Mi historia”, retrato, 3 fotos personales, 2 fotos trabajando</td></tr>
+          <tr><td>Quinceañeras, sesión XV, maternidad, familia, parejas</td><td class="n bad">2 c/u</td><td>Foto de portada y carrusel</td></tr>
+          <tr><td>Bodas, baby shower, bautizos, cumpleaños, bridal shower, deportes, festivales</td><td class="n good">0</td><td>El portafolio los reemplaza</td></tr>
+        </tbody></table></div>
+        <h3>Experiencia y autoría</h3>
+        <p><b>Fortalezas:</b> voz cercana en primera persona, nombre de la fotógrafa, ciudades concretas, proceso paso a paso, preguntas frecuentes con plazos y anticipación, 27 fotos reales en el portafolio.</p>
+        <p><b>Faltan:</b> la historia de Ana Sofía (años, eventos, formación, equipo), fotos de ella, trabajos con lugar y fecha (“Boda en Huatabampito, 2025”), enlace a Google Business y reseñas verificables fuera del sitio.</p>
+        <h3>Testimonios</h3>
+        <p>Cinco testimonios en el inicio (“Mariana R.”, “Sofía A.”, “Familia Mendoza”, “Karen y Luis”…) marcados como <code>Review</code> con <code>aggregateRating</code>, sin foto, fecha ni enlace. <b>Si no son de clientes reales, hay que quitarlos:</b> inventar reseñas viola las políticas de Google y la ley de protección al consumidor. Si son reales, pedir que los publiquen en Google Business, donde sí cuentan para el mapa local.</p>
+      </div>
+      <div>
+        <h3>Palabras por página</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Palabras</th><th>Comentario</th></tr></thead><tbody>
+          <tr><td>Inicio</td><td class="n">1,187</td><td class="good">Bien</td></tr>
+          <tr><td>Bodas, quinceañeras, baby shower, bautizos</td><td class="n">810–835</td><td class="good">Bien</td></tr>
+          <tr><td>Cumpleaños, bridal shower, deportes, festivales</td><td class="n">727–743</td><td class="meh">Aceptable, muy parecidas entre sí</td></tr>
+          <tr><td>Sesión XV, maternidad, familia, parejas</td><td class="n">512–525</td><td class="bad">Delgadas y sin fotos</td></tr>
+          <tr><td>Sobre mí</td><td class="n">399</td><td class="bad">El centro es un hueco</td></tr>
+          <tr><td>Contacto</td><td class="n">249</td><td>Normal para su función</td></tr>
+          <tr><td>Blog</td><td class="n">135</td><td class="bad">Vacía</td></tr>
+          <tr><td>Promo</td><td class="n">121</td><td class="bad">Delgada, sin H1</td></tr>
+        </tbody></table></div>
+        <h3>Texto compartido entre páginas de servicio</h3>
+        <p class="small muted">Porcentaje de frases de 5 palabras iguales. Arriba de 50 %, Google puede quedarse con una sola de las dos.</p>
+        <div class="sim">
+          <div><span>Deportes ↔ Festivales</span><i><s class="lo" style="width:63%"></s></i><em>63 %</em></div>
+          <div><span>Cumpleaños ↔ Festivales</span><i><s class="lo" style="width:62%"></s></i><em>62 %</em></div>
+          <div><span>Sesión XV ↔ Maternidad</span><i><s style="width:49%"></s></i><em>49 %</em></div>
+          <div><span>Maternidad ↔ Familia</span><i><s style="width:48%"></s></i><em>48 %</em></div>
+          <div><span>Parejas ↔ Familia</span><i><s style="width:44%"></s></i><em>44 %</em></div>
+          <div><span>Bodas ↔ Bautizos</span><i><s style="width:32%"></s></i><em>32 %</em></div>
+          <div><span>Bodas ↔ Quinceañeras</span><i><s style="width:32%"></s></i><em>32 %</em></div>
+        </div>
+        <p class="small">El origen es <code>src/plantillas/textos-servicio.mjs</code> y <code>preguntas.mjs</code>; lo que más se repite son las preguntas frecuentes y los pasos de reserva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="onpage">
+  <div class="in">
+    <div class="head"><h2>On-page: títulos demasiado largos y H1 sin la palabra clave</h2><span class="pill">72 / 100</span></div>
+    <div class="grid2">
+      <div>
+        <h3>Títulos</h3>
+        <p>Las 13 páginas de servicio siguen el patrón “Fotografía y Video para X en Huatabampo, Navojoa y Sonora | AS Content Media” y miden <b>75–88 caracteres</b>. Google corta cerca de 60, así que la marca casi nunca se ve.</p>
+        <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th class="n">Largo</th><th>Título actual</th></tr></thead><tbody>
+          <tr><td>Bridal shower</td><td class="n bad">88</td><td>Fotografía y Video para Bridal Shower en Huatabampo, Navojoa y Sonora | AS Content Media</td></tr>
+          <tr><td>Quinceañeras</td><td class="n bad">87</td><td>Fotografía y Video para Quinceañeras en Huatabampo, Navojoa y Sonora | AS Content Media</td></tr>
+          <tr><td>Parejas</td><td class="n bad">86</td><td>Sesión de Fotos de Pareja y Preboda en Huatabampo, Navojoa y Sonora | AS Content Media</td></tr>
+          <tr><td>Promo</td><td class="n meh">24</td><td>Promo | AS Content Media (demasiado genérico)</td></tr>
+        </tbody></table></div>
+        <h3>Meta descriptions</h3>
+        <p>Pasan de 160 caracteres en inicio (185), bodas (179), baby shower (171), bautizos (171) y quinceañeras (166). Las demás están entre 131 y 155.</p>
+      </div>
+      <div>
+        <h3>Encabezados</h3>
+        <ul class="tight">
+          <li>Todas las páginas indexables tienen un solo <code>&lt;h1&gt;</code>, salvo <code>/promo</code>, que no tiene.</li>
+          <li>Los H1 de servicio son frases emotivas sin el servicio (“La espera, en fotos”, “Cada año, una historia nueva”). El título y el H2 compensan, pero un H1 con el servicio ayudaría a Google y a los lectores de IA.</li>
+          <li>La jerarquía de H2 es ordenada y consistente.</li>
+        </ul>
+        <h3>Enlazado interno</h3>
+        <p>Cada página enlaza a 18–19 páginas internas (menú, pie y “También fotografiamos”) y no hay páginas huérfanas en el sitemap. Faltan enlaces dentro del texto entre servicios relacionados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec alt" id="schema">
+  <div class="in">
+    <div class="head"><h2>Schema: completo y válido, con un riesgo en las reseñas</h2><span class="pill">68 / 100</span></div>
+    <div class="grid2">
+      <div>
+        <h3>Lo que hay</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th>Tipos</th></tr></thead><tbody>
+          <tr><td>Inicio</td><td><code>LocalBusiness</code>+<code>Photographer</code> (dirección, geo, horario, áreas, logo, fundadora), <code>WebSite</code>, 3 <code>Service</code>, <code>WebPage</code>, <code>FAQPage</code>, 5 <code>Review</code></td></tr>
+          <tr><td>13 servicios</td><td><code>Service</code>, <code>BreadcrumbList</code>, <code>WebPage</code></td></tr>
+          <tr><td>Sobre mí</td><td><code>AboutPage</code>, <code>BreadcrumbList</code></td></tr>
+          <tr><td>Contacto</td><td><code>ContactPage</code>, <code>BreadcrumbList</code></td></tr>
+          <tr><td>Blog</td><td><code>Blog</code>, <code>BreadcrumbList</code></td></tr>
+          <tr><td>Promo</td><td><code>BreadcrumbList</code></td></tr>
+        </tbody></table></div>
+        <p class="small muted">Todo el JSON-LD se lee sin errores de sintaxis.</p>
+      </div>
+      <div>
+        <h3>Problemas</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Problema</th><th>Prioridad</th></tr></thead><tbody>
+          <tr><td><code>aggregateRating</code> y <code>Review</code> sobre el propio negocio. Quitar <code>aggregateRating</code>, y los <code>Review</code> si no son verificables.</td><td class="bad">Alta</td></tr>
+          <tr><td><code>founder.sameAs</code> apunta a <code>@ascontentmedia</code>; el personal es <code>@anasofiaiba</code>.</td><td class="meh">Media</td></tr>
+          <tr><td><code>sameAs</code> del negocio solo tiene Instagram.</td><td class="meh">Media</td></tr>
+          <tr><td>Falta un <code>Person</code> propio para Ana Sofía en Sobre mí, enlazado por <code>@id</code>.</td><td class="meh">Media</td></tr>
+          <tr><td><code>Offer</code> sin <code>price</code> en todos los servicios: no da error, pero no aporta.</td><td>Baja</td></tr>
+          <tr><td>Preguntas frecuentes de servicio sin <code>FAQPage</code> (útil para buscadores con IA, ya no da resultado enriquecido).</td><td>Baja</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="rendimiento">
+  <div class="in">
+    <div class="head"><h2>Rendimiento: el inicio en celular tarda 4 s en mostrar la foto principal</h2><span class="pill">72 / 100</span></div>
+    <p>Sin datos de usuarios reales de Chrome (CrUX): el sitio todavía tiene poco tráfico. Datos de laboratorio con Lighthouse 12 local; varían ±0.5 s entre corridas. Google considera bueno un LCP menor a 2.5 s.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Página</th><th>Dispositivo</th><th class="n">Nota</th><th class="n">FCP</th><th class="n">LCP</th><th class="n">TBT</th><th class="n">CLS</th></tr></thead><tbody>
+      <tr><td>Inicio</td><td>Móvil</td><td class="n">82</td><td class="n">3.1 s</td><td class="n bad">4.0 s</td><td class="n">0 ms</td><td class="n">0</td></tr>
+      <tr><td>Inicio</td><td>Escritorio</td><td class="n">84</td><td class="n">1.6 s</td><td class="n good">1.8 s</td><td class="n">0 ms</td><td class="n">0.001</td></tr>
+      <tr><td>Bodas</td><td>Móvil</td><td class="n">88</td><td class="n">3.0 s</td><td class="n meh">3.1 s</td><td class="n">0 ms</td><td class="n">0</td></tr>
+      <tr><td>Maternidad</td><td>Móvil</td><td class="n">97</td><td class="n">2.2 s</td><td class="n good">2.2 s</td><td class="n">0 ms</td><td class="n">0</td></tr>
+    </tbody></table></div>
+    <p class="small muted">Maternidad sale rápida porque no tiene fotos: su LCP es el texto del marcador.</p>
+    <div class="grid2">
+      <div>
+        <h3>Causas, en orden de impacto</h3>
+        <ol class="tight" style="padding-left:1.2em">
+          <li><b>CSS que bloquea el dibujado.</b> 12 hojas más Google Fonts en el inicio, y <code>styles.css</code> importa <code>tokens.css</code> y <code>base.css</code>. Ahorro estimado: 1.5–1.7 s en móvil. De los 4 s de LCP, 2 s son espera al CSS con la foto ya descargada.</li>
+          <li><b>Imágenes pesadas y sin tamaños para celular.</b> 1.6 MB; JPG de 1068–1600 px servidos igual a una pantalla de 390 px. Ahorro: ~1 MB.</li>
+          <li><b>Caché de 1 día</b> en imágenes, CSS y JS, aunque CSS y JS ya llevan <code>?v=hash</code>.</li>
+          <li><b>Google Fonts externo:</b> dos conexiones extra antes de pintar texto.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Lo que ya está bien</h3>
+        <ul class="tight">
+          <li>La foto principal tiene <code>fetchpriority="high"</code> y dimensiones.</li>
+          <li>Sin saltos de diseño (CLS 0).</li>
+          <li>JavaScript mínimo (8 KB) y TBT de 0 ms, así que INP no debería ser problema.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec alt" id="imagenes">
+  <div class="in">
+    <div class="head"><h2>Imágenes: buenos textos alternativos, pero el portafolio es casi invisible para Google</h2><span class="pill">45 / 100</span></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Revisión</th><th>Resultado</th></tr></thead><tbody>
+      <tr><td><code>alt</code> descriptivo en portadas y tarjetas del inicio</td><td class="good">Muy buenos (“Novios de rodillas frente al altar de la Virgen de Guadalupe…”)</td></tr>
+      <tr><td><code>width</code>/<code>height</code> declarados</td><td class="good">Sí</td></tr>
+      <tr><td><code>loading="lazy"</code> en las de abajo</td><td class="good">Sí</td></tr>
+      <tr><td>WebP/AVIF en las 10 fotos locales</td><td class="bad">Todas JPG</td></tr>
+      <tr><td><code>srcset</code> en fotos locales</td><td class="bad">Ninguna</td></tr>
+      <tr><td>Segunda foto de cada servicio (<code>bodas-02</code>, <code>bautizo-02</code>)</td><td class="bad"><code>alt=""</code> en una foto real</td></tr>
+      <tr><td>27 fotos del portafolio (Cloudinary)</td><td class="meh">Solo por JS, con <code>alt</code> genérico; en Firestore no tienen campo <code>alt</code></td></tr>
+      <tr><td>Logo</td><td><code>alt=""</code>, aceptable porque el nombre está al lado como texto</td></tr>
+    </tbody></table></div>
+    <p>El portafolio es lo más valioso del sitio para Google Imágenes (“fotógrafa de bodas Huatabampo”), y hoy no está en el HTML, no tiene textos propios y no hay sitemap de imágenes.</p>
+  </div>
+</section>
+
+<section class="band sec" id="ia">
+  <div class="in">
+    <div class="head"><h2>Búsqueda con IA: bien preparada, salvo lo que solo existe en JavaScript</h2><span class="pill">75 / 100</span></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Revisión</th><th>Resultado</th></tr></thead><tbody>
+      <tr><td><code>robots.txt</code> permite GPTBot, OAI-SearchBot, ClaudeBot y PerplexityBot</td><td class="good">Sí</td></tr>
+      <tr><td><code>llms.txt</code> con servicios, plazos, cobertura y contacto</td><td class="good">Muy completo</td></tr>
+      <tr><td>Preguntas frecuentes con respuestas concretas</td><td class="good">Fáciles de citar</td></tr>
+      <tr><td>Servicios e inicio en HTML sin depender de JS</td><td class="good">Sí</td></tr>
+      <tr><td>Blog y portafolio</td><td class="bad">Solo por JS: los bots de IA no los ven</td></tr>
+      <tr><td>Datos propios citables (eventos, años, lugares)</td><td class="bad">No hay</td></tr>
+      <tr><td>Marcadores “Aquí irá…”</td><td class="bad">Una IA puede citarlos tal cual</td></tr>
+      <tr><td>Precios</td><td class="meh">“Precio por WhatsApp”: el sitio no responde “¿cuánto cobra una fotógrafa de bodas en Navojoa?”</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band sec alt" id="marzo">
+  <div class="in">
+    <h2>Desde la auditoría de marzo se resolvió casi todo lo técnico</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Hallazgo de marzo</th><th>Hoy</th></tr></thead><tbody>
+      <tr><td>Canonicals con <code>.html</code> e inconsistentes con <code>cleanUrls</code></td><td class="good">Resuelto</td></tr>
+      <tr><td><code>aggregateRating</code> con números como texto</td><td class="good">Resuelto (el problema ahora es que sean reseñas propias)</td></tr>
+      <tr><td>Favicon y apple-touch-icon faltantes</td><td class="good">Resuelto (<code>/favicon.ico</code> sigue en 404, menor)</td></tr>
+      <tr><td>Headers de seguridad faltantes</td><td class="good">Resuelto</td></tr>
+      <tr><td>Sin <code>&lt;img&gt;</code> reales</td><td class="meh">Parcial: 10 fotos en HTML y 27 por JS; 5 servicios siguen sin fotos</td></tr>
+      <tr><td>Dominio <code>vercel.app</code></td><td class="good">Dominio propio con redirección 308</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer class="band" id="metodo">
+  <div class="in">
+    <h2>Cómo se hizo y qué no se pudo revisar</h2>
+    <p>Negocio detectado: fotógrafa y videógrafa de eventos con base en Huatabampo, Sonora; fundadora Ana Sofía; conversión por WhatsApp; 13 páginas de servicio.</p>
+    <p>Rastreo propio de las 30 URLs enlazadas desde el inicio, respetando <code style="background:oklch(26% 0 0)">robots.txt</code>; lectura de los datos de Firestore que alimentan el portafolio y el blog; Lighthouse 12 en Chrome local (la API pública de PageSpeed respondió 429 por límite de uso); capturas de escritorio y celular.</p>
+    <p>Sin acceso a Search Console, Google Business Profile, backlinks ni posiciones reales en Google: esos datos cambiarían la nota de autoridad y de contenido.</p>
+  </div>
+</footer>
+
+</body>
+</html>

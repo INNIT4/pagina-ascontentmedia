@@ -5,7 +5,7 @@ export default {
   archivo: 'deportes.html',
   seo: {
     ruta: '/deportes',
-    titulo: 'Fotografía y Video Deportivo en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Fotografía Deportiva en Huatabampo y Navojoa | AS Content Media',
     descripcion: 'Fotografía y video de partidos, torneos y eventos deportivos en Huatabampo, Navojoa, Ciudad Obregón y todo Sonora. Cotiza por WhatsApp.',
     nombre: 'Fotografía y Video Deportivo en Huatabampo, Navojoa y Sonora',
     tipo: 'Sports Photography and Videography',

@@ -96,10 +96,4 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://www.ascontentmedia.com/politica-privacidad</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
-  </url>
 </urlset>

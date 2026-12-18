@@ -5,7 +5,7 @@ export default {
   archivo: 'festivales.html',
   seo: {
     ruta: '/festivales',
-    titulo: 'Fotografía y Video de Festivales en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Fotos de Festivales en Huatabampo y Navojoa | AS Content Media',
     descripcion: 'Fotografía y video de festivales, ferias y eventos culturales en Huatabampo, Navojoa, Ciudad Obregón y todo Sonora. Cotiza por WhatsApp.',
     nombre: 'Fotografía y Video de Festivales en Huatabampo, Navojoa y Sonora',
     tipo: 'Event Photography and Videography',

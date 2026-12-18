@@ -6,7 +6,7 @@ export default {
   archivo: 'parejas.html',
   seo: {
     ruta: '/parejas',
-    titulo: 'Sesión de Fotos de Pareja y Preboda en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Fotos de Pareja y Preboda en Huatabampo | AS Content Media',
     descripcion: 'Sesión de fotos de pareja, preboda y save the date en Huatabampo, Navojoa y todo Sonora. Fotos naturales, sin poses forzadas. Cotiza por WhatsApp.',
     nombre: 'Sesión de Fotos de Pareja y Preboda en Huatabampo, Navojoa y Sonora',
     tipo: 'Engagement and Couple Photography',

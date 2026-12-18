@@ -18,7 +18,7 @@ function portada(d) {
   return `<section class="portada-serv portada-serv--${d.foto ? 'foto' : 'pendiente'}" aria-labelledby="hero-title">
     ${fondo}
     <div class="container portada-serv__sobre">
-      <h1 id="hero-title">${d.titulo}</h1>
+      <h1 id="hero-title"><span class="portada-serv__clave">${d.etiqueta} en Huatabampo</span> ${d.titulo}</h1>
       <p class="lead">${d.lead}</p>
       <div class="actions">
         <a class="btn" href="${wa(d.wa)}" target="_blank" rel="noopener"><!-- @icono-wa --> ${d.boton}</a>
@@ -128,7 +128,7 @@ const incluye = d => !d.incluye ? '' : `<div class="container ev-incluye">
 // Precios: franja con foto (fotoPrecios, si la hay) y debajo los paquetes; las sesiones no tienen paquetes, solo el botón
 function precios(d) {
   const f = d.fotoPrecios;
-  const foto = f ? `<img class="banda__foto" src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" style="object-position: ${f.pos}" alt="">` : '';
+  const foto = f ? `<img class="banda__foto" src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" style="object-position: ${f.pos}" alt="${f.alt || ''}">` : '';
   const cuerpo = d.paquetes ? paquetes(d) : `<div class="container ev-precios__sesion">
     <p class="lead">Te cotizamos según el lugar, la duración y la ciudad. Fuera de Huatabampo se suma el traslado, según la distancia.</p>
     <a class="btn" href="${wa(d.wa)}" target="_blank" rel="noopener">Consultar precio</a>
@@ -171,6 +171,16 @@ const preguntas = d => !d.preguntas ? '' : `<section class="faq ev-faq" id="faq"
   </div>
 </section>`;
 
+// Las mismas preguntas en JSON-LD (FAQPage), para buscadores y asistentes con IA
+const faqJsonld = d => !d.preguntas ? '' : `
+  <script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: d.preguntas.map(([p, r]) => ({ '@type': 'Question', name: p, acceptedAnswer: { '@type': 'Answer', text: r } })),
+}, null, 2)}
+  </script>`;
+
 const otros = d => `<nav class="ev-otros" aria-labelledby="otros-title">
   <div class="container">
     <h2 id="otros-title">${d.otrosTitulo || 'También fotografiamos'}</h2>
@@ -196,7 +206,7 @@ export function render(d) {
   return `<!DOCTYPE html>
 <html lang="es-MX">
 <head>
-  ${head}
+  ${head}${faqJsonld(d)}
 <!-- @comun -->
   <link rel="stylesheet" href="/css/home/sections.css">
   <link rel="stylesheet" href="/css/home/visor.css">

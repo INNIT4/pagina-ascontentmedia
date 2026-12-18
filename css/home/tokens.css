@@ -1,3 +1,12 @@
+/* Epilogue servida desde el propio sitio (antes venía de Google Fonts): un archivo variable, pesos 400 a 700, letras latinas */
+@font-face {
+  font-family: "Epilogue";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/epilogue-latin.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;

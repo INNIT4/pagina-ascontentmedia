@@ -9,7 +9,7 @@ const ligera = url => url.includes('res.cloudinary.com') ? url.replace('/upload/
 // La API REST envuelve cada valor en su tipo: { url: { stringValue: '...' } }
 const leerItem = v => {
   const f = v.mapValue.fields;
-  return { type: f.type?.stringValue, url: f.url?.stringValue, thumb: f.thumb?.stringValue };
+  return { type: f.type?.stringValue, url: f.url?.stringValue, thumb: f.thumb?.stringValue, alt: f.alt?.stringValue };
 };
 
 function crearMedio(item, titulo) {
@@ -23,7 +23,7 @@ function crearMedio(item, titulo) {
   }
   const img = document.createElement('img');
   img.src = ligera(item.url);
-  img.alt = `Foto de ${titulo} por AS Content Media`;
+  img.alt = item.alt || `Foto de ${titulo} por AS Content Media`; // la descripción que pone Ana Sofía en el admin
   img.loading = 'lazy';
   img.decoding = 'async';
   // Botón que abre la foto en el visor (js/home-visor.js) en tamaño completo

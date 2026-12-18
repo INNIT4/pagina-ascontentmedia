@@ -146,6 +146,17 @@ async function setCover(item) {
   loadMediaGrid();
 }
 
+// Descripción de la foto (alt): la leen Google y los lectores de pantalla. La usa js/home-portafolio.js.
+async function setAlt(item) {
+  const alt = prompt('Describe la foto en una frase: qué se ve y dónde.\nEjemplo: Novios bailando en la recepción, en una hacienda de Álamos.', item.alt || '');
+  if (alt === null) return;
+  const snap = await getDoc(doc(db, 'portafolio', currentEvent));
+  const data = snap.exists() ? snap.data() : {};
+  const items = (data.items || []).map(i => i.id === item.id ? { ...i, alt: alt.trim() } : i);
+  await setDoc(doc(db, 'portafolio', currentEvent), { ...data, items });
+  loadMediaGrid();
+}
+
 /* =============================================
    MEDIA GRID
    ============================================= */
@@ -195,7 +206,7 @@ function buildMediaItem(item) {
   } else {
     const img = document.createElement('img');
     img.src = item.url;
-    img.alt = item.name || '';
+    img.alt = item.alt || item.name || '';
     img.loading = 'lazy';
     div.appendChild(img);
   }
@@ -220,6 +231,16 @@ function buildMediaItem(item) {
   if (!isCover) coverBtn.addEventListener('click', e => { e.stopPropagation(); setCover(item); });
   else coverBtn.disabled = true;
   overlay.appendChild(coverBtn);
+
+  // Descripción (solo fotos)
+  if (item.type !== 'video') {
+    const altBtn = document.createElement('button');
+    altBtn.className = 'media-item__set-cover';
+    altBtn.textContent = item.alt ? 'Editar descripción' : 'Agregar descripción';
+    altBtn.title = item.alt || 'Sin descripción';
+    altBtn.addEventListener('click', e => { e.stopPropagation(); setAlt(item); });
+    overlay.appendChild(altBtn);
+  }
 
   // Delete button
   const deleteBtn = document.createElement('button');

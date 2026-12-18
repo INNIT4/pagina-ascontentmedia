@@ -3,11 +3,14 @@
 // - src/partes/<nombre>.html se inserta donde la página diga <!-- @nombre --> (también dentro de otras partes).
 // - src/paginas/<nombre>.html sale como <nombre>.html.
 // - src/servicios/<nombre>.mjs se pinta con src/plantillas/servicio.mjs y sale como su "archivo".
-// Además marca en el menú la página actual, versiona CSS y JS por contenido y lista los cuadros de foto pendientes.
+// Además marca en el menú la página actual, mete el CSS dentro de cada página (scripts/css-en-linea.mjs),
+// versiona los JS por contenido y lista los cuadros de foto pendientes.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { cssEnLinea } from './css-en-linea.mjs';
+import { fotosWebp } from './fotos-en-html.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(raiz, 'src');
@@ -49,7 +52,7 @@ function versionar(html) {
 const pendientes = [];
 // waFlota: el texto del mensaje que manda el botón flotante de WhatsApp en esa página (si no, el genérico)
 function escribir(archivo, fuente, waFlota) {
-  let html = versionar(marcarActual(insertarPartes(fuente)));
+  let html = versionar(fotosWebp(cssEnLinea(marcarActual(insertarPartes(fuente)), raiz), raiz));
   if (waFlota) html = html.replace(/(class="wa-flota" href="https:\/\/wa\.me\/\d+\?text=)[^"]*/, (m, inicio) => inicio + waFlota);
   if (/<!-- @/.test(html)) throw new Error(`${archivo}: quedó un marcador sin reemplazar`);
   writeFileSync(join(raiz, archivo), html);

@@ -5,7 +5,7 @@ export default {
   archivo: 'bridal-shower.html',
   seo: {
     ruta: '/bridal-shower',
-    titulo: 'Fotografía y Video para Bridal Shower en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Fotos de Bridal Shower en Huatabampo y Navojoa | AS Content Media',
     descripcion: 'Fotografía y video para bridal shower y despedidas en Huatabampo, Navojoa, Ciudad Obregón y todo Sonora. Fotos editadas, video y reel. Cotiza por WhatsApp.',
     nombre: 'Fotografía y Video para Bridal Shower en Huatabampo, Navojoa y Sonora',
     tipo: 'Bridal Shower Photography and Videography',

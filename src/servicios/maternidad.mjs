@@ -6,7 +6,7 @@ export default {
   archivo: 'maternidad.html',
   seo: {
     ruta: '/maternidad',
-    titulo: 'Sesión de Fotos de Embarazo en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Fotos de Embarazo en Huatabampo y Navojoa | AS Content Media',
     descripcion: 'Sesión de fotos de maternidad y embarazo en Huatabampo, Navojoa y todo Sonora. Fotos naturales y editadas en galería digital. Cotiza por WhatsApp.',
     nombre: 'Sesión de Fotos de Embarazo en Huatabampo, Navojoa y Sonora',
     tipo: 'Maternity Photography',

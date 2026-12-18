@@ -20,6 +20,5 @@ Allow: /
 # Regla global
 User-agent: *
 Allow: /
-Disallow: /admin.html
 
 Sitemap: https://www.ascontentmedia.com/sitemap.xml

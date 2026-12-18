@@ -4,6 +4,7 @@
     { "source": "/blog/:slug", "destination": "/entrada" }
   ],
   "redirects": [
+    { "source": "/quinceaneras", "destination": "/quincea%C3%B1eras", "permanent": true },
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "pagina-ascontentmedia.vercel.app" }],
@@ -35,9 +36,15 @@
       ]
     },
     {
-      "source": "/(.*)\\.(png|jpg|jpeg|webp|avif|svg|ico|woff2|woff)",
+      "source": "/fonts/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|avif|svg|ico)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
       ]
     }
   ]

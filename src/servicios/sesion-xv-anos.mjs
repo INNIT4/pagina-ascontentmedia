@@ -6,7 +6,7 @@ export default {
   archivo: 'sesion-xv-anos.html',
   seo: {
     ruta: '/sesion-xv-anos',
-    titulo: 'Sesión de Fotos de XV Años en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Sesión de XV Años en Huatabampo y Navojoa | AS Content Media',
     descripcion: 'Sesión de fotos para quinceañeras antes de la fiesta, en exteriores o en interiores, en Huatabampo, Navojoa y todo Sonora. Cotiza por WhatsApp.',
     nombre: 'Sesión de Fotos de XV Años en Huatabampo, Navojoa y Sonora',
     tipo: 'Quinceañera Portrait Session',

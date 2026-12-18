@@ -5,7 +5,7 @@ export default {
   archivo: 'cumpleanos.html',
   seo: {
     ruta: '/cumpleanos',
-    titulo: 'Fotografía y Video para Cumpleaños en Huatabampo, Navojoa y Sonora | AS Content Media',
+    titulo: 'Fotos de Cumpleaños en Huatabampo y Navojoa | AS Content Media',
     descripcion: 'Fotografía y video para fiestas de cumpleaños en Huatabampo, Navojoa, Ciudad Obregón y todo Sonora. Fotos editadas, video y reel. Cotiza por WhatsApp.',
     nombre: 'Fotografía y Video para Cumpleaños en Huatabampo, Navojoa y Sonora',
     tipo: 'Birthday Party Photography and Videography',
