@@ -5,6 +5,8 @@
   --color-velo-claro: oklch(99.5% 0.003 100 / 0.35);
   --color-velo-suave: oklch(16% 0 0 / 0.4);
   --color-velo-tarjeta: oklch(99.5% 0.003 100 / 0.84);
+  /* alto de las fotos de servicios: las dos filas caben en una pantalla */
+  --tile-h: clamp(150px, calc((100svh - var(--nav-h) - 320px) / 2), 320px);
 }
 
 /* portada: en portada.css */
@@ -23,10 +25,10 @@
 
 /* servicios: seis tarjetas con foto */
 .servicios { padding-block: var(--section-gap) 0; }
-.servicios h2 { margin-bottom: var(--space-2xl); }
-.servicios__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.servicios h2 { margin-bottom: var(--space-xl); }
+.servicios__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .tile { display: grid; gap: var(--space-md); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); }
-.tile__foto { display: block; aspect-ratio: 4 / 5; height: auto; }
+.tile__foto { display: block; width: 100%; height: var(--tile-h); }
 .tile__txt { display: grid; gap: var(--space-2xs); }
 .tile h3 { font-size: var(--text-xl); }
 .tile:hover h3 { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
@@ -36,7 +38,10 @@
 /* las últimas entradas del blog (se muestra solo si hay): la franja con foto (banda.css) y las tarjetas sobre fondo cálido */
 .blog-ini__cuerpo { padding-block: var(--space-3xl); background: var(--color-paper-2); }
 .blog-ini__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.blog-ini__lista[hidden] { display: none; }
 .blog-ini__mas { margin-top: var(--space-2xl); text-align: center; }
+.blog-ini__lista[hidden] + .blog-ini__mas { margin-top: 0; }
+.blog-ini__cuerpo:has(.blog-ini__lista[hidden]) { padding-block: var(--space-2xl); }
 
 /* cierre: una foto de fondo y encima una tarjeta clara con dos fotos, la pregunta y las acciones */
 .cierre { position: relative; margin-top: var(--section-gap); padding-block: var(--space-3xl); overflow: hidden; }
@@ -54,7 +59,8 @@
   .hola__foto, .hola__texto { grid-column: 1 / -1; }
   .hola__texto { margin-top: var(--space-xl); }
 
-  .servicios__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
+  :root { --tile-h: clamp(120px, calc((100svh - var(--nav-h) - 330px) / 3), 220px); }
+  .servicios__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
   .tile h3 { font-size: var(--text-lg); }
 
   .blog-ini__lista { grid-template-columns: minmax(0, 1fr); }
@@ -63,4 +69,10 @@
   .cierre__tarjeta { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-lg); }
   .cierre .actions { width: 100%; }
   .cierre .btn { flex: 1 1 100%; }
+}
+@media (max-width: 40rem) {
+  /* en celular solo el nombre del servicio, para que las seis tarjetas quepan en la pantalla */
+  .tile p { display: none; }
+  .tile__foto.ph { gap: var(--space-2xs); padding: var(--space-xs); }
+  .tile__foto .ph__tag, .tile__foto .ph__txt { font-size: var(--text-xs); line-height: 1.35; }
 }

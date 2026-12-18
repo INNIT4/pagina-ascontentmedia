@@ -66,12 +66,12 @@ async function llenar() {
     const limite = Number(lista.dataset.limite) || Infinity;
     const nivel = lista.dataset.nivel || '3';
     if (!entradas || !entradas.length) {
-      if (seccion) return; // en el inicio no se muestra nada
+      if (seccion) return; // en el inicio queda la franja con el botón al blog
       aviso(lista, entradas ? 'Pronto habrá historias aquí.' : 'No pudimos cargar las entradas. Intenta de nuevo más tarde.');
       return;
     }
     lista.replaceChildren(...entradas.slice(0, limite).map(e => tarjeta(e, nivel)));
-    if (seccion) seccion.hidden = false;
+    if (seccion) lista.hidden = false;
   });
 }
 
