@@ -41,16 +41,21 @@ const accesos = d => `<nav class="ev-accesos" aria-label="En esta página">
   </ul>
 </nav>`;
 
-// Carrusel corto: las primeras 6 fotos del admin; las demás, en la página de galería
+// Carrusel: la misma tira del inicio (js/portada.js) con las primeras 6 fotos del admin; las demás, en la página de galería
 const galeria = d => `<section class="ev-gallery" id="portafolio" aria-labelledby="g-title">
   <div class="container ev-gallery__head">
     <h2 id="g-title">${d.galeria}</h2>
-    <div class="rail-nav">
-      <button type="button" class="btn btn--quiet" data-rail="-1">Anterior</button>
-      <button type="button" class="btn btn--quiet" data-rail="1">Siguiente</button>
+  </div>
+  <div class="tira" data-tira-espera>
+    <ul class="tira__pista" tabindex="0" aria-label="${d.rail}" data-event="${d.evento}" data-max="6"></ul>
+    <div class="container tira__control">
+      <div class="tira__puntos" data-tira="puntos"></div>
+      <button class="tira__btn" type="button" data-tira="pausa" aria-label="Pausar el avance de las fotos">
+        <svg class="tira__icono-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="tira__icono-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
     </div>
   </div>
-  <ul class="rail" tabindex="0" aria-label="${d.rail}" data-event="${d.evento}" data-max="6"></ul>
   <p class="container ev-gallery__mas"><a class="link" href="${rutaGaleria(d)}">Ver la galería completa</a></p>
 </section>`;
 
@@ -180,6 +185,7 @@ export function render(d) {
   <link rel="stylesheet" href="/css/home/servicio.css">
   <link rel="stylesheet" href="/css/home/servicio-portada.css">
   <link rel="stylesheet" href="/css/home/banda.css">
+  <link rel="stylesheet" href="/css/home/portada.css">
   <link rel="stylesheet" href="/css/home/servicio-bloques.css">
 </head>
 <body>
@@ -210,6 +216,7 @@ ${cierre(d)}
 <!-- @visor -->
 
 <script src="/js/home.js"></script>
+<script src="/js/portada.js"></script>
 <script type="module" src="/js/home-portafolio.js"></script>
 <script type="module" src="/js/home-visor.js"></script>
 <script type="module" src="/js/servicio-trabajo.js"></script>

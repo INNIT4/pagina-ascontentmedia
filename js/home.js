@@ -1,4 +1,4 @@
-// Pestañas (testimonios) y botones Anterior / Siguiente del riel de fotos. El menú está en nav.js.
+// Pestañas (testimonios). El menú está en nav.js.
 (function () {
   // Pestañas accesibles: flechas, Inicio y Fin mueven el foco y la selección
   function setupTabs(root) {
@@ -28,13 +28,4 @@
     if (first) select(first, false);
   }
   document.querySelectorAll('[data-switch]').forEach(setupTabs);
-
-  // Botones Anterior / Siguiente del riel de fotos de cada servicio
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('[data-rail]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var rail = document.querySelector('#portafolio .rail');
-      if (rail) rail.scrollBy({ left: Number(btn.dataset.rail) * rail.clientWidth * 0.6, behavior: still ? 'auto' : 'smooth' });
-    });
-  });
 })();

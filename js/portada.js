@@ -1,8 +1,8 @@
-// Tira de fotos de la portada: da la vuelta sin fin (siempre hay una foto a cada lado de la del centro),
-// puntitos, arrastre con el mouse, avance automático cada 5 s y botón de pausa.
+// Tira de fotos (portada del inicio y carrusel de cada servicio): da la vuelta sin fin (siempre hay una foto a cada lado
+// de la del centro), puntitos, arrastre con el mouse, avance automático cada 5 s y botón de pausa.
+// Las tiras con data-tira-espera se llenan después (fotos del admin) y las arranca js/home-portafolio.js con window.iniciarTira.
 (function () {
-  var tira = document.querySelector('.tira');
-  if (!tira) return;
+function iniciarTira(tira) {
   var pista = tira.querySelector('.tira__pista');
   var originales = Array.prototype.slice.call(pista.children);
   var N = originales.length;
@@ -82,13 +82,13 @@
   pista.addEventListener('pointerdown', function (e) {
     reiniciar();
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    arrastre = { x: e.clientX, left: pista.scrollLeft, inicio: actual(), movio: false };
-    pista.setPointerCapture(e.pointerId);
+    arrastre = { x: e.clientX, left: pista.scrollLeft, inicio: actual(), movio: false, id: e.pointerId };
   });
   pista.addEventListener('pointermove', function (e) {
     if (!arrastre) return;
     var dx = e.clientX - arrastre.x;
-    if (Math.abs(dx) > 4) { arrastre.movio = true; pista.classList.add('is-arrastrando'); }
+    // la captura empieza hasta que de verdad arrastra, para que un clic normal siga llegando a la foto (visor)
+    if (!arrastre.movio && Math.abs(dx) > 4) { arrastre.movio = true; pista.classList.add('is-arrastrando'); pista.setPointerCapture(arrastre.id); }
     pista.scrollLeft = arrastre.left - dx;
   });
   function soltar() {
@@ -97,6 +97,10 @@
     arrastre = null;
     pista.classList.remove('is-arrastrando');
     if (!movio) return;
+    // el clic que sigue a un arrastre no abre la foto
+    var tapar = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
+    pista.addEventListener('click', tapar, true);
+    setTimeout(function () { pista.removeEventListener('click', tapar, true); }, 0);
     // termina en la foto más cercana; con un arrastre corto, pasa a la de al lado
     var a = actual();
     if (a === inicio && Math.abs(dx) > 40) a += dx > 0 ? 1 : -1;
@@ -136,4 +140,8 @@
   pintarPausa();
   pintarPuntos();
   reiniciar();
+}
+
+window.iniciarTira = iniciarTira;
+document.querySelectorAll('.tira:not([data-tira-espera])').forEach(iniciarTira);
 })();

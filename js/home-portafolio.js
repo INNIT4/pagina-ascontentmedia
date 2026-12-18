@@ -1,4 +1,4 @@
-// Llena las listas de fotos (riel del servicio y cuadrícula de la galería) con lo que Ana Sofía sube desde admin.html
+// Llena las listas de fotos (carrusel del servicio y cuadrícula de la galería) con lo que Ana Sofía sube desde admin.html
 // (colección "portafolio" de Firestore). Usa la API REST: una sola petición, sin el SDK.
 const URL_PORTAFOLIO =
   'https://firestore.googleapis.com/v1/projects/anafotos-f945f/databases/(default)/documents/portafolio?pageSize=100';
@@ -51,6 +51,20 @@ function llenarRiel(riel, items) {
   }));
 }
 
+// Carrusel del servicio (la misma tira del inicio): cada foto toma su forma real (--r = ancho / alto)
+// y luego arranca js/portada.js. Con menos de 2 fotos no hay vuelta ni puntitos: la foto queda al centro.
+async function armarTira(riel) {
+  const tira = riel.closest('.tira');
+  const imgs = [...riel.querySelectorAll('img')];
+  await Promise.all(imgs.map(img => {
+    img.loading = 'eager'; // son pocas y la tira necesita su tamaño para centrarlas
+    const lista = img.complete ? Promise.resolve() : new Promise(fin => { img.onload = img.onerror = fin; setTimeout(fin, 5000); });
+    return lista.then(() => { if (img.naturalWidth) img.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(4)); });
+  }));
+  if (imgs.length < 2) tira.toggleAttribute('data-sola', true);
+  else window.iniciarTira(tira);
+}
+
 async function cargarPortafolio() {
   const rieles = document.querySelectorAll('ul[data-event]');
   let porEvento = {};
@@ -65,7 +79,10 @@ async function cargarPortafolio() {
   } catch {
     porEvento = {}; // sin conexión o sin permiso: cada riel muestra su aviso
   }
-  rieles.forEach(riel => llenarRiel(riel, porEvento[riel.dataset.event] || []));
+  rieles.forEach(riel => {
+    llenarRiel(riel, porEvento[riel.dataset.event] || []);
+    if (riel.classList.contains('tira__pista')) armarTira(riel);
+  });
   // Para las fotos que cambian solas en "Así trabajamos" (js/servicio-trabajo.js)
   document.dispatchEvent(new CustomEvent('portafolio', { detail: { porEvento, ligera } }));
 }

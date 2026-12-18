@@ -11,7 +11,13 @@
 .ev-acceso__titulo { font-size: var(--text-xl); line-height: 1.2; }
 .ev-acceso__txt { font-size: var(--text-sm); color: var(--color-muted); }
 
-/* carrusel: enlace a la galería completa */
+/* carrusel: la tira del inicio (portada.css), un poco más baja. Mientras carga, cada foto reserva forma vertical. */
+.ev-gallery .tira { --tira-h: clamp(320px, 62svh, 600px); }
+.ev-gallery .tira__pista img { --r: 0.75; }
+/* una sola foto: al centro, sin puntitos ni pausa; sin fotos: solo el aviso */
+.tira[data-sola] .tira__pista { justify-content: center; cursor: auto; }
+.ev-gallery .tira__pista:has(.rail__empty) { height: auto; padding-inline: var(--gutter); cursor: auto; }
+.tira[data-sola] .tira__control, .tira:has(.rail__empty) .tira__control { display: none; }
 .ev-gallery__mas { margin-top: var(--space-md); margin-bottom: 0; }
 
 /* frase */
@@ -39,6 +45,9 @@
 .ev-precios__sesion { display: grid; justify-items: center; gap: var(--space-md); padding-top: var(--space-2xl); text-align: center; }
 
 @media (max-width: 60rem) {
+  .ev-gallery .tira { --tira-h: clamp(300px, 46svh, 420px); }
+  /* en el teléfono todas las fotos del carrusel con el mismo alto: las horizontales se recortan a los lados */
+  .ev-gallery .tira__pista img { height: var(--tira-h); width: min(80cqi, var(--tira-h) * var(--r)); aspect-ratio: auto; object-fit: cover; }
   .ev-accesos__lista { gap: var(--space-xs); }
   .ev-acceso { padding: var(--space-md) var(--space-2xs); }
   .ev-acceso__titulo { font-size: var(--text-md); }

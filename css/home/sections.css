@@ -1,18 +1,6 @@
 /* Secciones bajo el hero. El sello de Hallmark y los tokens están en styles.css y tokens.css. */
-:root {
-  --rail-h: clamp(300px, 36vw, 540px);
-  --rail-pad: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
-}
-
-/* ---------- riel de fotos (galerías de cada servicio) ---------- */
-.rail { container-type: inline-size; display: flex; gap: var(--space-xs); margin: 0; padding: 0 var(--rail-pad) var(--space-sm); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-pad); scrollbar-width: thin; }
-.rail > li { flex: none; scroll-snap-align: start; }
-.rail img, .rail video { height: var(--rail-h); width: auto; min-width: calc(var(--rail-h) * 2 / 3); max-width: calc(100cqi - 2 * var(--gutter)); object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
+/* ---------- aviso cuando un servicio aún no tiene fotos ---------- */
 .rail__empty { padding-block: var(--space-md); color: var(--color-muted); }
-.rail:focus-visible { outline-offset: -2px; }
-.rail-nav { display: flex; flex: none; gap: var(--space-xs); }
-.rail-nav .btn { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-sm); }
-html:not(.js) .rail-nav { display: none; }
 
 /* ---------- paquetes: tres filas con su WhatsApp ---------- */
 .plans { padding-block: var(--section-gap-s) 0; }
@@ -58,7 +46,6 @@ html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
 
 /* ---------- pantallas medianas y móviles ---------- */
 @media (max-width: 60rem) {
-  .rail-nav { display: none; }
 
   .plans__head h2, .plans__note { grid-column: 1 / -1; }
   /* en el celular las tarjetas se deslizan de lado, una por pantalla */
