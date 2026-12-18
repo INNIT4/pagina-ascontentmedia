@@ -2,12 +2,9 @@
 :root {
   --color-velo: oklch(16% 0 0 / 0.66);
   --color-velo-0: oklch(16% 0 0 / 0);
-  --portada-h: clamp(320px, 52vh, 600px);
 }
 
-/* portada: la foto a todo lo ancho y, debajo, el título con su acción */
-.portada__foto { margin: 0; height: var(--portada-h); overflow: hidden; background: var(--color-paper-2); }
-.portada__foto img { width: 100%; height: 100%; object-fit: cover; }
+/* portada: la tira de fotos (portada.css) y, debajo, el título con su acción */
 .portada__texto { align-items: end; row-gap: var(--space-lg); padding-top: var(--space-xl); }
 .portada__texto h1 { grid-column: 1 / 8; max-width: 18ch; font-size: var(--text-display-s); line-height: 1.02; }
 .portada__lado { grid-column: 8 / -1; display: grid; gap: var(--space-lg); justify-items: start; }
@@ -54,8 +51,6 @@
 .cierre__ig { font-size: var(--text-sm); }
 
 @media (max-width: 60rem) {
-  :root { --portada-h: auto; }
-  .portada__foto { aspect-ratio: 4 / 3; }
   .portada__texto h1, .portada__lado { grid-column: 1 / -1; }
   .portada__lado .btn { width: 100%; }
 

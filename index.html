@@ -43,7 +43,8 @@
   <link rel="stylesheet" href="/css/home/pie.css?v=931eba47">
   <link rel="stylesheet" href="/css/home/ph.css?v=c24e0b8b">
   <link rel="stylesheet" href="/css/home/sections.css?v=04715d63">
-  <link rel="stylesheet" href="/css/home/inicio.css?v=bf010841">
+  <link rel="stylesheet" href="/css/home/inicio.css?v=3fb0caae">
+  <link rel="stylesheet" href="/css/home/portada.css?v=a62048e8">
   <link rel="stylesheet" href="/css/home/tarjeta-blog.css?v=3d5dad40">
 
   <!-- Schema.org JSON-LD -->
@@ -373,9 +374,36 @@
 <main id="main">
 
 <section class="portada" aria-labelledby="hero-title">
-  <figure class="portada__foto">
-    <img src="/img/home/bodas-02.jpg" width="1320" height="850" fetchpriority="high" style="object-position: 36% 28%" alt="Novia riéndose a carcajadas mientras el novio la toma de la mano en la playa, al atardecer.">
-  </figure>
+  <div class="tira">
+    <ul class="tira__pista" tabindex="0" aria-label="Fotos de eventos de Ana Sofía">
+      <li><img src="/img/home/bodas-02.jpg" width="1320" height="850" fetchpriority="high" style="--r: 1.553" alt="Novia riéndose a carcajadas mientras el novio la toma de la mano en la playa, al atardecer."></li>
+      <li><img src="/img/home/baby-shower-02.jpg" width="1068" height="1600" style="--r: 0.6675" alt="Futura mamá con vestido azul rey, las manos sobre el vientre, frente a un muro de piedra."></li>
+      <li><div class="ph" style="--r: 0.75" role="img" aria-label="Foto pendiente: una quinceañera con su vestido, de cuerpo completo (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Una quinceañera con su vestido, de cuerpo completo. Vertical.</span></div></li>
+      <li><img src="/img/home/bautizo-01.jpg" width="1600" height="1068" loading="lazy" decoding="async" style="--r: 1.498" alt="Bebé con vestido blanco y collar de perlas sonriendo en brazos."></li>
+      <li><img src="/img/home/bodas-03.jpg" width="1173" height="1594" loading="lazy" decoding="async" style="--r: 0.7359" alt="Novios de rodillas frente al altar de la Virgen de Guadalupe; el velo de la novia cae sobre el piso."></li>
+      <li><img src="/img/home/cumpleanos-05.jpg" width="854" height="1280" loading="lazy" decoding="async" style="--r: 0.6672" alt="Mamá e hijo abrazados junto al pastel de cumpleaños."></li>
+      <li><div class="ph" style="--r: 0.75" role="img" aria-label="Foto pendiente: sesión de maternidad, la futura mamá al aire libre con luz de tarde (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Sesión de maternidad: la futura mamá al aire libre, con luz de tarde. Vertical.</span></div></li>
+      <li><img src="/img/home/bridal-shower-01.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="--r: 0.6675" alt="Mesas largas al aire libre bajo series de luces y sombrillas blancas."></li>
+      <li><img src="/img/home/bodas-01.jpg" width="1320" height="855" loading="lazy" decoding="async" style="--r: 1.544" alt="Novios abrazados frente al mar al atardecer; ella lo mira sonriendo."></li>
+      <li><img src="/img/home/deportes-03.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="--r: 0.6675" alt="Bateador con casco rojo esperando el lanzamiento en un campo de béisbol."></li>
+      <li><div class="ph" style="--r: 1.5" role="img" aria-label="Foto pendiente: una familia en exteriores, jugando o caminando juntos (horizontal)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Una familia en exteriores, jugando o caminando juntos. Horizontal.</span></div></li>
+      <li><img src="/img/home/bautizo-02.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="--r: 0.6675" alt="Niño sonriendo de oreja a oreja junto a una mujer, sentados en un sillón."></li>
+      <li><img src="/img/home/festivales-02.jpg" width="960" height="1280" loading="lazy" decoding="async" style="--r: 0.75" alt="Pintura en un caballete con una iglesia al fondo, vista desde una carpa."></li>
+      <li><div class="ph" style="--r: 0.75" role="img" aria-label="Foto pendiente: una pareja en su sesión, abrazados al atardecer (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Una pareja en su sesión, abrazados al atardecer. Vertical.</span></div></li>
+    </ul>
+    <div class="container tira__control">
+      <button class="tira__btn" type="button" data-tira="pausa" aria-label="Pausar el avance de las fotos">
+        <svg class="tira__icono-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="tira__icono-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
+      <button class="tira__btn" type="button" data-tira="ant" aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="tira__btn" type="button" data-tira="sig" aria-label="Foto siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
   <div class="container grid portada__texto">
     <h1 id="hero-title">Fotografía y video de eventos en Huatabampo</h1>
     <div class="portada__lado">
@@ -634,6 +662,7 @@
 
 
 <script src="/js/home.js?v=716e8788"></script>
+<script src="/js/portada.js?v=74ea12ae"></script>
 <script type="module" src="/js/blog-lista.js?v=e3c2eded"></script>
 <a class="wa-flota" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="visually-hidden">Escribir por WhatsApp</span></a>
 <script src="/js/nav.js?v=8f60f39a"></script>
