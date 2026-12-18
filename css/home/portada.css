@@ -38,6 +38,14 @@ html:not(.js) .tira__control { display: none; }
 .portada__redes a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .portada__redes svg { width: 24px; height: 24px; fill: currentColor; }
 
+@media (max-width: 40rem) {
+  /* en el teléfono no hay puntitos: queda solo la pausa, encima de la esquina de la tira */
+  .tira { position: relative; }
+  .tira__puntos { display: none; }
+  .tira__control { position: absolute; right: var(--space-sm); bottom: var(--space-sm); z-index: 1; width: auto; margin: 0; padding: 0; }
+  .portada__texto { padding-top: var(--space-xl); }
+}
+
 @media (max-width: 60rem) {
   :root { --tira-h: clamp(240px, 38svh, 320px); }
   .tira__pista img, .tira__pista .ph { width: min(74cqi, var(--tira-h) * var(--r)); }
