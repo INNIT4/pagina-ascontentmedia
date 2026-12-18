@@ -5,6 +5,7 @@
   --color-velo-claro: oklch(99.5% 0.003 100 / 0.35);
   --color-velo-suave: oklch(16% 0 0 / 0.4);
   --color-velo-tarjeta: oklch(99.5% 0.003 100 / 0.84);
+  --color-sobre-tinta: oklch(80% 0 0);
   /* alto de las fotos de servicios: las dos filas caben en una pantalla */
   --tile-h: clamp(150px, calc((100svh - var(--nav-h) - 320px) / 2), 320px);
 }
@@ -24,8 +25,14 @@
 .hola__cita p { max-width: 34ch; font-size: var(--text-xl); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--color-ink); }
 
 /* servicios: seis tarjetas con foto */
-/* en el inicio, servicios y paquetes ocupan cada uno al menos una pantalla, con su contenido al centro: al ver uno no asoma el siguiente */
-.servicios, .plans { display: grid; align-content: center; min-height: calc(100svh - var(--nav-h)); padding-block: var(--space-xl); }
+/* servicios y paquetes: espacio grande y parejo; los paquetes sobre fondo cálido para que se distingan */
+.servicios { padding-block: var(--section-gap) var(--section-gap-s); }
+.plans { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.plans__list { align-items: start; }
+.plan__foto { display: block; height: clamp(140px, 13vw, 190px); }
+.plan__entrega { font-size: var(--text-sm); color: var(--color-muted); }
+.plan--pick .plan__entrega { color: var(--color-sobre-tinta); }
+.plans__medida { max-width: 60ch; margin: var(--space-2xl) auto 0; text-align: center; color: var(--color-ink-2); }
 .servicios h2 { margin-bottom: var(--space-xl); }
 .servicios__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .tile { display: grid; gap: var(--space-md); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); }
