@@ -28,10 +28,15 @@ export default {
   ],
   "galeria": "Fotos de bodas",
   "rail": "Fotos de bodas",
-  "secciones": [
-    "<section class=\"ev-section\" aria-labelledby=\"s0\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s0\">Cobertura completa</h2></div>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Fotografía editorial</h3><p>Cobertura completa desde la preparación hasta el baile. Fotos editadas con estilo cinematográfico entregadas en galería digital de alta resolución.</p></li>\n        <li class=\"ev-card\"><h3>Video cinematográfico</h3><p>Highlight film de tu boda con música, color y ritmo personalizados. Un video que cuenta la historia de tu día como una película.</p></li>\n        <li class=\"ev-card\"><h3>Reel para redes</h3><p>Reel dinámico optimizado para Instagram y TikTok. El recuerdo perfecto para compartir con familia y amigos el mismo día.</p></li>\n      </ol>\n  </div>\n</section>",
-    "<section class=\"ev-section\" aria-labelledby=\"s1\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s1\">Bodas en todo Sonora</h2></div>\n      <p class=\"ev-text\">Estamos basados en <strong>Huatabampo</strong> y cubrimos toda la geografía de Sonora, bodas íntimas en <strong>Navojoa</strong> y <strong>Ciudad Obregón</strong>, celebraciones coloniales en el pueblo mágico de <strong>Álamos</strong>, bodas en la playa en <strong>San Carlos</strong> y <strong>Guaymas</strong>, y eventos en <strong>Hermosillo</strong> y más. El costo de traslado fuera del municipio de Huatabampo se cotiza según la distancia.</p>\n  </div>\n</section>",
-    "<section class=\"ev-section\" aria-labelledby=\"s2\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s2\">El proceso paso a paso</h2></div>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Reserva tu fecha</h3><p>Escríbenos por WhatsApp con la fecha y ciudad de tu boda. Revisamos disponibilidad y te enviamos una cotización sin compromiso ese mismo día. Para bodas, recomendamos reservar con 2 a 3 meses de anticipación.</p></li>\n        <li class=\"ev-card\"><h3>El día de tu boda</h3><p>Llegamos puntual, cubrimos desde la preparación de los novios hasta el baile final. Trabajamos de manera discreta y cercana, siempre presentes en los momentos importantes, sin interrumpir la magia del día.</p></li>\n        <li class=\"ev-card\"><h3>Recibe tus recuerdos</h3><p>Fotos editadas en 2 a 3 semanas, video y reel en 3 a 4 semanas. Todo entregado en galería digital privada, accesible desde cualquier dispositivo, lista para descargar y compartir con familia y amigos.</p></li>\n      </ol>\n      <p class=\"ev-text\">¿También buscas fotografía para otros momentos especiales? Cubrimos <a href=\"/baby-shower\" class=\"link\">baby showers</a>, <a href=\"/quincea%C3%B1eras\" class=\"link\">quinceañeras</a> y <a href=\"/bautizos\" class=\"link\">bautizos</a> en todo Sonora.</p>\n  </div>\n</section>"
+  "incluye": [
+    { t: "Fotografía editorial", p: "Fotos editadas con estilo cinematográfico, entregadas en galería digital de alta resolución." },
+    { t: "Video cinematográfico", p: "Highlight film de tu boda con música, color y ritmo personalizados. Un video que cuenta la historia de tu día como una película." },
+    { t: "Reel para redes", p: "Reel dinámico optimizado para Instagram y TikTok. El recuerdo perfecto para compartir con familia y amigos." },
+  ],
+  "pasos": [
+    { t: "Reserva tu fecha", p: "Escríbenos por WhatsApp con la fecha y ciudad de tu boda. Te respondemos el mismo día con disponibilidad y cotización. Recomendamos reservar con 2 a 3 meses de anticipación." },
+    { t: "El día de tu boda", p: "Te acompañamos desde la preparación de los novios hasta el baile final." },
+    { t: "Recibe tus recuerdos", p: "Fotos editadas en 2 a 3 semanas; video y reel en 3 a 4 semanas, en una galería digital privada." },
   ],
   "cierre": {
     "titulo": "¿Reservamos tu fecha?",

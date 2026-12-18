@@ -1,6 +1,6 @@
 // Plantilla de las páginas de servicio (eventos y sesiones). La usa scripts/build.mjs con cada src/servicios/<slug>.mjs.
 // Orden: portada, accesos (galería, precios, preguntas), carrusel (Firestore), frase, así trabajamos, secciones,
-// testimonio, precios, preguntas, otros servicios y cierre.
+// precios (con qué incluye), cómo reservar, testimonio, preguntas, otros servicios y cierre.
 import { headSeo } from './head-seo.mjs';
 import { PAQUETES } from './paquetes.mjs';
 import { TEXTOS } from './textos-servicio.mjs';
@@ -104,7 +104,7 @@ function paquetes(d) {
   <div class="container">
     <div class="plans__head">
       <h2 id="plans-title">Paquetes para ${quien}</h2>
-      <div class="plans__note"><p class="lead">Te cotizamos según tu evento, las horas y la ciudad.</p></div>
+      <div class="plans__note"><p class="lead">Te cotizamos según tu evento, las horas y la ciudad. Fuera de Huatabampo se suma el traslado, según la distancia.</p></div>
     </div>
     <ol class="plans__list">${PAQUETES.map(p => `
       <li class="plan">
@@ -116,6 +116,14 @@ function paquetes(d) {
   </div>
 </section>`;
 }
+
+// Qué incluye: lo que se entrega (fotos, video, reel…), justo antes de los paquetes
+const incluye = d => !d.incluye ? '' : `<div class="container ev-incluye">
+    <h2 id="incluye-title">Qué incluye</h2>
+    <ul class="ev-cards">${d.incluye.map(c => `
+      <li class="ev-card"><h3>${c.t}</h3><p>${c.p}</p></li>`).join('')}
+    </ul>
+  </div>`;
 
 // Precios: franja con foto (fotoPrecios, si la hay) y debajo los paquetes; las sesiones no tienen paquetes, solo el botón
 function precios(d) {
@@ -130,9 +138,20 @@ function precios(d) {
     ${foto}
     <div class="container banda__in"><h2 class="banda__titulo" id="precios-title">Precios</h2><p>${d.paquetes ? 'Paquetes a la medida de tu evento' : 'Cada sesión se cotiza a tu medida'}</p></div>
   </div>
+  ${incluye(d)}
   ${cuerpo}
 </section>`;
 }
+
+// Cómo reservar: los pasos en orden, como línea de tiempo (aquí el número sí dice algo: el orden)
+const pasos = d => !d.pasos ? '' : `<section class="ev-pasos" aria-labelledby="pasos-title">
+  <div class="container">
+    <h2 id="pasos-title">Cómo reservar</h2>
+    <ol class="ev-pasos__lista">${d.pasos.map((c, i) => `
+      <li><span class="ev-pasos__num" aria-hidden="true">${i + 1}</span><h3>${c.t}</h3><p>${c.p}</p></li>`).join('')}
+    </ol>
+  </div>
+</section>`;
 
 const testimonio = d => !d.testimonio ? '' : `<section class="ev-voz" aria-label="Lo que dicen las familias">
   <div class="container">
@@ -186,6 +205,7 @@ export function render(d) {
   <link rel="stylesheet" href="/css/home/banda.css">
   <link rel="stylesheet" href="/css/home/portada.css">
   <link rel="stylesheet" href="/css/home/servicio-bloques.css">
+  <link rel="stylesheet" href="/css/home/servicio-reservar.css">
 </head>
 <body>
 <!-- @nav -->
@@ -202,9 +222,9 @@ ${frase(t)}
 
 ${trabajo(d, t)}
 
-${d.secciones.map(seccion).join('\n\n')}
+${(d.secciones || []).map(seccion).join('\n\n')}
 
-${[testimonio(d), precios(d), preguntas(d), otros(d)].filter(Boolean).join('\n\n')}
+${[precios(d), pasos(d), testimonio(d), preguntas(d), otros(d)].filter(Boolean).join('\n\n')}
 
 ${cierre(d)}
 

@@ -27,9 +27,15 @@ export default {
   ],
   "galeria": "Fotos de bautizos",
   "rail": "Fotos de bautizos",
-  "secciones": [
-    "<section class=\"ev-section\" aria-labelledby=\"s0\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s0\">Cobertura completa</h2></div>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Ceremonia religiosa</h3><p>Fotografía discreta durante la misa o ceremonia. Capturamos el momento del bautismo, la familia reunida y las expresiones que no se repiten.</p></li>\n        <li class=\"ev-card\"><h3>Celebración en familia</h3><p>Cobertura completa de la recepción, el pastel, los juegos, los abrazos, los retratos del bebé con padrinos, abuelos y familia.</p></li>\n        <li class=\"ev-card\"><h3>Galería digital</h3><p>Todas las fotos editadas entregadas en galería digital accesible desde cualquier dispositivo. Lista para descargar y compartir con la familia.</p></li>\n      </ol>\n  </div>\n</section>",
-    "<section class=\"ev-section\" aria-labelledby=\"s1\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s1\">Bautizos en todo Sonora</h2></div>\n      <p class=\"ev-text\">Cubrimos bautizos en <strong>Huatabampo</strong>, <strong>Navojoa</strong>, <strong>Ciudad Obregón</strong>, <strong>Guaymas</strong>, <strong>Hermosillo</strong> y municipios cercanos. Trabajamos con discreción durante la ceremonia religiosa y con calidez en la celebración familiar. Costo de traslado según distancia desde Huatabampo.</p>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Reserva con 4 semanas</h3><p>Escríbenos con la fecha y ciudad del bautizo. Respondemos el mismo día con disponibilidad y cotización sin compromiso.</p></li>\n        <li class=\"ev-card\"><h3>Cobertura completa</h3><p>Desde la ceremonia en la iglesia hasta la celebración en casa o salón. Capturamos el bautismo, los retratos del bebé con padrinos y familia, y todos los momentos emotivos.</p></li>\n        <li class=\"ev-card\"><h3>Galería en 2–3 semanas</h3><p>Fotografías editadas entregadas por enlace digital en 2 a 3 semanas. Accesible desde cualquier dispositivo, lista para descargar y compartir con la familia.</p></li>\n      </ol>\n      <p class=\"ev-text\">¿Buscas fotografía para otros eventos? También cubrimos <a href=\"/bodas\" class=\"link\">bodas</a>, <a href=\"/baby-shower\" class=\"link\">baby showers</a> y <a href=\"/quincea%C3%B1eras\" class=\"link\">quinceañeras</a> en Sonora.</p>\n  </div>\n</section>"
+  "incluye": [
+    { t: "Ceremonia religiosa", p: "Fotografía discreta durante la misa o ceremonia. Capturamos el momento del bautismo, la familia reunida y las expresiones que no se repiten." },
+    { t: "Celebración en familia", p: "La recepción, el pastel, los juegos, los abrazos y los retratos del bebé con padrinos, abuelos y familia." },
+    { t: "Galería digital", p: "Todas las fotos editadas entregadas en galería digital accesible desde cualquier dispositivo. Lista para descargar y compartir con la familia." },
+  ],
+  "pasos": [
+    { t: "Reserva con 4 semanas", p: "Escríbenos con la fecha y ciudad del bautizo. Respondemos el mismo día con disponibilidad y cotización sin compromiso." },
+    { t: "El día del bautizo", p: "Desde la ceremonia en la iglesia hasta la celebración en casa o salón." },
+    { t: "Galería en 2 a 3 semanas", p: "Fotografías editadas entregadas por enlace digital, listas para descargar y compartir con la familia." },
   ],
   "cierre": {
     "titulo": "Reserva la fecha del bautizo",

@@ -1,0 +1,21 @@
+/* Servicios: "Qué incluye" (dentro de Precios) y "Cómo reservar" como línea de tiempo de tres pasos. */
+.ev-incluye { padding-top: var(--space-2xl); }
+.ev-incluye h2 { margin-bottom: var(--space-xl); }
+.ev-incluye .ev-cards { margin-bottom: 0; }
+
+.ev-pasos { padding-top: var(--section-gap-s); }
+.ev-pasos h2 { margin-bottom: var(--space-2xl); }
+.ev-pasos__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.ev-pasos__lista li { position: relative; display: grid; align-content: start; gap: var(--space-xs); }
+/* La raya que une cada número con el siguiente */
+.ev-pasos__lista li:not(:last-child)::after { content: ""; position: absolute; top: 20px; left: 52px; right: calc(var(--space-sm) - var(--gap-columns)); height: var(--rule-hair); background: var(--color-rule); }
+.ev-pasos__num { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--space-sm); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ev-pasos__lista h3 { font-size: var(--text-title); }
+.ev-pasos__lista p { max-width: 40ch; color: var(--color-ink-2); }
+
+@media (max-width: 48rem) {
+  .ev-pasos__lista { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .ev-pasos__lista li { grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--space-md); }
+  .ev-pasos__num { grid-row: 1 / span 2; margin-bottom: 0; }
+  .ev-pasos__lista li:not(:last-child)::after { top: 52px; bottom: calc(var(--space-sm) - var(--space-xl)); left: 20px; right: auto; width: var(--rule-hair); height: auto; }
+}

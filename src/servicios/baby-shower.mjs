@@ -26,9 +26,15 @@ export default {
   ],
   "galeria": "Fotos de baby shower",
   "rail": "Fotos de baby shower",
-  "secciones": [
-    "<section class=\"ev-section\" aria-labelledby=\"s0\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s0\">Cobertura completa</h2></div>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Fotografía del evento</h3><p>Cobertura completa del baby shower: decoraciones, juegos, revelación de género, pastel y cada momento emotivo. Fotos editadas en galería digital.</p></li>\n        <li class=\"ev-card\"><h3>Retratos de la futura mamá</h3><p>Sesión de retratos dedicada a la embarazada, fotos con pareja, familia y de sola. Imágenes que guardar para toda la vida.</p></li>\n        <li class=\"ev-card\"><h3>Reel para redes sociales</h3><p>Video corto y dinámico con los mejores momentos del baby shower, listo para compartir en Instagram y TikTok el mismo día.</p></li>\n      </ol>\n  </div>\n</section>",
-    "<section class=\"ev-section\" aria-labelledby=\"s1\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s1\">Baby showers en todo Sonora</h2></div>\n      <p class=\"ev-text\">Cubrimos baby showers en <strong>Huatabampo</strong>, <strong>Navojoa</strong>, <strong>Ciudad Obregón</strong>, <strong>Guaymas</strong>, <strong>Hermosillo</strong> y municipios cercanos. El servicio incluye fotografía completa del evento, retratos de la futura mamá y un reel para compartir el mismo día. Escríbenos con tu fecha y ciudad para cotización sin compromiso.</p>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Reserva tu fecha</h3><p>Escríbenos por WhatsApp con la fecha y ciudad de tu baby shower. Respondemos el mismo día con disponibilidad y cotización personalizada.</p></li>\n        <li class=\"ev-card\"><h3>El día del evento</h3><p>Llegamos puntual y capturamos cada momento: decoraciones, juegos, revelación de género, pastel y los retratos de la futura mamá con pareja y familia.</p></li>\n        <li class=\"ev-card\"><h3>Galería en 2–3 semanas</h3><p>Fotos editadas entregadas en galería digital privada en 2 a 3 semanas. El reel queda listo en 3 a 4 semanas, optimizado para Instagram y TikTok.</p></li>\n      </ol>\n      <p class=\"ev-text\">¿También buscas fotografía para otros eventos? Cubrimos <a href=\"/bodas\" class=\"link\">bodas</a>, <a href=\"/quincea%C3%B1eras\" class=\"link\">quinceañeras</a> y <a href=\"/bautizos\" class=\"link\">bautizos</a> en todo Sonora.</p>\n  </div>\n</section>"
+  "incluye": [
+    { t: "Fotografía del evento", p: "Decoraciones, juegos, revelación de género, pastel y cada momento emotivo. Fotos editadas en galería digital." },
+    { t: "Retratos de la futura mamá", p: "Sesión de retratos dedicada a la embarazada, fotos con pareja, familia y de sola. Imágenes que guardar para toda la vida." },
+    { t: "Reel para redes sociales", p: "Video corto y dinámico con los mejores momentos del baby shower, listo para compartir en Instagram y TikTok." },
+  ],
+  "pasos": [
+    { t: "Reserva tu fecha", p: "Escríbenos por WhatsApp con la fecha y ciudad de tu baby shower. Respondemos el mismo día con disponibilidad y cotización personalizada." },
+    { t: "El día del evento", p: "Llegamos puntuales y cubrimos el evento de principio a fin." },
+    { t: "Galería en 2 a 3 semanas", p: "Fotos editadas en galería digital privada en 2 a 3 semanas; el reel, en 3 a 4 semanas." },
   ],
   "cierre": {
     "titulo": "Agenda tu baby shower",

@@ -20,9 +20,15 @@ export default {
   ],
   "galeria": "Fotos de quinceañeras",
   "rail": "Fotos de quinceañeras",
-  "secciones": [
-    "<section class=\"ev-section\" aria-labelledby=\"s0\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s0\">Cobertura completa</h2></div>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Fotografía de XV años</h3><p>Desde la preparación hasta el último baile. Fotos editadas con estilo editorial, el vals, la sorpresa, los chambelanes, la familia y todos los momentos únicos.</p></li>\n        <li class=\"ev-card\"><h3>Video cinematográfico</h3><p>Film de tus XV años con música, narrativa y edición profesional. Un video que se ve como película y que podrás atesorar toda la vida.</p></li>\n        <li class=\"ev-card\"><h3>Reel para Instagram</h3><p>Reel dinámico con los mejores momentos de tu noche. Optimizado para Instagram y TikTok, perfecto para compartir con tus amigos al día siguiente.</p></li>\n      </ol>\n  </div>\n</section>",
-    "<section class=\"ev-section\" aria-labelledby=\"s1\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s1\">Quinceañeras en todo Sonora</h2></div>\n      <p class=\"ev-text\">Cubrimos quinceañeras y XV años en <strong>Huatabampo</strong>, <strong>Navojoa</strong>, <strong>Ciudad Obregón</strong>, <strong>Álamos</strong>, <strong>Guaymas</strong>, <strong>Hermosillo</strong> y todo el estado de Sonora. Para bodas y eventos grandes como los XV años, recomendamos reservar con 2 a 3 meses de anticipación para garantizar disponibilidad en tu fecha.</p>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Aparta tu fecha</h3><p>Escríbenos con al menos 2 meses de anticipación para asegurar tu fecha. Te enviamos cotización personalizada con todos los detalles del paquete.</p></li>\n        <li class=\"ev-card\"><h3>El día de los XV</h3><p>Desde la preparación hasta el último vals. Capturamos la sorpresa, los chambelanes, el brindis, los retratos en familia y cada instante de tu noche más especial.</p></li>\n        <li class=\"ev-card\"><h3>Video y galería listos</h3><p>Fotos en 2 a 3 semanas, video y reel en 3 a 4 semanas. El reel queda optimizado para Instagram, el recuerdo perfecto para compartir con tus amigos.</p></li>\n      </ol>\n      <p class=\"ev-text\">¿Buscas fotografía para otros eventos? También cubrimos <a href=\"/bodas\" class=\"link\">bodas</a>, <a href=\"/baby-shower\" class=\"link\">baby showers</a> y <a href=\"/bautizos\" class=\"link\">bautizos</a> en Sonora.</p>\n  </div>\n</section>"
+  "incluye": [
+    { t: "Fotografía de XV años", p: "Fotos editadas con estilo editorial: el vals, la sorpresa, los chambelanes, la familia y todos los momentos únicos." },
+    { t: "Video cinematográfico", p: "Film de tus XV años con música, narrativa y edición profesional. Un video que se ve como película y que podrás atesorar toda la vida." },
+    { t: "Reel para Instagram", p: "Reel dinámico con los mejores momentos de tu noche. Optimizado para Instagram y TikTok, perfecto para compartir con tus amigos." },
+  ],
+  "pasos": [
+    { t: "Aparta tu fecha", p: "Escríbenos con al menos 2 meses de anticipación. Te enviamos una cotización personalizada con todos los detalles del paquete." },
+    { t: "El día de tus XV", p: "Te acompañamos desde la preparación hasta el último baile." },
+    { t: "Video y galería listos", p: "Fotos en 2 a 3 semanas; video y reel en 3 a 4 semanas." },
   ],
   "cierre": {
     "titulo": "Reserva tu fecha especial",
