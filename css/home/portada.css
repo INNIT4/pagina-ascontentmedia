@@ -1,6 +1,7 @@
 /* Portada: tira de fotos que se arrastra y avanza sola, con puntitos abajo. Cada foto conserva su forma.
    La foto actual queda al centro, con la anterior y la siguiente asomando a los lados (las copias para dar la vuelta las pone portada.js). */
-:root { --tira-h: clamp(360px, calc(100svh - var(--nav-h) - 64px), 760px); }
+/* en escritorio la tira deja asomar los servicios y el título en la primera pantalla */
+:root { --tira-h: clamp(360px, calc(100svh - var(--nav-h) - 190px), 760px); }
 
 .tira__pista { container-type: inline-size; position: relative; display: flex; align-items: center; gap: var(--space-xs); height: var(--tira-h); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
 .tira__pista::-webkit-scrollbar { display: none; }
@@ -28,9 +29,9 @@ html:not(.js) .tira__control { display: none; }
 .tira[data-pausado] .tira__icono-pausa, .tira:not([data-pausado]) .tira__icono-play { display: none; }
 
 /* debajo de la tira: servicios, título, ciudades, redes y la acción, al centro */
-.portada__texto { display: grid; justify-items: center; gap: var(--space-lg); padding-block: var(--space-2xl) 0; text-align: center; }
+.portada__texto { display: grid; justify-items: center; gap: var(--space-lg); padding-block: var(--space-xl) 0; text-align: center; }
 .portada__servicios { text-wrap: balance; font-size: var(--text-2xl); font-weight: 400; line-height: 1.25; color: var(--color-ink-2); }
-.portada__texto h1 { max-width: 24ch; font-size: var(--text-xl); font-weight: 400; line-height: 1.4; letter-spacing: 0.01em; color: var(--color-muted); }
+.portada__texto h1 { max-width: 24ch; font-size: var(--text-xl); font-weight: 400; line-height: 1.4; letter-spacing: 0.01em; color: var(--color-ink-2); }
 .portada__ciudades { text-wrap: balance; padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-ink-2); font-size: var(--text-md); color: var(--color-ink); }
 .portada__redes { display: flex; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .portada__redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); color: var(--color-ink-2); transition: color var(--dur-micro) var(--ease-out); }

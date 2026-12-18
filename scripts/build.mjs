@@ -47,8 +47,10 @@ function versionar(html) {
 }
 
 const pendientes = [];
-function escribir(archivo, fuente) {
-  const html = versionar(marcarActual(insertarPartes(fuente)));
+// waFlota: el texto del mensaje que manda el botón flotante de WhatsApp en esa página (si no, el genérico)
+function escribir(archivo, fuente, waFlota) {
+  let html = versionar(marcarActual(insertarPartes(fuente)));
+  if (waFlota) html = html.replace(/(class="wa-flota" href="https:\/\/wa\.me\/\d+\?text=)[^"]*/, (m, inicio) => inicio + waFlota);
   if (/<!-- @/.test(html)) throw new Error(`${archivo}: quedó un marcador sin reemplazar`);
   writeFileSync(join(raiz, archivo), html);
   for (const m of html.matchAll(/aria-label="Foto pendiente: ([^"]+)"/g)) pendientes.push([archivo, m[1]]);
@@ -64,8 +66,8 @@ if (servicios.length) {
   const { renderGaleria, archivoGaleria } = await import(pathToFileURL(join(src, 'plantillas', 'galeria.mjs')));
   for (const f of servicios) {
     const datos = (await import(pathToFileURL(join(src, 'servicios', f)))).default;
-    escribir(datos.archivo, render(datos));
-    escribir(archivoGaleria(datos), renderGaleria(datos)); // su página de galería completa
+    escribir(datos.archivo, render(datos), datos.wa);
+    escribir(archivoGaleria(datos), renderGaleria(datos), datos.wa); // su página de galería completa
   }
 }
 

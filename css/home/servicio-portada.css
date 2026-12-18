@@ -1,6 +1,6 @@
-/* Portada de las páginas de servicio: la foto llena la pantalla bajo el menú y el título va encima, al centro.
+/* Portada de las páginas de servicio: la foto llena la pantalla bajo el menú y el título va encima, abajo (lejos de las caras).
    Sin foto, el cuadro de "Aquí irá una foto" ocupa ese lugar y el texto va en tinta. */
-:root { --color-velo-portada: oklch(16% 0 0 / 0.4); --color-sobre-foto: oklch(99.5% 0.003 100 / 0.92); --color-sobre-foto-suave: oklch(99.5% 0.003 100 / 0.8); }
+:root { --color-velo-portada: oklch(16% 0 0 / 0.25); --color-velo-portada-fuerte: oklch(16% 0 0 / 0.72); --color-sobre-foto: oklch(99.5% 0.003 100 / 0.92); --color-sobre-foto-suave: oklch(99.5% 0.003 100 / 0.8); }
 
 .portada-serv { position: relative; display: grid; align-items: center; min-height: calc(100svh - var(--nav-h)); overflow: hidden; }
 .portada-serv__foto { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -11,8 +11,8 @@ img.portada-serv__foto { object-fit: cover; }
 .portada-serv__sobre .actions { justify-content: center; }
 
 /* con foto: velo oscuro y texto claro */
-.portada-serv--foto { background: var(--color-ink); color: var(--color-paper); }
-.portada-serv--foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-velo-portada); }
+.portada-serv--foto { align-items: end; background: var(--color-ink); color: var(--color-paper); }
+.portada-serv--foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--color-velo-portada-fuerte) 0%, var(--color-velo-portada-fuerte) 28%, var(--color-velo-portada) 72%); }
 .portada-serv--foto h1, .portada-serv--foto .link { color: var(--color-sobre-foto); }
 .portada-serv--foto .lead { color: var(--color-sobre-foto-suave); }
 .portada-serv--foto .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }

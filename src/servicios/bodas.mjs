@@ -34,7 +34,7 @@ export default {
     "<section class=\"ev-section\" aria-labelledby=\"s2\">\n  <div class=\"container\">\n    <div class=\"ev-head\"><h2 id=\"s2\">El proceso paso a paso</h2></div>\n      <ol class=\"ev-cards\">\n        <li class=\"ev-card\"><h3>Reserva tu fecha</h3><p>Escríbenos por WhatsApp con la fecha y ciudad de tu boda. Revisamos disponibilidad y te enviamos una cotización sin compromiso ese mismo día. Para bodas, recomendamos reservar con 2 a 3 meses de anticipación.</p></li>\n        <li class=\"ev-card\"><h3>El día de tu boda</h3><p>Llegamos puntual, cubrimos desde la preparación de los novios hasta el baile final. Trabajamos de manera discreta y cercana, siempre presentes en los momentos importantes, sin interrumpir la magia del día.</p></li>\n        <li class=\"ev-card\"><h3>Recibe tus recuerdos</h3><p>Fotos editadas en 2 a 3 semanas, video y reel en 3 a 4 semanas. Todo entregado en galería digital privada, accesible desde cualquier dispositivo, lista para descargar y compartir con familia y amigos.</p></li>\n      </ol>\n      <p class=\"ev-text\">¿También buscas fotografía para otros momentos especiales? Cubrimos <a href=\"/baby-shower\" class=\"link\">baby showers</a>, <a href=\"/quincea%C3%B1eras\" class=\"link\">quinceañeras</a> y <a href=\"/bautizos\" class=\"link\">bautizos</a> en todo Sonora.</p>\n  </div>\n</section>"
   ],
   "cierre": {
-    "titulo": "¿Lista para reservar tu fecha?",
+    "titulo": "¿Reservamos tu fecha?",
     "lead": "Escríbenos por WhatsApp con la fecha y lugar de tu boda, respondemos el mismo día."
   },
   "paquetes": "tu boda",

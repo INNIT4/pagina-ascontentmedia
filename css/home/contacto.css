@@ -27,7 +27,7 @@
 .ct__lado { grid-column: 9 / -1; display: grid; gap: var(--space-sm); align-content: start; justify-items: start; }
 .ct__tit { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
 .ct__tit--sep { margin-top: var(--space-xl); }
-.ct__tel { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
+.ct__tel { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-ink); text-decoration: none; }
 .ct__tel:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
 .ct__base { font-size: var(--text-sm); color: var(--color-muted); }
 .ct__ciudades { width: 100%; margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }

@@ -2,7 +2,7 @@
 .pie { padding-block: var(--space-3xl) var(--space-xl); background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
 .pie__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
 .pie__tit { margin-bottom: var(--space-md); font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
-.pie__tel { display: inline-block; margin-bottom: var(--space-md); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
+.pie__tel { display: inline-block; margin-bottom: var(--space-md); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-ink); text-decoration: none; }
 .pie__tel:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
 .pie__links { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .pie__col--der { justify-self: end; }

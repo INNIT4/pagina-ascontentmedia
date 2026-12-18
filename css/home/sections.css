@@ -13,7 +13,7 @@
 .plan:first-child { border-top-color: var(--color-ink); }
 .plan:has(.plan__foto) { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr); grid-template-areas: "foto nombre inc cta" "foto nombre entrega cta"; }
 .plan__foto { grid-area: foto; }
-.plan__name { grid-area: nombre; display: grid; gap: var(--space-sm); justify-items: start; }
+.plan__name { grid-area: nombre; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
 .plan__name h3 { font-size: var(--text-2xl); line-height: 1.05; }
 .plan__name p { max-width: 36ch; color: var(--color-ink-2); }
 .plan__inc { grid-area: inc; display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }

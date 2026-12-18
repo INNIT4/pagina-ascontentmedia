@@ -1,14 +1,14 @@
 /* Portada del inicio en el teléfono: cada foto del carrusel llena la pantalla bajo el menú.
    Encima, abajo y con velo: servicios, título y botón. Debajo de la foto: ciudades y redes.
    El texto se acomoda en la misma rejilla que la tira (portada__texto se "disuelve" con display: contents). */
-:root { --color-velo-cel: oklch(16% 0 0 / 0.7); --color-velo-cel-0: oklch(16% 0 0 / 0); }
+:root { --color-velo-cel: oklch(16% 0 0 / 0.78); --color-velo-cel-0: oklch(16% 0 0 / 0); }
 
 @media (max-width: 40rem) {
   :root { --tira-h: calc(100svh - var(--nav-h)); }
 
   .portada { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto auto auto auto; row-gap: var(--space-sm); }
   .tira { grid-area: 1 / 1 / 5 / 2; }
-  .tira::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--color-velo-cel) 0%, var(--color-velo-cel-0) 60%); pointer-events: none; }
+  .tira::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--color-velo-cel) 0%, var(--color-velo-cel) 32%, var(--color-velo-cel-0) 68%); pointer-events: none; }
   .portada__texto { display: contents; }
   .portada__texto > * { grid-column: 1; position: relative; z-index: 2; justify-self: center; margin-inline: var(--gutter); text-align: center; }
 
@@ -23,7 +23,7 @@
 
   /* sobre la foto: letra clara y ligera; el texto deja pasar el arrastre */
   .portada__servicios { grid-row: 2; color: var(--color-paper); pointer-events: none; }
-  .portada__texto h1 { grid-row: 3; color: var(--color-paper); opacity: 0.85; pointer-events: none; }
+  .portada__texto h1 { grid-row: 3; color: var(--color-paper); pointer-events: none; }
   /* el margen de abajo deja libre el botón flotante de WhatsApp (56px, a space-md de la orilla) */
   .portada__texto .btn { grid-row: 4; width: auto; justify-self: stretch; margin-bottom: calc(var(--space-md) + 56px + var(--space-sm)); background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
   .portada__texto .btn:hover { background: var(--color-paper-3); }

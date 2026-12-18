@@ -3,6 +3,8 @@
 .galeria__head { display: grid; justify-items: start; gap: var(--space-sm); margin-bottom: var(--space-xl); }
 .galeria__head h1 { font-size: var(--text-display-s); }
 .galeria__fotos { columns: 3 280px; column-gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+/* con pocas fotos, dos columnas para que ninguna quede sola y corta */
+.galeria__fotos:not(:has(> li:nth-child(6))) { columns: 2 280px; }
 .galeria__fotos > li { break-inside: avoid; margin-bottom: var(--space-sm); }
 .galeria__fotos .rail__open { width: 100%; }
 .galeria__fotos img, .galeria__fotos video { display: block; width: 100%; height: auto; border-radius: var(--radius-card); background: var(--color-paper-2); }
