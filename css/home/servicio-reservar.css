@@ -1,4 +1,8 @@
 /* Servicios: "Qué incluye" (dentro de Precios) y "Cómo reservar" como línea de tiempo de tres pasos. */
+/* Todo el bloque de precios es un solo panel con fondo propio; sus subtítulos son más chicos que los de las secciones de alrededor. */
+.ev-precios { padding-bottom: var(--section-gap-s); background: var(--color-paper-2); }
+.ev-precios .ev-incluye h2, .ev-precios .plans__head h2 { font-size: var(--text-3xl); }
+.ev-precios .plans--servicio { padding-bottom: 0; }
 .ev-incluye { padding-top: var(--space-2xl); }
 .ev-incluye h2 { margin-bottom: var(--space-xl); }
 .ev-incluye .ev-cards { margin-bottom: 0; }
