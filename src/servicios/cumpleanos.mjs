@@ -13,7 +13,7 @@ export default {
   },
   evento: 'cumpleanos',
   etiqueta: 'Fotografía de cumpleaños',
-  titulo: 'Cada año,<br><em>una historia nueva</em>',
+  titulo: 'Cada año,<br>una historia nueva',
   lead: 'Fotos y video de tu fiesta: el pastel, los abrazos y las risas de toda la familia.',
   wa: 'Hola,%20me%20interesa%20fotografía%20para%20un%20cumpleaños',
   boton: 'Cotizar mi cumpleaños',
@@ -25,5 +25,5 @@ export default {
   paquetes: 'tu cumpleaños',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/cumpleanos'),
-  cierre: { titulo: 'Agenda la <em>fecha de tu fiesta</em>', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
+  cierre: { titulo: 'Agenda la fecha de tu fiesta', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
 };

@@ -14,7 +14,7 @@ export default {
   },
   evento: 'parejas',
   etiqueta: 'Sesión de pareja y preboda',
-  titulo: 'Ustedes dos,<br><em>sin poses forzadas</em>',
+  titulo: 'Ustedes dos,<br>sin poses forzadas',
   lead: 'Una sesión para el save the date, para la preboda o solo porque sí.',
   wa: 'Hola,%20me%20interesa%20una%20sesión%20de%20fotos%20de%20pareja',
   boton: 'Cotizar nuestra sesión',
@@ -27,5 +27,5 @@ export default {
   preguntas: SESIONES,
   otrosTitulo: 'Otras sesiones',
   otros: [...sin(OTRAS_SESIONES, '/parejas'), ['/bodas', 'Bodas']],
-  cierre: { titulo: 'Agenden <em>su sesión</em>', lead: 'Escríbannos con la fecha que les gustaría y la ciudad. Respondemos el mismo día.' },
+  cierre: { titulo: 'Agenden su sesión', lead: 'Escríbannos con la fecha que les gustaría y la ciudad. Respondemos el mismo día.' },
 };

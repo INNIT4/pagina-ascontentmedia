@@ -15,7 +15,6 @@ img.portada-serv__foto { object-fit: cover; }
 .portada-serv--foto::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-velo-portada); }
 .portada-serv--foto h1, .portada-serv--foto .link { color: var(--color-sobre-foto); }
 .portada-serv--foto .lead { color: var(--color-sobre-foto-suave); }
-.portada-serv--foto .tag { background: transparent; box-shadow: inset 0 0 0 1px var(--color-sobre-foto-suave); color: var(--color-sobre-foto); font-weight: 400; }
 .portada-serv--foto .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
 .portada-serv--foto .btn:hover { background: var(--color-paper-3); }
 .portada-serv--foto .btn:focus-visible, .portada-serv--foto .link:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }

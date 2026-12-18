@@ -2,25 +2,24 @@
 /* ---------- aviso cuando un servicio aún no tiene fotos ---------- */
 .rail__empty { padding-block: var(--space-md); color: var(--color-muted); }
 
-/* ---------- paquetes: tres filas con su WhatsApp ---------- */
+/* ---------- paquetes: una lista de filas, cada una con lo que incluye y su WhatsApp (la promo los pinta como tarjetas, en promo.css) ---------- */
 .plans { padding-block: var(--section-gap-s) 0; }
 .plans__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: end; margin-bottom: var(--space-2xl); }
 .plans__head h2 { grid-column: 1 / 7; }
 .plans__note { grid-column: 8 / -1; display: grid; gap: var(--space-md); justify-items: start; }
 .plans__note .lead { color: var(--color-ink-2); }
-/* tres tarjetas; la del medio (más popular) va en negro y sobresale */
-.plans__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: var(--space-md) 0; list-style: none; }
-.plan { display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-xl) var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
-.plan__name { display: grid; gap: var(--space-sm); justify-items: start; }
+.plans__list { margin: 0; padding: 0; list-style: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.plan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "nombre inc cta" "nombre entrega cta"; column-gap: var(--gap-columns); row-gap: var(--space-sm); align-items: start; padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.plan:first-child { border-top-color: var(--color-ink); }
+.plan:has(.plan__foto) { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr); grid-template-areas: "foto nombre inc cta" "foto nombre entrega cta"; }
+.plan__foto { grid-area: foto; }
+.plan__name { grid-area: nombre; display: grid; gap: var(--space-sm); justify-items: start; }
 .plan__name h3 { font-size: var(--text-2xl); line-height: 1.05; }
-.plan__name p { color: var(--color-ink-2); }
-.plan__inc { display: grid; gap: var(--space-xs); margin: 0; padding: var(--space-lg) 0 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
-.plan__cta { margin-top: auto; }
-.plan--pick { margin-block: calc(-1 * var(--space-md)); padding-block: calc(var(--space-xl) + var(--space-md)); background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
-.plan--pick .plan__name p { color: oklch(85% 0 0); }
-.plan--pick .plan__inc { border-top-color: oklch(38% 0 0); }
-.plan--pick .tag--on, .plan--pick .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
-.plan--pick .btn:hover { background: var(--color-paper-3); }
+.plan__name p { max-width: 36ch; color: var(--color-ink-2); }
+.plan__inc { grid-area: inc; display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.plan__inc li { text-wrap: pretty; }
+.plan__entrega { grid-area: entrega; }
+.plan__cta { grid-area: cta; justify-self: end; }
 
 /* ---------- testimonios: cinco familias, una a la vez ---------- */
 .quote { margin: 0; }
@@ -48,10 +47,10 @@ html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
 @media (max-width: 60rem) {
 
   .plans__head h2, .plans__note { grid-column: 1 / -1; }
-  /* en el celular las tarjetas se deslizan de lado, una por pantalla */
-  .plans__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 22rem); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
-  .plan { scroll-snap-align: start; }
-  .plan--pick { margin-block: 0; padding-block: var(--space-xl); }
+  /* en el celular cada fila se apila; con foto, la foto queda chica junto al nombre */
+  .plan { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nombre" "inc" "entrega" "cta"; row-gap: var(--space-md); }
+  .plan:has(.plan__foto) { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "foto nombre" "inc inc" "entrega entrega" "cta cta"; }
+  .plan__cta { justify-self: stretch; }
 
   .quote p { font-size: var(--text-xl); text-indent: 0; }
 

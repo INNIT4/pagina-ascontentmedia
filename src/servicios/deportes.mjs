@@ -13,7 +13,7 @@ export default {
   },
   evento: 'deportes',
   etiqueta: 'Fotografía deportiva',
-  titulo: 'La emoción del juego,<br><em>en cada foto</em>',
+  titulo: 'La emoción del juego,<br>en cada foto',
   lead: 'Fotos y video de partidos y torneos: la jugada, el festejo y el equipo completo.',
   wa: 'Hola,%20me%20interesa%20fotografía%20para%20un%20evento%20deportivo',
   boton: 'Cotizar mi evento',
@@ -25,5 +25,5 @@ export default {
   paquetes: 'tu evento deportivo',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/deportes'),
-  cierre: { titulo: 'Agenda la fecha de <em>tu evento</em>', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
+  cierre: { titulo: 'Agenda la fecha de tu evento', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
 };

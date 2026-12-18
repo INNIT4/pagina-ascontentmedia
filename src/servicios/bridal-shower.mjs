@@ -13,7 +13,7 @@ export default {
   },
   evento: 'bridal-shower',
   etiqueta: 'Fotografía de bridal shower',
-  titulo: 'La despedida,<br><em>antes del gran día</em>',
+  titulo: 'La despedida,<br>antes del gran día',
   lead: 'Fotos y video de tu bridal shower: la decoración, tus amigas y los momentos que vas a querer recordar.',
   wa: 'Hola,%20me%20interesa%20fotografía%20para%20un%20bridal%20shower',
   boton: 'Cotizar mi bridal shower',
@@ -25,5 +25,5 @@ export default {
   paquetes: 'tu bridal shower',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/bridal-shower'),
-  cierre: { titulo: 'Reserva la fecha de <em>tu bridal shower</em>', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
+  cierre: { titulo: 'Reserva la fecha de tu bridal shower', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
 };

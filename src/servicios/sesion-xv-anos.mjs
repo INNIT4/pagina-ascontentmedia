@@ -14,7 +14,7 @@ export default {
   },
   evento: 'sesion-xv',
   etiqueta: 'Sesión de XV años',
-  titulo: 'Tus XV,<br><em>antes de la fiesta</em>',
+  titulo: 'Tus XV,<br>antes de la fiesta',
   lead: 'Una sesión de fotos solo para ti, con tu vestido, en un lugar que te guste.',
   wa: 'Hola,%20me%20interesa%20una%20sesión%20de%20fotos%20de%20XV%20años',
   boton: 'Cotizar mi sesión',
@@ -27,5 +27,5 @@ export default {
   preguntas: SESIONES,
   otrosTitulo: 'Otras sesiones',
   otros: [...sin(OTRAS_SESIONES, '/sesion-xv-anos'), ['/quincea%C3%B1eras', 'XV años: la fiesta']],
-  cierre: { titulo: 'Agenda <em>tu sesión</em>', lead: 'Escríbenos con la fecha que te gustaría y la ciudad. Respondemos el mismo día.' },
+  cierre: { titulo: 'Agenda tu sesión', lead: 'Escríbenos con la fecha que te gustaría y la ciudad. Respondemos el mismo día.' },
 };

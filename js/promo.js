@@ -38,7 +38,7 @@ function sinPromo() {
 
 function cabeza(p) {
   const txt = el('div', 'promo__txt');
-  txt.append(el('span', 'tag tag--in', 'Promoción'), el('h1', '', p.titulo));
+  txt.append(el('h1', '', p.titulo));
   if (p.frase) txt.appendChild(el('p', 'lead', p.frase));
   const datos = [['Fechas', p.fechas], ['Lugar', p.lugar]].filter(([, v]) => v);
   if (datos.length) {

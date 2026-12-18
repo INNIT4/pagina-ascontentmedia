@@ -18,7 +18,6 @@ function portada(d) {
   return `<section class="portada-serv portada-serv--${d.foto ? 'foto' : 'pendiente'}" aria-labelledby="hero-title">
     ${fondo}
     <div class="container portada-serv__sobre">
-      <span class="tag">${d.etiqueta}</span>
       <h1 id="hero-title">${d.titulo}</h1>
       <p class="lead">${d.lead}</p>
       <div class="actions">
@@ -83,16 +82,16 @@ const trabajo = (d, t) => `<section class="ev-trabajo" aria-labelledby="trabajo-
   </div>
 </section>`;
 
-// Una sección es HTML tal cual (páginas que ya existían) o { label, titulo, texto, tarjetas: [{ t, p }] }.
+// Una sección es HTML tal cual (páginas que ya existían) o { titulo, texto, tarjetas: [{ t, p }] }.
 function seccion(s, i) {
   if (typeof s === 'string') return s;
   const tarjetas = s.tarjetas
-    ? `\n      <ol class="ev-cards">${s.tarjetas.map((c, n) => `\n        <li class="ev-card"><span class="ev-card__num">0${n + 1}</span><h3>${c.t}</h3><p>${c.p}</p></li>`).join('')}\n      </ol>`
+    ? `\n      <ol class="ev-cards">${s.tarjetas.map(c => `\n        <li class="ev-card"><h3>${c.t}</h3><p>${c.p}</p></li>`).join('')}\n      </ol>`
     : '';
   const texto = s.texto ? `\n      <p class="ev-text">${s.texto}</p>` : '';
   return `<section class="ev-section" aria-labelledby="sx${i}">
   <div class="container">
-    <div class="ev-head"><span class="ev-label">${s.label}</span><h2 id="sx${i}">${s.titulo}</h2></div>${tarjetas}${texto}
+    <div class="ev-head"><h2 id="sx${i}">${s.titulo}</h2></div>${tarjetas}${texto}
   </div>
 </section>`;
 }
@@ -108,10 +107,10 @@ function paquetes(d) {
       <div class="plans__note"><p class="lead">Te cotizamos según tu evento, las horas y la ciudad.</p></div>
     </div>
     <ol class="plans__list">${PAQUETES.map(p => `
-      <li class="plan${p.destacado ? ' plan--pick' : ''}">
-        <div class="plan__name"><h3>${p.nombre}</h3>${p.destacado ? '<span class="tag tag--on">Más popular</span>' : ''}<p>${p.frase}</p></div>
+      <li class="plan">
+        <div class="plan__name"><h3>${p.nombre}</h3><p>${p.frase}</p></div>
         <ul class="plan__inc">${p.incluye.map(i => `<li>${i}</li>`).join('')}</ul>
-        <a class="btn${p.destacado ? '' : ' btn--quiet'} plan__cta" href="${wa(encodeURIComponent(`Hola, me interesa el paquete ${p.nombre} para ${mio}. ¿Me pasas el precio?`))}" target="_blank" rel="noopener" aria-label="Consultar precio del paquete ${p.nombre} por WhatsApp">Consultar precio</a>
+        <a class="btn btn--quiet plan__cta" href="${wa(encodeURIComponent(`Hola, me interesa el paquete ${p.nombre} para ${mio}. ¿Me pasas el precio?`))}" target="_blank" rel="noopener" aria-label="Consultar precio del paquete ${p.nombre} por WhatsApp">Consultar precio</a>
       </li>`).join('')}
     </ol>
   </div>

@@ -13,7 +13,7 @@ export default {
   },
   evento: 'festivales',
   etiqueta: 'Fotografía de festivales',
-  titulo: 'La vibra del momento,<br><em>en cada toma</em>',
+  titulo: 'La vibra del momento,<br>en cada toma',
   lead: 'Fotos y video de festivales y eventos culturales: el ambiente, la gente y lo que pasa en el escenario.',
   wa: 'Hola,%20me%20interesa%20fotografía%20para%20un%20festival',
   boton: 'Cotizar mi festival',
@@ -25,5 +25,5 @@ export default {
   paquetes: 'tu festival',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/festivales'),
-  cierre: { titulo: 'Agenda la fecha de <em>tu festival</em>', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
+  cierre: { titulo: 'Agenda la fecha de tu festival', lead: 'Escríbenos con la fecha y la ciudad. Respondemos el mismo día con disponibilidad y cotización.' },
 };

@@ -14,7 +14,7 @@ export default {
   },
   evento: 'maternidad',
   etiqueta: 'Sesión de maternidad',
-  titulo: 'La espera,<br><em>en fotos</em>',
+  titulo: 'La espera,<br>en fotos',
   lead: 'Una sesión tranquila para recordar cómo te veías y cómo te sentías antes de conocer a tu bebé.',
   wa: 'Hola,%20me%20interesa%20una%20sesión%20de%20fotos%20de%20maternidad',
   boton: 'Cotizar mi sesión',
@@ -27,5 +27,5 @@ export default {
   preguntas: SESIONES,
   otrosTitulo: 'Otras sesiones',
   otros: [...sin(OTRAS_SESIONES, '/maternidad'), ['/baby-shower', 'Baby shower']],
-  cierre: { titulo: 'Agenda <em>tu sesión</em>', lead: 'Escríbenos con la fecha que te gustaría y la ciudad. Respondemos el mismo día.' },
+  cierre: { titulo: 'Agenda tu sesión', lead: 'Escríbenos con la fecha que te gustaría y la ciudad. Respondemos el mismo día.' },
 };

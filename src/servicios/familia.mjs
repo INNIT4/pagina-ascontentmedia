@@ -14,7 +14,7 @@ export default {
   },
   evento: 'familia',
   etiqueta: 'Sesión familiar',
-  titulo: 'Tu familia,<br><em>tal como es hoy</em>',
+  titulo: 'Tu familia,<br>tal como es hoy',
   lead: 'Fotos naturales de todos juntos, para la pared de la sala o para la tarjeta de Navidad.',
   wa: 'Hola,%20me%20interesa%20una%20sesión%20de%20fotos%20familiar',
   boton: 'Cotizar mi sesión',
@@ -27,5 +27,5 @@ export default {
   preguntas: SESIONES,
   otrosTitulo: 'Otras sesiones',
   otros: sin(OTRAS_SESIONES, '/familia'),
-  cierre: { titulo: 'Agenda <em>tu sesión</em>', lead: 'Escríbenos con la fecha que te gustaría y la ciudad. Respondemos el mismo día.' },
+  cierre: { titulo: 'Agenda tu sesión', lead: 'Escríbenos con la fecha que te gustaría y la ciudad. Respondemos el mismo día.' },
 };

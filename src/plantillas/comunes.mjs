@@ -1,9 +1,7 @@
 // Piezas de texto que comparten las páginas nuevas. Solo datos que ya están en el sitio (paquetes, tiempos de entrega, zona).
 export const LUGARES = ['Huatabampo', 'Navojoa', 'Cd. Obregón', 'Álamos', 'Hermosillo', 'Todo Sonora'];
 
-export const incluyeEvento = que => ({
-  label: 'Lo que incluye',
-  titulo: 'Fotos, video y <em>reel</em>',
+export const incluyeEvento = que => ({  titulo: 'Fotos, video y reel',
   tarjetas: [
     { t: 'Fotografía', p: `Cobertura de ${que} con fotos editadas, entregadas en una galería digital privada.` },
     { t: 'Video', p: 'Un video del evento con música, color y ritmo personalizados.' },
@@ -11,9 +9,7 @@ export const incluyeEvento = que => ({
   ],
 });
 
-export const procesoEvento = {
-  label: 'Cómo trabajamos',
-  titulo: 'El proceso <em>paso a paso</em>',
+export const procesoEvento = {  titulo: 'El proceso paso a paso',
   tarjetas: [
     { t: 'Reserva tu fecha', p: 'Escríbenos por WhatsApp con la fecha y la ciudad. Revisamos disponibilidad y te mandamos la cotización sin compromiso.' },
     { t: 'El día del evento', p: 'Llegamos puntuales y trabajamos de manera discreta y cercana, presentes en los momentos importantes.' },
@@ -21,9 +17,7 @@ export const procesoEvento = {
   ],
 };
 
-export const procesoSesion = {
-  label: 'Cómo trabajamos',
-  titulo: 'Así es <em>la sesión</em>',
+export const procesoSesion = {  titulo: 'Así es la sesión',
   tarjetas: [
     { t: 'Platicamos la idea', p: 'Escríbenos por WhatsApp: elegimos juntos el lugar, la hora con la mejor luz y la ropa.' },
     { t: 'La sesión', p: 'Fotos naturales, sin poses incómodas. Te guiamos en todo momento.' },
@@ -31,8 +25,6 @@ export const procesoSesion = {
   ],
 };
 
-export const zona = que => ({
-  label: 'Dónde trabajamos',
-  titulo: `${que} en <em>todo Sonora</em>`,
+export const zona = que => ({  titulo: `${que} en todo Sonora`,
   texto: 'Estamos basados en <strong>Huatabampo</strong> y cubrimos <strong>Navojoa</strong>, <strong>Ciudad Obregón</strong>, <strong>Álamos</strong>, <strong>San Carlos</strong>, <strong>Guaymas</strong>, <strong>Hermosillo</strong> y más. Fuera del municipio de Huatabampo se suma el traslado según la distancia.',
 });

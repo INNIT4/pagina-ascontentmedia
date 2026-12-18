@@ -29,9 +29,9 @@ html:not(.js) .tira__control { display: none; }
 
 /* debajo de la tira: servicios, título, ciudades, redes y la acción, al centro */
 .portada__texto { display: grid; justify-items: center; gap: var(--space-lg); padding-block: var(--space-2xl) 0; text-align: center; }
-.portada__servicios { text-wrap: balance; font-size: var(--text-2xl); font-weight: 400; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-2); }
+.portada__servicios { text-wrap: balance; font-size: var(--text-2xl); font-weight: 400; line-height: 1.25; color: var(--color-ink-2); }
 .portada__texto h1 { max-width: 24ch; font-size: var(--text-xl); font-weight: 400; line-height: 1.4; letter-spacing: 0.01em; color: var(--color-muted); }
-.portada__ciudades { text-wrap: balance; padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-ink); }
+.portada__ciudades { text-wrap: balance; padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-ink-2); font-size: var(--text-md); color: var(--color-ink); }
 .portada__redes { display: flex; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .portada__redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); color: var(--color-ink-2); transition: color var(--dur-micro) var(--ease-out); }
 .portada__redes a:hover { color: var(--color-accent); }
@@ -51,8 +51,8 @@ html:not(.js) .tira__control { display: none; }
   .tira__pista img, .tira__pista .ph { width: min(74cqi, var(--tira-h) * var(--r)); }
   .tira__punto { width: 22px; }
   .tira__control { gap: var(--space-xs); }
-  .portada__servicios { font-size: var(--text-lg); letter-spacing: 0.05em; }
+  .portada__servicios { font-size: var(--text-lg); }
   .portada__texto h1 { font-size: var(--text-lg); }
-  .portada__ciudades { font-size: var(--text-xs); letter-spacing: 0.12em; }
+  .portada__ciudades { font-size: var(--text-sm); }
   .portada__texto .btn { width: 100%; }
 }

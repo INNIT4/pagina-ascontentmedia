@@ -29,6 +29,7 @@
 .ct__tit--sep { margin-top: var(--space-xl); }
 .ct__tel { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-ink); text-decoration: none; }
 .ct__tel:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
+.ct__base { font-size: var(--text-sm); color: var(--color-muted); }
 .ct__ciudades { width: 100%; margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
 .ct__ciudades li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 48px; border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 600; }
 

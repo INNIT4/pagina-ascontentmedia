@@ -4,10 +4,10 @@
 .banda__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .banda::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-velo-suave); }
 .banda__in { position: relative; z-index: 2; display: grid; gap: var(--space-sm); justify-items: center; padding-block: var(--space-2xl); }
-.banda__titulo { margin-right: -0.3em; font-size: var(--text-display-s); font-weight: 400; line-height: 1.1; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-paper); }
+.banda__titulo { font-size: var(--text-display-s); line-height: 1.1; color: var(--color-paper); }
 .banda__in p { font-size: var(--text-lg); color: var(--color-paper); }
 
 @media (max-width: 60rem) {
-  .banda__titulo { margin-right: -0.14em; font-size: var(--text-2xl); letter-spacing: 0.14em; }
+  .banda__titulo { font-size: var(--text-2xl); }
   .banda__in p { font-size: var(--text-md); }
 }
