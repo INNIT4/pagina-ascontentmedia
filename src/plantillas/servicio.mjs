@@ -9,12 +9,12 @@ const cuadro = (clase, texto) =>
   `<div class="ph ${clase}" role="img" aria-label="Foto pendiente: ${texto}"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">${texto}.</span></div>`;
 
 function portada(d) {
-  const foto = d.foto
-    ? `<div class="frame"><img src="${d.foto.src}" width="${d.foto.w}" height="${d.foto.h}" fetchpriority="high" style="object-position: ${d.foto.pos}" alt="${d.foto.alt}"></div>`
-    : cuadro('ph--alta', d.fotoPendiente);
-  return `<section class="hero hero--evento" aria-labelledby="hero-title">
-  <div class="container grid hero__grid">
-    <div class="hero__text">
+  const fondo = d.foto
+    ? `<img class="portada-serv__foto" src="${d.foto.src}" width="${d.foto.w}" height="${d.foto.h}" fetchpriority="high" style="object-position: ${d.foto.pos}" alt="${d.foto.alt}">`
+    : cuadro('portada-serv__foto', d.fotoPendiente);
+  return `<section class="portada-serv portada-serv--${d.foto ? 'foto' : 'pendiente'}" aria-labelledby="hero-title">
+    ${fondo}
+    <div class="container portada-serv__sobre">
       <span class="tag">${d.etiqueta}</span>
       <h1 id="hero-title">${d.titulo}</h1>
       <p class="lead">${d.lead}</p>
@@ -22,13 +22,11 @@ function portada(d) {
         <a class="btn" href="${wa(d.wa)}" target="_blank" rel="noopener"><!-- @icono-wa --> ${d.boton}</a>
         <a class="link" href="#portafolio">Ver fotos</a>
       </div>
-      <ul class="hero__place" aria-label="Dónde trabajamos">${d.lugares.map(l => `<li>${l}</li>`).join('')}</ul>
     </div>
-    <figure class="hero__photo">
-      ${foto}
-    </figure>
-  </div>
-</section>`;
+  </section>
+  <div class="container portada-serv__lugares">
+    <ul class="hero__place" aria-label="Dónde trabajamos">${d.lugares.map(l => `<li>${l}</li>`).join('')}</ul>
+  </div>`;
 }
 
 const galeria = d => `<section class="ev-gallery" id="portafolio" aria-labelledby="g-title">
@@ -123,6 +121,7 @@ export function render(d) {
   <link rel="stylesheet" href="/css/home/sections.css">
   <link rel="stylesheet" href="/css/home/visor.css">
   <link rel="stylesheet" href="/css/home/servicio.css">
+  <link rel="stylesheet" href="/css/home/servicio-portada.css">
 </head>
 <body>
 <!-- @nav -->
