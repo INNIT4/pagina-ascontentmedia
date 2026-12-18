@@ -2,16 +2,19 @@
 :root {
   --color-velo: oklch(16% 0 0 / 0.66);
   --color-velo-0: oklch(16% 0 0 / 0);
+  --color-velo-claro: oklch(99.5% 0.003 100 / 0.35);
+  --color-velo-suave: oklch(16% 0 0 / 0.4);
+  --color-velo-tarjeta: oklch(99.5% 0.003 100 / 0.84);
 }
 
-/* portada: la tira de fotos (portada.css) y, debajo, el título con su acción */
-.portada__texto { align-items: end; row-gap: var(--space-lg); padding-top: var(--space-xl); }
-.portada__texto h1 { grid-column: 1 / 8; max-width: 18ch; font-size: var(--text-display-s); line-height: 1.02; }
-.portada__lado { grid-column: 8 / -1; display: grid; gap: var(--space-lg); justify-items: start; }
-.portada__lado .lead { color: var(--color-ink-2); }
+/* portada: en portada.css */
 
-/* hola, soy Ana Sofía */
-.hola { padding-block: var(--section-gap) 0; }
+/* hola, soy Ana Sofía: una tarjeta sobre una foto de fondo */
+.hola { position: relative; margin-top: var(--space-3xl); padding-block: var(--space-3xl); overflow: hidden; }
+.hola__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hola::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-velo-claro); }
+.hola > .container { position: relative; z-index: 2; }
+.hola__tarjeta { padding: var(--space-2xl); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); }
 .hola__foto { grid-column: 1 / 6; }
 .hola__texto { grid-column: 7 / -1; align-self: center; display: grid; gap: var(--space-lg); justify-items: start; }
 .hola__texto > p { max-width: 44ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
@@ -30,39 +33,34 @@
 .tile p { font-size: var(--text-sm); color: var(--color-ink-2); }
 .tile:focus-visible { outline-offset: 6px; }
 
-/* las últimas entradas del blog (se muestra solo si hay) */
-.blog-ini { padding-block: var(--section-gap) 0; }
-.blog-ini__head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+/* las últimas entradas del blog (se muestra solo si hay): la franja con foto (banda.css) y las tarjetas sobre fondo cálido */
+.blog-ini__cuerpo { padding-block: var(--space-3xl); background: var(--color-paper-2); }
 .blog-ini__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+.blog-ini__mas { margin-top: var(--space-2xl); text-align: center; }
 
-/* cierre sobre una foto */
-.cierre { position: relative; display: grid; align-items: end; min-height: clamp(440px, 72vh, 680px); margin-top: var(--section-gap); overflow: hidden; color: var(--color-paper); background: var(--color-ink); }
-.cierre__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cierre::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, var(--color-velo) 0%, var(--color-velo) 40%, var(--color-velo-0) 100%); }
-.cierre__in { position: relative; z-index: 2; display: grid; gap: var(--space-lg); justify-items: start; padding-block: var(--space-3xl); }
-.cierre h2 { color: var(--color-paper); }
-.cierre .lead { max-width: 44ch; color: var(--color-paper); }
-.cierre .btn { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
-.cierre .btn:hover { background: var(--color-paper-3); }
-.cierre .btn--quiet { background: transparent; border-color: var(--color-paper); color: var(--color-paper); }
-.cierre .btn--quiet:hover { background: var(--color-velo); }
-.cierre .btn:focus-visible { outline-color: var(--color-paper); }
-.cierre .link { color: var(--color-paper); }
+/* cierre: una foto de fondo y encima una tarjeta clara con dos fotos, la pregunta y las acciones */
+.cierre { position: relative; margin-top: var(--section-gap); padding-block: var(--space-3xl); overflow: hidden; }
+.cierre__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cierre__tarjeta { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--space-2xl); padding: var(--space-2xl); border-radius: var(--radius-card); background: var(--color-velo-tarjeta); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow-card); }
+.cierre__fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-md); }
+.cierre__fotos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-card); }
+.cierre__fotos img + img { margin-top: var(--space-2xl); }
+.cierre__in { display: grid; gap: var(--space-lg); justify-items: start; }
 .cierre__ig { font-size: var(--text-sm); }
 
 @media (max-width: 60rem) {
-  .portada__texto h1, .portada__lado { grid-column: 1 / -1; }
-  .portada__lado .btn { width: 100%; }
-
+  .hola { padding-block: var(--space-xl); }
+  .hola__tarjeta { padding: var(--space-lg); }
   .hola__foto, .hola__texto { grid-column: 1 / -1; }
   .hola__texto { margin-top: var(--space-xl); }
 
   .servicios__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
   .tile h3 { font-size: var(--text-lg); }
 
-  .blog-ini__head { flex-direction: column; align-items: flex-start; }
   .blog-ini__lista { grid-template-columns: minmax(0, 1fr); }
 
+  .cierre { padding-block: var(--space-xl); }
+  .cierre__tarjeta { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-lg); }
   .cierre .actions { width: 100%; }
   .cierre .btn { flex: 1 1 100%; }
 }

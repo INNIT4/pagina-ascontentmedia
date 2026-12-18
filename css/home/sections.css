@@ -35,20 +35,6 @@ html:not(.js) .rail-nav { display: none; }
 .plan--pick .btn:hover { background: var(--color-paper-3); }
 
 /* ---------- testimonios: cinco familias, una a la vez ---------- */
-.voices { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
-.voices__side { grid-column: 1 / 5; display: grid; gap: var(--space-xl); align-content: start; }
-.voices__tabs { display: grid; border-top: var(--rule-hair) solid var(--color-ink); }
-.voices__tabs [role="tab"] { display: grid; gap: var(--space-3xs); min-height: 64px; padding: var(--space-sm) var(--space-md); border: 0; border-bottom: var(--rule-hair) solid var(--color-rule); background: transparent; color: var(--color-ink-2); text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
-.voices__tabs [role="tab"] strong { font-weight: 600; color: var(--color-ink); }
-.voices__tabs [role="tab"][aria-selected="true"] strong, .voices__tabs [role="tab"][aria-selected="true"] span { color: var(--color-paper); }
-.voices__tabs [role="tab"] span { font-size: var(--text-sm); }
-.voices__tabs [role="tab"] strong, .voices__tabs [role="tab"] span { white-space: nowrap; }
-.voices__tabs [role="tab"]:hover { background: var(--color-paper-3); }
-.voices__tabs [role="tab"]:active { background: var(--color-rule); }
-.voices__tabs [role="tab"][aria-selected="true"] { background: var(--color-ink); }
-.voices__tabs [role="tab"]:focus-visible { outline-offset: -2px; }
-html:not(.js) .voices__tabs { display: none; }
-.voices__quotes { grid-column: 6 / -1; align-self: center; min-height: 20rem; display: grid; align-content: center; }
 .quote { margin: 0; }
 html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
 .quote blockquote { margin: 0; }
@@ -80,11 +66,6 @@ html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
   .plan { scroll-snap-align: start; }
   .plan--pick { margin-block: 0; padding-block: var(--space-xl); }
 
-  .voices__side, .voices__quotes { grid-column: 1 / -1; }
-  .voices__quotes { min-height: 0; margin-top: var(--space-xl); }
-  .voices__tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-top: 0; gap: var(--space-xs); }
-  .voices__tabs [role="tab"] { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); align-content: center; }
-  .voices__tabs [role="tab"] span { display: none; }
   .quote p { font-size: var(--text-xl); text-indent: 0; }
 
   .faq__head, .faq__list { grid-column: 1 / -1; }

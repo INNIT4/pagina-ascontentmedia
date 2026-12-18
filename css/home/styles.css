@@ -11,8 +11,8 @@
 @import url("./base.css");
 
 :root {
-  --nav-h: 72px;
-  --mark-w: 52px;
+  --nav-h: 112px;
+  --mark-w: 72px;
   --radius-control: 10px;
   --hero-photo-h: clamp(480px, calc(100dvh - var(--nav-h) - 120px), 780px);
 }

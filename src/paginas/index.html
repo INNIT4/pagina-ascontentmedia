@@ -38,6 +38,8 @@
   <link rel="stylesheet" href="/css/home/sections.css">
   <link rel="stylesheet" href="/css/home/inicio.css">
   <link rel="stylesheet" href="/css/home/portada.css">
+  <link rel="stylesheet" href="/css/home/banda.css">
+  <link rel="stylesheet" href="/css/home/testimonios.css">
   <link rel="stylesheet" href="/css/home/tarjeta-blog.css">
 
   <!-- Schema.org JSON-LD -->
@@ -344,32 +346,29 @@
       <li><div class="ph" style="--r: 0.75" role="img" aria-label="Foto pendiente: una pareja en su sesión, abrazados al atardecer (vertical)"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">Una pareja en su sesión, abrazados al atardecer. Vertical.</span></div></li>
     </ul>
     <div class="container tira__control">
+      <div class="tira__puntos" data-tira="puntos"></div>
       <button class="tira__btn" type="button" data-tira="pausa" aria-label="Pausar el avance de las fotos">
         <svg class="tira__icono-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
         <svg class="tira__icono-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
       </button>
-      <button class="tira__btn" type="button" data-tira="ant" aria-label="Foto anterior">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button class="tira__btn" type="button" data-tira="sig" aria-label="Foto siguiente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
     </div>
   </div>
-  <div class="container grid portada__texto">
+  <div class="container portada__texto">
+    <p class="portada__servicios">Bodas&nbsp;· XV&nbsp;años&nbsp;· Eventos&nbsp;· Sesiones</p>
     <h1 id="hero-title">Fotografía y video de eventos en Huatabampo</h1>
-    <div class="portada__lado">
-      <p class="lead">Soy Ana Sofía y retrato bodas y fiestas de familia en Sonora.</p>
-      <div class="actions">
-        <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">Reserva tu fecha por WhatsApp</a>
-        <a class="link" href="#servicios">Ver los servicios</a>
-      </div>
-    </div>
+    <p class="portada__ciudades">Huatabampo&nbsp;· Navojoa&nbsp;· Obregón&nbsp;· Álamos&nbsp;· San&nbsp;Carlos</p>
+    <ul class="portada__redes">
+      <li><a href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener"><!-- @icono-ig --><span class="visually-hidden">Instagram de AS Content Media</span></a></li>
+      <li><a href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><!-- @icono-wa --><span class="visually-hidden">WhatsApp de AS Content Media</span></a></li>
+    </ul>
+    <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener">Reserva tu fecha por WhatsApp</a>
   </div>
 </section>
 
 <section class="hola" aria-labelledby="hola-title">
-  <div class="container grid">
+  <img class="hola__fondo" src="/img/home/bodas-01.jpg" width="1320" height="855" loading="lazy" decoding="async" alt="">
+  <div class="container">
+  <div class="grid hola__tarjeta">
     <div class="hola__foto">
       <div class="ph ph--retrato" role="img" aria-label="Foto pendiente: Ana Sofía con su cámara, de medio cuerpo, sonriendo, con luz natural (vertical)">
         <span class="ph__tag">Aquí irá una foto</span>
@@ -383,6 +382,7 @@
       <blockquote class="hola__cita"><p>“Las imágenes más poderosas no son las perfectas, sino las honestas.”</p></blockquote>
       <a class="btn btn--quiet" href="/sobre-mi">Más sobre mí</a>
     </div>
+  </div>
   </div>
 </section>
 
@@ -471,17 +471,14 @@
 </section>
 
 <section class="voices" id="testimonios" aria-labelledby="voices-title">
-  <div class="container grid switch" data-switch="testimonios">
-    <div class="voices__side">
-      <h2 id="voices-title">Familias de San Carlos a Navojoa</h2>
-      <div class="voices__tabs" role="tablist" aria-label="Testimonios" aria-orientation="vertical">
-        <button type="button" role="tab" id="v1" data-key="v1" aria-controls="q1" aria-selected="true"><strong>Mariana R.</strong><span>Boda en San Carlos</span></button>
-        <button type="button" role="tab" id="v2" data-key="v2" aria-controls="q2" aria-selected="false" tabindex="-1"><strong>Sofía A.</strong><span>Baby shower en Hermosillo</span></button>
-        <button type="button" role="tab" id="v3" data-key="v3" aria-controls="q3" aria-selected="false" tabindex="-1"><strong>Familia Mendoza</strong><span>Quinceañera en Cd. Obregón</span></button>
-        <button type="button" role="tab" id="v4" data-key="v4" aria-controls="q4" aria-selected="false" tabindex="-1"><strong>Karen y Luis</strong><span>Boda en Álamos</span></button>
-        <button type="button" role="tab" id="v5" data-key="v5" aria-controls="q5" aria-selected="false" tabindex="-1"><strong>Claudia P.</strong><span>Bautizo en Navojoa</span></button>
-      </div>
+  <div class="banda">
+    <img class="banda__foto" src="/img/home/bautizo-01.jpg" width="1600" height="1068" loading="lazy" decoding="async" style="object-position: 50% 35%" alt="">
+    <div class="container banda__in">
+      <h2 id="voices-title" class="banda__titulo">Testimonios</h2>
+      <p>Familias de San Carlos a Navojoa</p>
     </div>
+  </div>
+  <div class="container switch voices__cuerpo" data-switch="testimonios">
     <div class="voices__quotes">
       <figure class="quote" role="tabpanel" id="q1" aria-labelledby="v1">
         <blockquote><p>“Contratamos a AS Content Media para nuestra boda en San Carlos y quedamos encantados. Las fotos capturaron cada momento con una luz increíble. El reel que hicieron para Instagram lo compartió toda nuestra familia.”</p></blockquote>
@@ -504,16 +501,29 @@
         <figcaption><strong>Claudia P.</strong> Bautizo en Navojoa, Sonora</figcaption>
       </figure>
     </div>
+    <div class="voices__tabs" role="tablist" aria-label="Testimonios">
+      <button type="button" role="tab" id="v1" data-key="v1" aria-controls="q1" aria-selected="true"><strong>Mariana R.</strong><span>Boda en San Carlos</span></button>
+      <button type="button" role="tab" id="v2" data-key="v2" aria-controls="q2" aria-selected="false" tabindex="-1"><strong>Sofía A.</strong><span>Baby shower en Hermosillo</span></button>
+      <button type="button" role="tab" id="v3" data-key="v3" aria-controls="q3" aria-selected="false" tabindex="-1"><strong>Familia Mendoza</strong><span>Quinceañera en Cd. Obregón</span></button>
+      <button type="button" role="tab" id="v4" data-key="v4" aria-controls="q4" aria-selected="false" tabindex="-1"><strong>Karen y Luis</strong><span>Boda en Álamos</span></button>
+      <button type="button" role="tab" id="v5" data-key="v5" aria-controls="q5" aria-selected="false" tabindex="-1"><strong>Claudia P.</strong><span>Bautizo en Navojoa</span></button>
+    </div>
   </div>
 </section>
 
 <section class="blog-ini" aria-labelledby="blog-title" data-blog-inicio hidden>
-  <div class="container">
-    <div class="blog-ini__head">
-      <h2 id="blog-title">Historias recientes</h2>
-      <a class="link" href="/blog">Ver todo el blog</a>
+  <div class="banda">
+    <img class="banda__foto" src="/img/home/bridal-shower-01.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="object-position: 50% 38%" alt="">
+    <div class="container banda__in">
+      <h2 id="blog-title" class="banda__titulo">Explora el blog</h2>
+      <p>Historias de los eventos que fotografío y consejos para el tuyo</p>
     </div>
-    <ul class="blog-ini__lista" data-blog-lista data-limite="3"></ul>
+  </div>
+  <div class="blog-ini__cuerpo">
+    <div class="container">
+      <ul class="blog-ini__lista" data-blog-lista data-limite="3"></ul>
+      <p class="blog-ini__mas"><a class="btn btn--quiet" href="/blog">Ver todo el blog</a></p>
+    </div>
   </div>
 </section>
 
@@ -561,15 +571,23 @@
 </section>
 
 <section class="cierre" aria-labelledby="cierre-title">
-  <img class="cierre__foto" src="/img/home/bautizo-02.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="object-position: 50% 32%" alt="Niño sonriendo de oreja a oreja junto a una mujer, sentados en un sillón.">
-  <div class="container cierre__in">
-    <h2 id="cierre-title">¿Hacemos juntos tus recuerdos?</h2>
-    <p class="lead">Cuéntame la fecha y la ciudad de tu evento y te mando la cotización sin compromiso.</p>
-    <div class="actions">
-      <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><!-- @icono-wa --> Escribir por WhatsApp</a>
-      <a class="btn btn--quiet" href="/contacto">Llenar el formulario</a>
+  <img class="cierre__fondo" src="/img/home/bodas-02.jpg" width="1320" height="850" loading="lazy" decoding="async" alt="">
+  <div class="container">
+    <div class="cierre__tarjeta">
+      <div class="cierre__fotos">
+        <img src="/img/home/bautizo-02.jpg" width="1068" height="1600" loading="lazy" decoding="async" style="object-position: 50% 32%" alt="Niño sonriendo de oreja a oreja junto a una mujer, sentados en un sillón.">
+        <img src="/img/home/cumpleanos-05.jpg" width="854" height="1280" loading="lazy" decoding="async" style="object-position: 50% 36%" alt="Mamá e hijo abrazados junto al pastel de cumpleaños.">
+      </div>
+      <div class="cierre__in">
+        <h2 id="cierre-title">¿Hacemos juntos tus recuerdos?</h2>
+        <p class="lead">Cuéntame la fecha y la ciudad de tu evento y te mando la cotización sin compromiso.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><!-- @icono-wa --> Escribir por WhatsApp</a>
+          <a class="btn btn--quiet" href="/contacto">Llenar el formulario</a>
+        </div>
+        <p class="cierre__ig">Más fotos en Instagram: <a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">@ascontentmedia</a></p>
+      </div>
     </div>
-    <p class="cierre__ig">Más fotos en Instagram: <a class="link" href="https://www.instagram.com/ascontentmedia" target="_blank" rel="noopener">@ascontentmedia</a></p>
   </div>
 </section>
 

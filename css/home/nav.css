@@ -22,9 +22,9 @@
 
 /* el nombre al centro */
 .brand { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-ink); text-decoration: none; }
-.brand__txt { display: grid; gap: var(--space-2xs); }
-.brand__name { font-size: var(--text-md); font-weight: 600; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
-.brand__sub { font-size: var(--text-xs); line-height: 1; color: var(--color-muted); white-space: nowrap; }
+.brand__txt { display: grid; gap: var(--space-xs); }
+.brand__name { font-size: var(--text-xl); font-weight: 600; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.brand__sub { font-size: var(--text-sm); line-height: 1; color: var(--color-muted); white-space: nowrap; }
 .brand:hover .brand__name { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
 
 .nav__toggle { display: none; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
@@ -37,7 +37,9 @@
 .wa-flota svg { width: 26px; height: 26px; fill: currentColor; }
 
 @media (max-width: 72rem) {
-  :root { --nav-h: 64px; --mark-w: 40px; }
+  :root { --nav-h: 72px; --mark-w: 48px; }
+  .brand__name { font-size: var(--text-md); }
+  .brand__sub { font-size: var(--text-xs); }
   .nav__in { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-sm); }
   .brand { order: 1; min-height: var(--nav-h); }
   .js .nav__toggle { order: 2; display: inline-flex; align-items: center; margin-left: auto; }
