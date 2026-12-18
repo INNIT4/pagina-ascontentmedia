@@ -8,18 +8,16 @@
 .plans__head h2 { grid-column: 1 / 7; }
 .plans__note { grid-column: 8 / -1; display: grid; gap: var(--space-md); justify-items: start; }
 .plans__note .lead { color: var(--color-ink-2); }
-.plans__list { margin: 0; padding: 0; list-style: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
-.plan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "nombre inc cta" "nombre entrega cta"; column-gap: var(--gap-columns); row-gap: var(--space-sm); align-items: start; padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
-.plan:first-child { border-top-color: var(--color-ink); }
-.plan:has(.plan__foto) { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr); grid-template-areas: "foto nombre inc cta" "foto nombre entrega cta"; }
-.plan__foto { grid-area: foto; }
-.plan__name { grid-area: nombre; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+/* Paquetes: tarjetas verticales, tres en fila; en el celular se deslizan de lado. */
+.plans__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: var(--space-md) 0; list-style: none; }
+.plan { display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-xl) var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.plan__foto { order: -1; margin: calc(-1 * var(--space-xl)) calc(-1 * var(--space-lg)) 0; border-radius: var(--radius-card) var(--radius-card) 0 0; overflow: hidden; }
+.plan__name { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); justify-items: start; }
 .plan__name h3 { font-size: var(--text-2xl); line-height: 1.05; }
-.plan__name p { max-width: 36ch; color: var(--color-ink-2); }
-.plan__inc { grid-area: inc; display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.plan__name p { color: var(--color-ink-2); }
+.plan__inc { display: grid; gap: var(--space-xs); margin: 0; padding: var(--space-lg) 0 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule); }
 .plan__inc li { text-wrap: pretty; }
-.plan__entrega { grid-area: entrega; }
-.plan__cta { grid-area: cta; justify-self: end; }
+.plan__cta { margin-top: auto; }
 
 /* ---------- testimonios: cinco familias, una a la vez ---------- */
 .quote { margin: 0; }
@@ -47,10 +45,9 @@ html:not(.js) .quote + .quote { margin-top: var(--space-2xl); }
 @media (max-width: 60rem) {
 
   .plans__head h2, .plans__note { grid-column: 1 / -1; }
-  /* en el celular cada fila se apila; con foto, la foto queda chica junto al nombre */
-  .plan { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nombre" "inc" "entrega" "cta"; row-gap: var(--space-md); }
-  .plan:has(.plan__foto) { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "foto nombre" "inc inc" "entrega entrega" "cta cta"; }
-  .plan__cta { justify-self: stretch; }
+  /* en el celular las tarjetas se deslizan de lado y la siguiente asoma para avisar */
+  .plans__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 22rem); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .plan { scroll-snap-align: start; }
 
   .quote p { font-size: var(--text-xl); text-indent: 0; }
 
