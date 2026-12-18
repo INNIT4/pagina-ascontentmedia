@@ -130,7 +130,7 @@ function precios(d) {
   const f = d.fotoPrecios;
   const foto = f ? `<img class="banda__foto" src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" style="object-position: ${f.pos}" alt="">` : '';
   const cuerpo = d.paquetes ? paquetes(d) : `<div class="container ev-precios__sesion">
-    <p class="lead">Te cotizamos según el lugar, la duración y la ciudad.</p>
+    <p class="lead">Te cotizamos según el lugar, la duración y la ciudad. Fuera de Huatabampo se suma el traslado, según la distancia.</p>
     <a class="btn" href="${wa(d.wa)}" target="_blank" rel="noopener">Consultar precio</a>
   </div>`;
   return `<section class="ev-precios" id="precios" aria-labelledby="precios-title">
@@ -146,7 +146,7 @@ function precios(d) {
 // Cómo reservar: los pasos en orden, como línea de tiempo (aquí el número sí dice algo: el orden)
 const pasos = d => !d.pasos ? '' : `<section class="ev-pasos" aria-labelledby="pasos-title">
   <div class="container">
-    <h2 id="pasos-title">Cómo reservar</h2>
+    <h2 id="pasos-title">${d.pasosTitulo || 'Cómo reservar'}</h2>
     <ol class="ev-pasos__lista">${d.pasos.map((c, i) => `
       <li><span class="ev-pasos__num" aria-hidden="true">${i + 1}</span><h3>${c.t}</h3><p>${c.p}</p></li>`).join('')}
     </ol>

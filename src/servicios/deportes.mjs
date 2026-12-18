@@ -1,5 +1,5 @@
 import { EVENTOS, OTROS_EVENTOS, sin } from '../plantillas/preguntas.mjs';
-import { LUGARES, incluyeEvento, procesoEvento, zona } from '../plantillas/comunes.mjs';
+import { LUGARES, incluyeEvento, procesoEvento } from '../plantillas/comunes.mjs';
 
 export default {
   archivo: 'deportes.html',
@@ -21,7 +21,8 @@ export default {
   lugares: LUGARES,
   galeria: 'Fotos de deportes',
   rail: 'Fotos de deportes',
-  secciones: [incluyeEvento('tu partido o torneo'), procesoEvento, zona('Deportes')],
+  incluye: incluyeEvento('tu partido o torneo').tarjetas,
+  pasos: procesoEvento.tarjetas,
   paquetes: 'tu evento deportivo',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/deportes'),

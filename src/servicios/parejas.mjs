@@ -1,6 +1,6 @@
 // Sesión: texto provisional hasta que Ana Sofía confirme cómo la ofrece.
 import { SESIONES, OTRAS_SESIONES, sin } from '../plantillas/preguntas.mjs';
-import { LUGARES, procesoSesion, zona } from '../plantillas/comunes.mjs';
+import { LUGARES, procesoSesion } from '../plantillas/comunes.mjs';
 
 export default {
   archivo: 'parejas.html',
@@ -23,7 +23,8 @@ export default {
   lugares: LUGARES,
   galeria: 'Fotos de sesiones de pareja',
   rail: 'Fotos de sesiones de pareja',
-  secciones: [procesoSesion, zona('Sesiones de pareja')],
+  pasosTitulo: 'Del mensaje a tus fotos',
+  pasos: procesoSesion.tarjetas,
   preguntas: SESIONES,
   otrosTitulo: 'Otras sesiones',
   otros: [...sin(OTRAS_SESIONES, '/parejas'), ['/bodas', 'Bodas']],

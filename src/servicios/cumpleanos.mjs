@@ -1,5 +1,5 @@
 import { EVENTOS, OTROS_EVENTOS, sin } from '../plantillas/preguntas.mjs';
-import { LUGARES, incluyeEvento, procesoEvento, zona } from '../plantillas/comunes.mjs';
+import { LUGARES, incluyeEvento, procesoEvento } from '../plantillas/comunes.mjs';
 
 export default {
   archivo: 'cumpleanos.html',
@@ -21,7 +21,8 @@ export default {
   lugares: LUGARES,
   galeria: 'Fotos de cumpleaños',
   rail: 'Fotos de cumpleaños',
-  secciones: [incluyeEvento('tu fiesta'), procesoEvento, zona('Cumpleaños')],
+  incluye: incluyeEvento('tu fiesta').tarjetas,
+  pasos: procesoEvento.tarjetas,
   paquetes: 'tu cumpleaños',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/cumpleanos'),

@@ -24,7 +24,3 @@ export const procesoSesion = {  titulo: 'Así es la sesión',
     { t: 'Tu galería', p: 'Recibes tus fotos editadas en una galería digital privada, para descargar y compartir.' },
   ],
 };
-
-export const zona = que => ({  titulo: `${que} en todo Sonora`,
-  texto: 'Estamos basados en <strong>Huatabampo</strong> y cubrimos <strong>Navojoa</strong>, <strong>Ciudad Obregón</strong>, <strong>Álamos</strong>, <strong>San Carlos</strong>, <strong>Guaymas</strong>, <strong>Hermosillo</strong> y más. Fuera del municipio de Huatabampo se suma el traslado según la distancia.',
-});

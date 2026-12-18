@@ -1,5 +1,5 @@
 import { EVENTOS, OTROS_EVENTOS, sin } from '../plantillas/preguntas.mjs';
-import { LUGARES, incluyeEvento, procesoEvento, zona } from '../plantillas/comunes.mjs';
+import { LUGARES, incluyeEvento, procesoEvento } from '../plantillas/comunes.mjs';
 
 export default {
   archivo: 'festivales.html',
@@ -21,7 +21,8 @@ export default {
   lugares: LUGARES,
   galeria: 'Fotos de festivales',
   rail: 'Fotos de festivales',
-  secciones: [incluyeEvento('tu festival'), procesoEvento, zona('Festivales')],
+  incluye: incluyeEvento('tu festival').tarjetas,
+  pasos: procesoEvento.tarjetas,
   paquetes: 'tu festival',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/festivales'),

@@ -1,5 +1,5 @@
 import { EVENTOS, OTROS_EVENTOS, sin } from '../plantillas/preguntas.mjs';
-import { LUGARES, incluyeEvento, procesoEvento, zona } from '../plantillas/comunes.mjs';
+import { LUGARES, incluyeEvento, procesoEvento } from '../plantillas/comunes.mjs';
 
 export default {
   archivo: 'bridal-shower.html',
@@ -21,7 +21,8 @@ export default {
   lugares: LUGARES,
   galeria: 'Fotos de bridal shower',
   rail: 'Fotos de bridal shower',
-  secciones: [incluyeEvento('tu bridal shower'), procesoEvento, zona('Bridal shower')],
+  incluye: incluyeEvento('tu bridal shower').tarjetas,
+  pasos: procesoEvento.tarjetas,
   paquetes: 'tu bridal shower',
   preguntas: EVENTOS,
   otros: sin(OTROS_EVENTOS, '/bridal-shower'),
