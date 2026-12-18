@@ -17,6 +17,7 @@ export default {
     "pos": "40% 40%",
     "alt": "Novios abrazados frente al mar al atardecer; ella lo mira sonriendo."
   },
+  "fotoPrecios": { "src": "/img/home/bodas-02.jpg", "w": 1320, "h": 850, "pos": "50% 40%" },
   "lugares": [
     "Huatabampo",
     "Navojoa",

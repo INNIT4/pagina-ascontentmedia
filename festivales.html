@@ -120,6 +120,8 @@
   <link rel="stylesheet" href="/css/home/visor.css?v=5486443f">
   <link rel="stylesheet" href="/css/home/servicio.css?v=4a4902ba">
   <link rel="stylesheet" href="/css/home/servicio-portada.css?v=8a922a01">
+  <link rel="stylesheet" href="/css/home/banda.css?v=07a55b6a">
+  <link rel="stylesheet" href="/css/home/servicio-bloques.css?v=8e1d381a">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -183,6 +185,14 @@
     <ul class="hero__place" aria-label="Dónde trabajamos"><li>Huatabampo</li><li>Navojoa</li><li>Cd. Obregón</li><li>Álamos</li><li>Hermosillo</li><li>Todo Sonora</li></ul>
   </div>
 
+<nav class="ev-accesos" aria-label="En esta página">
+  <ul class="container ev-accesos__lista">
+    <li><a class="ev-acceso" href="/galeria-festivales"><span class="ev-acceso__titulo">Galería</span><span class="ev-acceso__txt">Ver todas las fotos</span></a></li>
+    <li><a class="ev-acceso" href="#precios"><span class="ev-acceso__titulo">Precios</span><span class="ev-acceso__txt">Revisa los paquetes</span></a></li>
+    <li><a class="ev-acceso" href="#faq"><span class="ev-acceso__titulo">Preguntas</span><span class="ev-acceso__txt">Lo que más nos preguntan</span></a></li>
+  </ul>
+</nav>
+
 <section class="ev-gallery" id="portafolio" aria-labelledby="g-title">
   <div class="container ev-gallery__head">
     <h2 id="g-title">Fotos de festivales</h2>
@@ -191,7 +201,32 @@
       <button type="button" class="btn btn--quiet" data-rail="1">Siguiente</button>
     </div>
   </div>
-  <ul class="rail" tabindex="0" aria-label="Fotos de festivales" data-event="festivales"></ul>
+  <ul class="rail" tabindex="0" aria-label="Fotos de festivales" data-event="festivales" data-max="6"></ul>
+  <p class="container ev-gallery__mas"><a class="link" href="/galeria-festivales">Ver la galería completa</a></p>
+</section>
+
+<section class="ev-frase" aria-labelledby="frase-title">
+  <div class="container">
+    <h2 id="frase-title">Pasa mucho a la vez; lo guardamos todo</h2>
+    <p class="lead">En un festival hay escenario, público, puestos y detalles al mismo tiempo. Lo recorremos para que no se pierda nada.</p>
+  </div>
+</section>
+
+<section class="ev-trabajo" aria-labelledby="trabajo-title">
+  <div class="container grid ev-trabajo__grid">
+    <div class="ev-trabajo__texto">
+      <h2 id="trabajo-title">Así trabajamos en tu festival</h2>
+      <ol class="ev-trabajo__puntos">
+        <li><h3>Escenario y público</h3><p>Las presentaciones y la reacción de la gente.</p></li>
+        <li><h3>El ambiente</h3><p>Los puestos, la decoración y las personas disfrutando.</p></li>
+        <li><h3>Para tus redes</h3><p>Fotos, video y reel listos para compartir y anunciar tu próxima edición.</p></li>
+      </ol>
+      <a class="btn" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20fotografía%20para%20un%20festival" target="_blank" rel="noopener">Consultar disponibilidad</a>
+    </div>
+    <div class="ev-trabajo__fotos" data-fotos-trabajo="festivales">
+      <div class="ph ph--retrato" role="img" aria-label="Foto pendiente: fotos de festivales que van cambiando solas; salen de la galería del admin"><span class="ph__tag">Aquí irá una foto</span><span class="ph__txt">fotos de festivales que van cambiando solas; salen de la galería del admin.</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="ev-section" aria-labelledby="sx0">
@@ -223,7 +258,12 @@
   </div>
 </section>
 
-<section class="plans plans--servicio" aria-labelledby="plans-title">
+<section class="ev-precios" id="precios" aria-labelledby="precios-title">
+  <div class="banda">
+    
+    <div class="container banda__in"><h2 class="banda__titulo" id="precios-title">Precios</h2><p>Paquetes a la medida de tu evento</p></div>
+  </div>
+  <section class="plans plans--servicio" aria-labelledby="plans-title">
   <div class="container">
     <div class="plans__head">
       <h2 id="plans-title">Paquetes para tu festival</h2>
@@ -248,8 +288,9 @@
     </ol>
   </div>
 </section>
+</section>
 
-<section class="faq ev-faq" aria-labelledby="faq-title">
+<section class="faq ev-faq" id="faq" aria-labelledby="faq-title">
   <div class="container grid">
     <div class="faq__head"><h2 id="faq-title">Preguntas frecuentes</h2></div>
     <div class="faq__list">
@@ -327,8 +368,9 @@
 </dialog>
 
 <script src="/js/home.js?v=716e8788"></script>
-<script type="module" src="/js/home-portafolio.js?v=992d6fc7"></script>
-<script type="module" src="/js/home-visor.js?v=327ab4d0"></script>
+<script type="module" src="/js/home-portafolio.js?v=8e25c7b7"></script>
+<script type="module" src="/js/home-visor.js?v=3fc7a62f"></script>
+<script type="module" src="/js/servicio-trabajo.js?v=c3103af5"></script>
 <a class="wa-flota" href="https://wa.me/526471581483?text=Hola,%20me%20interesa%20reservar%20una%20fecha%20para%20mi%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="visually-hidden">Escribir por WhatsApp</span></a>
 <script src="/js/nav.js?v=8f60f39a"></script>
 </body>

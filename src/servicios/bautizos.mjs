@@ -17,6 +17,7 @@ export default {
     "pos": "50% 40%",
     "alt": "Bebé con vestido blanco y collar de perlas sonriendo en brazos."
   },
+  "fotoPrecios": { "src": "/img/home/bautizo-02.jpg", "w": 1068, "h": 1600, "pos": "50% 30%" },
   "lugares": [
     "Huatabampo",
     "Navojoa",

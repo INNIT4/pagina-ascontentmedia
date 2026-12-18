@@ -61,9 +61,11 @@ for (const f of lista(join(src, 'paginas')).filter(f => f.endsWith('.html'))) {
 const servicios = lista(join(src, 'servicios')).filter(f => f.endsWith('.mjs'));
 if (servicios.length) {
   const { render } = await import(pathToFileURL(join(src, 'plantillas', 'servicio.mjs')));
+  const { renderGaleria, archivoGaleria } = await import(pathToFileURL(join(src, 'plantillas', 'galeria.mjs')));
   for (const f of servicios) {
     const datos = (await import(pathToFileURL(join(src, 'servicios', f)))).default;
     escribir(datos.archivo, render(datos));
+    escribir(archivoGaleria(datos), renderGaleria(datos)); // su página de galería completa
   }
 }
 

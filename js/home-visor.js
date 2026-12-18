@@ -20,7 +20,7 @@ function mostrar(i) {
 document.getElementById('portafolio').addEventListener('click', e => {
   const boton = e.target.closest('.rail__open');
   if (!boton) return;
-  fotos = [...boton.closest('.rail').querySelectorAll('.rail__open')];
+  fotos = [...boton.closest('[data-event]').querySelectorAll('.rail__open')];
   mostrar(fotos.indexOf(boton));
   visor.showModal();
 });

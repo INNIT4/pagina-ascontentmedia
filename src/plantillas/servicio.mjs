@@ -1,7 +1,10 @@
 // Plantilla de las páginas de servicio (eventos y sesiones). La usa scripts/build.mjs con cada src/servicios/<slug>.mjs.
-// Orden: portada, galería (Firestore), secciones, paquetes, testimonio, preguntas, otros servicios y cierre.
+// Orden: portada, accesos (galería, precios, preguntas), carrusel (Firestore), frase, así trabajamos, secciones,
+// testimonio, precios, preguntas, otros servicios y cierre.
 import { headSeo } from './head-seo.mjs';
 import { PAQUETES } from './paquetes.mjs';
+import { TEXTOS } from './textos-servicio.mjs';
+import { rutaGaleria } from './galeria.mjs';
 
 const SITIO = 'https://www.ascontentmedia.com';
 const wa = texto => `https://wa.me/526471581483?text=${texto}`;
@@ -29,6 +32,16 @@ function portada(d) {
   </div>`;
 }
 
+// Tres accesos bajo la portada: la galería completa (otra página), y precios y preguntas (más abajo en esta)
+const accesos = d => `<nav class="ev-accesos" aria-label="En esta página">
+  <ul class="container ev-accesos__lista">
+    <li><a class="ev-acceso" href="${rutaGaleria(d)}"><span class="ev-acceso__titulo">Galería</span><span class="ev-acceso__txt">Ver todas las fotos</span></a></li>
+    <li><a class="ev-acceso" href="#precios"><span class="ev-acceso__titulo">Precios</span><span class="ev-acceso__txt">Revisa los paquetes</span></a></li>
+    <li><a class="ev-acceso" href="#faq"><span class="ev-acceso__titulo">Preguntas</span><span class="ev-acceso__txt">Lo que más nos preguntan</span></a></li>
+  </ul>
+</nav>`;
+
+// Carrusel corto: las primeras 6 fotos del admin; las demás, en la página de galería
 const galeria = d => `<section class="ev-gallery" id="portafolio" aria-labelledby="g-title">
   <div class="container ev-gallery__head">
     <h2 id="g-title">${d.galeria}</h2>
@@ -37,7 +50,32 @@ const galeria = d => `<section class="ev-gallery" id="portafolio" aria-labelledb
       <button type="button" class="btn btn--quiet" data-rail="1">Siguiente</button>
     </div>
   </div>
-  <ul class="rail" tabindex="0" aria-label="${d.rail}" data-event="${d.evento}"></ul>
+  <ul class="rail" tabindex="0" aria-label="${d.rail}" data-event="${d.evento}" data-max="6"></ul>
+  <p class="container ev-gallery__mas"><a class="link" href="${rutaGaleria(d)}">Ver la galería completa</a></p>
+</section>`;
+
+const frase = t => `<section class="ev-frase" aria-labelledby="frase-title">
+  <div class="container">
+    <h2 id="frase-title">${t.frase.titulo}</h2>
+    <p class="lead">${t.frase.texto}</p>
+  </div>
+</section>`;
+
+// "Así trabajamos": tres puntos y, al lado, fotos del admin que cambian solas (js/servicio-trabajo.js).
+// Mientras no hay fotos queda el cuadro pendiente.
+const trabajo = (d, t) => `<section class="ev-trabajo" aria-labelledby="trabajo-title">
+  <div class="container grid ev-trabajo__grid">
+    <div class="ev-trabajo__texto">
+      <h2 id="trabajo-title">${t.trabajo.titulo}</h2>
+      <ol class="ev-trabajo__puntos">${t.trabajo.puntos.map(([titulo, texto]) => `
+        <li><h3>${titulo}</h3><p>${texto}</p></li>`).join('')}
+      </ol>
+      <a class="btn" href="${wa(d.wa)}" target="_blank" rel="noopener">Consultar disponibilidad</a>
+    </div>
+    <div class="ev-trabajo__fotos" data-fotos-trabajo="${d.evento}">
+      ${cuadro('ph--retrato', `${d.galeria.toLowerCase()} que van cambiando solas; salen de la galería del admin`)}
+    </div>
+  </div>
 </section>`;
 
 // Una sección es HTML tal cual (páginas que ya existían) o { label, titulo, texto, tarjetas: [{ t, p }] }.
@@ -75,6 +113,23 @@ function paquetes(d) {
 </section>`;
 }
 
+// Precios: franja con foto (fotoPrecios, si la hay) y debajo los paquetes; las sesiones no tienen paquetes, solo el botón
+function precios(d) {
+  const f = d.fotoPrecios;
+  const foto = f ? `<img class="banda__foto" src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async" style="object-position: ${f.pos}" alt="">` : '';
+  const cuerpo = d.paquetes ? paquetes(d) : `<div class="container ev-precios__sesion">
+    <p class="lead">Te cotizamos según el lugar, la duración y la ciudad.</p>
+    <a class="btn" href="${wa(d.wa)}" target="_blank" rel="noopener">Consultar precio</a>
+  </div>`;
+  return `<section class="ev-precios" id="precios" aria-labelledby="precios-title">
+  <div class="banda">
+    ${foto}
+    <div class="container banda__in"><h2 class="banda__titulo" id="precios-title">Precios</h2><p>${d.paquetes ? 'Paquetes a la medida de tu evento' : 'Cada sesión se cotiza a tu medida'}</p></div>
+  </div>
+  ${cuerpo}
+</section>`;
+}
+
 const testimonio = d => !d.testimonio ? '' : `<section class="ev-voz" aria-label="Lo que dicen las familias">
   <div class="container">
     <figure class="quote">
@@ -84,7 +139,7 @@ const testimonio = d => !d.testimonio ? '' : `<section class="ev-voz" aria-label
   </div>
 </section>`;
 
-const preguntas = d => !d.preguntas ? '' : `<section class="faq ev-faq" aria-labelledby="faq-title">
+const preguntas = d => !d.preguntas ? '' : `<section class="faq ev-faq" id="faq" aria-labelledby="faq-title">
   <div class="container grid">
     <div class="faq__head"><h2 id="faq-title">Preguntas frecuentes</h2></div>
     <div class="faq__list">${d.preguntas.map(([p, r]) => `
@@ -112,6 +167,8 @@ const cierre = d => `<section class="ev-cta" aria-labelledby="cta-title">
 </section>`;
 
 export function render(d) {
+  const t = TEXTOS[d.evento];
+  if (!t) throw new Error(`Faltan textos de ${d.evento} en textos-servicio.mjs`);
   const head = d.head || headSeo({ ...d.seo, sitio: SITIO });
   return `<!DOCTYPE html>
 <html lang="es-MX">
@@ -122,6 +179,8 @@ export function render(d) {
   <link rel="stylesheet" href="/css/home/visor.css">
   <link rel="stylesheet" href="/css/home/servicio.css">
   <link rel="stylesheet" href="/css/home/servicio-portada.css">
+  <link rel="stylesheet" href="/css/home/banda.css">
+  <link rel="stylesheet" href="/css/home/servicio-bloques.css">
 </head>
 <body>
 <!-- @nav -->
@@ -130,11 +189,17 @@ export function render(d) {
 
 ${portada(d)}
 
+${accesos(d)}
+
 ${galeria(d)}
+
+${frase(t)}
+
+${trabajo(d, t)}
 
 ${d.secciones.map(seccion).join('\n\n')}
 
-${[paquetes(d), testimonio(d), preguntas(d), otros(d)].filter(Boolean).join('\n\n')}
+${[testimonio(d), precios(d), preguntas(d), otros(d)].filter(Boolean).join('\n\n')}
 
 ${cierre(d)}
 
@@ -147,6 +212,7 @@ ${cierre(d)}
 <script src="/js/home.js"></script>
 <script type="module" src="/js/home-portafolio.js"></script>
 <script type="module" src="/js/home-visor.js"></script>
+<script type="module" src="/js/servicio-trabajo.js"></script>
 <!-- @scripts -->
 </body>
 </html>

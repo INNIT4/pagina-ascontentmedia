@@ -1,4 +1,4 @@
-// Llena los rieles del portafolio con lo que Ana Sofía sube desde admin.html
+// Llena las listas de fotos (riel del servicio y cuadrícula de la galería) con lo que Ana Sofía sube desde admin.html
 // (colección "portafolio" de Firestore). Usa la API REST: una sola petición, sin el SDK.
 const URL_PORTAFOLIO =
   'https://firestore.googleapis.com/v1/projects/anafotos-f945f/databases/(default)/documents/portafolio?pageSize=100';
@@ -38,7 +38,8 @@ function crearMedio(item, titulo) {
 
 function llenarRiel(riel, items) {
   const titulo = riel.getAttribute('aria-label').replace(/^Fotos de /, '');
-  const conUrl = items.filter(i => i.url);
+  const max = Number(riel.dataset.max) || Infinity; // el riel del servicio muestra solo unas cuantas
+  const conUrl = items.filter(i => i.url).slice(0, max);
   if (!conUrl.length) {
     riel.innerHTML = '<li class="rail__empty">Pronto subiremos fotos aquí.</li>';
     return;
@@ -51,7 +52,7 @@ function llenarRiel(riel, items) {
 }
 
 async function cargarPortafolio() {
-  const rieles = document.querySelectorAll('.rail[data-event]');
+  const rieles = document.querySelectorAll('ul[data-event]');
   let porEvento = {};
   try {
     const res = await fetch(URL_PORTAFOLIO);
@@ -65,6 +66,8 @@ async function cargarPortafolio() {
     porEvento = {}; // sin conexión o sin permiso: cada riel muestra su aviso
   }
   rieles.forEach(riel => llenarRiel(riel, porEvento[riel.dataset.event] || []));
+  // Para las fotos que cambian solas en "Así trabajamos" (js/servicio-trabajo.js)
+  document.dispatchEvent(new CustomEvent('portafolio', { detail: { porEvento, ligera } }));
 }
 
 // Igual que la home anterior: se carga cuando el portafolio está por entrar en pantalla.
