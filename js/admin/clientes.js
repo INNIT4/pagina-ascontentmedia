@@ -7,6 +7,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
 import { confirmar } from './dialogo.js';
 import { dinero, saldoDe } from './dinero.js';
+import { ESTADOS, pintarTablero } from './clientes-tablero.js';
 import { MENSAJES, SITIO, fechaLarga, urlWhatsApp, numeroWhatsApp } from './mensajes.js';
 import { TIPOS, preguntasDe, CAMPOS_FACTURA } from '../cuestionario-preguntas.js';
 
@@ -18,7 +19,7 @@ const c = {
   horario: $('cHorario'), paquete: $('cPaquete'), estado: $('cEstado'), precio: $('cPrecio'),
   anticipo: $('cAnticipo'), galeria: $('cGaleria'), notas: $('cNotas'),
 };
-const ESTADOS = { cotizando: 'Cotizando', apartado: 'Apartado', realizado: 'Realizado', entregado: 'Entregado', cancelado: 'Cancelado' };
+let vista = 'lista'; // 'lista' (próximos y anteriores) o 'etapas' (columnas)
 
 let eventos = [];
 let editando = null; // el evento que se edita; null si es nuevo
@@ -64,6 +65,7 @@ function pintarLista() {
     p.textContent = 'Aún no hay eventos. Usa "Nuevo evento" cuando un cliente aparte su fecha.';
     return lista.replaceChildren(p);
   }
+  if (vista === 'etapas') return lista.replaceChildren(pintarTablero(eventos, { abrir: abrirForm, mover: moverEtapa }));
   lista.replaceChildren(...[['Próximos', proximos], ['Anteriores y cancelados', anteriores]]
     .filter(([, l]) => l.length).map(([titulo, l]) => {
       const bloque = document.createElement('section');
@@ -201,6 +203,30 @@ async function sincronizarFecha(nueva, vieja, id) {
   }
   if (nueva) await setDoc(doc(db, 'disponibilidad', mes(nueva)), { fechas: arrayUnion(nueva) }, { merge: true });
 }
+
+// Cambia solo la etapa desde el tablero; si pasa a/de Cancelado, la fecha se libera/aparta
+async function moverEtapa(e, estado) {
+  const antes = e.estado;
+  const nuevo = { ...e, estado };
+  try {
+    await setDoc(doc(db, 'eventos', e.id), { estado }, { merge: true });
+    e.estado = estado;
+    await sincronizarFecha(fechaApartada(nuevo), fechaApartada({ ...e, estado: antes }), e.id);
+  } catch (err) {
+    console.error('Error al mover de etapa:', err);
+    e.estado = antes;
+    pintarLista();
+    contador.textContent = 'No se pudo cambiar la etapa. Revisa tu conexión.';
+    return;
+  }
+  pintarLista();
+}
+
+document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => {
+  vista = b.dataset.vista;
+  document.querySelectorAll('[data-vista]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  pintarLista();
+}));
 
 form.addEventListener('input', () => { pintarSaldo(); pintarMensajes(); });
 
