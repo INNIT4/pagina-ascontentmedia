@@ -35,6 +35,7 @@ export async function pintarCotizacion(e, alAplicar) {
   if (c?.aceptada && elegido) {
     const extras = elegido.extras.map(x => x.nombre).join(', ');
     estado.textContent = `Aceptada el ${new Date(c.aceptada).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}: ${elegido.paquete.nombre}${extras ? ' + ' + extras : ''}. Total ${dinero(elegido.total)}.`;
+    if (c.vence && c.aceptada.slice(0, 10) > c.vence) estado.textContent += ' Ojo: la aceptó después de su fecha de vigencia, confirma que el precio siga igual.';
     aplicar.hidden = false;
     aplicar.onclick = () => { alAplicar(elegido.paquete.nombre + (extras ? ' + ' + extras : ''), elegido.total); estado.textContent += ' Puesto en el evento: pulsa Guardar para conservarlo.'; };
     return;
