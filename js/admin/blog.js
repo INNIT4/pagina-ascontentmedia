@@ -6,6 +6,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
 import { subirArchivo } from './cloudinary.js';
 import { fechaLarga } from '../blog-firestore.js';
+import { confirmar } from './dialogo.js';
 
 const $ = id => document.getElementById(id);
 const lista = $('blogLista'), contador = $('blogCount'), form = $('blogForm');
@@ -243,7 +244,7 @@ form.addEventListener('submit', async e => {
 });
 
 borrarBtn.addEventListener('click', async () => {
-  if (!editando || !confirm('¿Borrar esta entrada? Esta acción no se puede deshacer.')) return;
+  if (!editando || !(await confirmar({ titulo: '¿Borrar esta entrada?', boton: 'Borrar entrada' }))) return;
   try {
     await deleteDoc(doc(db, 'blog', editando));
     abrirBlog();

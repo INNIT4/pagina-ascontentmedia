@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T11:38:55.857Z",
+        "reason": "Claude triage: escala de hallmark body 1rem, h2 clamp(2rem..3.5rem), h1 clamp(2.25rem..3.75rem), >2x por paso principal; verificado en captura de escritorio y movil"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+/* Admin: diálogos (descripción de una foto y confirmar al eliminar) */
+.dialogo {
+  width: min(520px, calc(100vw - 32px)); padding: 0;
+  border: 1px solid var(--color-rule); border-radius: 14px;
+  background: var(--color-paper); color: var(--color-ink);
+  box-shadow: 0 24px 64px oklch(20% 0.01 190 / 0.22);
+}
+.dialogo--chico { width: min(400px, calc(100vw - 32px)); }
+.dialogo[open] { animation: dialogo-abre var(--dur-short) var(--ease-out); }
+.dialogo::backdrop { background: oklch(20% 0.01 190 / 0.35); }
+@keyframes dialogo-abre { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+.dialogo__form { display: grid; gap: 16px; padding: 24px; }
+.dialogo__titulo { font-size: var(--a-texto-lg); font-weight: 600; letter-spacing: -0.01em; }
+.dialogo__texto { font-size: var(--a-texto-sm); color: var(--color-muted); }
+.dialogo__cuerpo { display: flex; gap: 16px; align-items: flex-start; }
+.dialogo__cuerpo .field { flex: 1; }
+.dialogo__foto { width: 112px; flex: none; }
+.dialogo__foto img { width: 112px; height: 112px; object-fit: cover; border-radius: var(--a-radio-chico); }
+.dialogo__botones { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
+
+@media (max-width: 40rem) {
+  .dialogo__cuerpo { flex-direction: column; }
+}

@@ -1,0 +1,65 @@
+/* Admin: entrar, campos, blog y promo. Las clases blog-* y promo-* las arman js/admin/blog.js y promo.js. */
+
+/* Entrar */
+.login { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: var(--color-paper-2); }
+.login__caja { width: 100%; max-width: 400px; padding: 40px 32px; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 14px; box-shadow: 0 16px 40px oklch(20% 0.01 190 / 0.08); text-align: center; }
+.login__logo { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 14px; }
+.login__titulo { font-size: var(--a-texto-xl); font-weight: 600; letter-spacing: -0.015em; }
+.login__sub { margin-top: 6px; font-size: var(--a-texto-sm); color: var(--color-muted); }
+.login__form { display: grid; gap: 16px; margin-top: 28px; text-align: left; }
+
+/* Campos */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, .field-label { font-size: var(--a-texto-sm); font-weight: 600; color: var(--color-ink-2); }
+.field input, .field textarea, .field select {
+  width: 100%; min-height: 42px; padding: 9px 12px;
+  background: var(--color-paper); color: var(--color-ink);
+  border: 1px solid var(--color-rule); border-radius: var(--a-radio-chico);
+  font-size: var(--a-texto-md); line-height: 1.45;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.field textarea { resize: vertical; }
+.field input:hover, .field textarea:hover, .field select:hover { border-color: oklch(80% 0.006 100); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+.field [aria-invalid="true"] { border-color: var(--color-error); }
+.field input::placeholder, .field textarea::placeholder { color: oklch(58% 0 0); }
+.field-ayuda { font-size: var(--a-texto-xs); color: var(--color-muted); }
+.login-error { min-height: 0; font-size: var(--a-texto-sm); color: var(--color-error); }
+.login-error:empty { display: none; }
+
+/* Blog: lista */
+.blog-lista { border-top: 1px solid var(--color-rule); }
+.blog-lista li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--color-rule-2); }
+.blog-lista__titulo { font-size: var(--a-texto-lg); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.blog-lista__meta { margin-top: 2px; font-size: var(--a-texto-xs); color: var(--color-muted); }
+.blog-lista__meta span { font-weight: 600; color: var(--color-success); }
+.blog-lista__meta .blog-lista__estado--borrador { color: oklch(52% 0.11 70); }
+.blog-lista__botones { display: flex; gap: 8px; flex: none; }
+.blog-lista li.blog-lista__vacia { display: block; padding: 40px 24px; border: 1px dashed var(--color-rule); border-radius: var(--a-radio); color: var(--color-muted); font-size: var(--a-texto-sm); text-align: center; }
+
+/* Formularios del blog y de la promo: una columna centrada */
+.blog-form { display: grid; gap: 22px; max-width: 720px; }
+.blog-form__titulo { font-size: var(--a-texto-xl); font-weight: 600; letter-spacing: -0.015em; }
+.blog-form__fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.blog-form__subir { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.blog-form__portada:not(:empty) { margin-bottom: 4px; }
+.blog-form__portada img { width: 100%; max-width: 360px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--a-radio-chico); }
+.blog-form__fotos { display: flex; flex-wrap: wrap; gap: 12px; }
+.blog-form__fotos li { width: 104px; }
+.blog-form__fotos img { width: 104px; height: 104px; object-fit: cover; border-radius: 6px; }
+.blog-form__fotos button { padding: 4px 0; border: 0; background: none; font-size: var(--a-texto-xs); color: var(--color-muted); }
+.blog-form__fotos button:hover { color: var(--color-error); }
+.blog-form__check { display: flex; align-items: center; gap: 10px; font-size: var(--a-texto-sm); cursor: pointer; }
+.blog-form__check input { width: 18px; height: 18px; accent-color: var(--color-accent); }
+.blog-form__check--destacado { padding: 14px 16px; background: var(--color-paper-2); border-radius: var(--a-radio-chico); font-weight: 500; }
+.blog-form__botones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 8px; }
+.blog-form__botones .btn-danger { margin-left: auto; }
+
+#panel-promo { max-width: 720px; }
+.promo-paquete { display: grid; gap: 16px; margin: 0; padding: 20px; border: 1px solid var(--color-rule); border-radius: var(--a-radio); }
+.promo-paquete legend { padding: 0 6px; font-size: var(--a-texto-sm); font-weight: 600; }
+
+@media (max-width: 40rem) {
+  .blog-form__fila { grid-template-columns: minmax(0, 1fr); }
+  .blog-lista li { flex-direction: column; align-items: flex-start; }
+}

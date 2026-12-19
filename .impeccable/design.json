@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "title": "Design System: AS Content Media — Panel",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Papel", "canonical": "oklch(99.5% 0.003 100)", "tonalRamp": ["oklch(15% 0.003 100)", "oklch(28% 0.004 100)", "oklch(42% 0.005 100)", "oklch(56% 0.006 100)", "oklch(70% 0.006 100)", "oklch(82% 0.005 100)", "oklch(91% 0.004 100)", "oklch(97% 0.003 100)"] },
+      "paper-2": { "role": "neutral", "displayName": "Papel 2", "canonical": "oklch(97% 0.004 100)", "tonalRamp": ["oklch(15% 0.003 100)", "oklch(28% 0.004 100)", "oklch(42% 0.005 100)", "oklch(56% 0.006 100)", "oklch(70% 0.006 100)", "oklch(82% 0.005 100)", "oklch(91% 0.004 100)", "oklch(97% 0.004 100)"] },
+      "paper-3": { "role": "neutral", "displayName": "Papel 3", "canonical": "oklch(94% 0.006 100)", "tonalRamp": ["oklch(15% 0.003 100)", "oklch(28% 0.004 100)", "oklch(42% 0.005 100)", "oklch(56% 0.006 100)", "oklch(70% 0.006 100)", "oklch(82% 0.006 100)", "oklch(89% 0.006 100)", "oklch(94% 0.006 100)"] },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "oklch(16% 0 0)", "tonalRamp": ["oklch(15% 0 0)", "oklch(28% 0 0)", "oklch(44% 0 0)", "oklch(58% 0 0)", "oklch(70% 0 0)", "oklch(82% 0 0)", "oklch(90% 0 0)", "oklch(95% 0 0)"] },
+      "ink-2": { "role": "neutral", "displayName": "Tinta 2", "canonical": "oklch(28% 0 0)", "tonalRamp": ["oklch(15% 0 0)", "oklch(28% 0 0)", "oklch(44% 0 0)", "oklch(58% 0 0)", "oklch(70% 0 0)", "oklch(82% 0 0)", "oklch(90% 0 0)", "oklch(95% 0 0)"] },
+      "muted": { "role": "neutral", "displayName": "Gris", "canonical": "oklch(44% 0 0)", "tonalRamp": ["oklch(15% 0 0)", "oklch(28% 0 0)", "oklch(44% 0 0)", "oklch(58% 0 0)", "oklch(70% 0 0)", "oklch(82% 0 0)", "oklch(90% 0 0)", "oklch(95% 0 0)"] },
+      "rule": { "role": "neutral", "displayName": "Filete", "canonical": "oklch(89% 0.004 100)", "tonalRamp": ["oklch(15% 0.003 100)", "oklch(28% 0.004 100)", "oklch(42% 0.004 100)", "oklch(56% 0.004 100)", "oklch(70% 0.004 100)", "oklch(80% 0.006 100)", "oklch(89% 0.004 100)", "oklch(95% 0.003 100)"] },
+      "rule-2": { "role": "neutral", "displayName": "Filete suave", "canonical": "oklch(93.5% 0.003 100)", "tonalRamp": ["oklch(15% 0.003 100)", "oklch(28% 0.004 100)", "oklch(42% 0.004 100)", "oklch(56% 0.004 100)", "oklch(70% 0.004 100)", "oklch(82% 0.004 100)", "oklch(89% 0.004 100)", "oklch(93.5% 0.003 100)"] },
+      "accent": { "role": "primary", "displayName": "Verde azulado del estudio", "canonical": "oklch(50% 0.095 188)", "tonalRamp": ["oklch(15% 0.03 188)", "oklch(27% 0.045 190)", "oklch(38% 0.07 188)", "oklch(44% 0.095 188)", "oklch(50% 0.095 188)", "oklch(70% 0.08 189)", "oklch(85% 0.06 190)", "oklch(95% 0.03 190)"] },
+      "accent-hover": { "role": "primary", "displayName": "Verde azulado hover", "canonical": "oklch(44% 0.095 188)", "tonalRamp": ["oklch(15% 0.03 188)", "oklch(27% 0.045 190)", "oklch(38% 0.07 188)", "oklch(44% 0.095 188)", "oklch(50% 0.095 188)", "oklch(70% 0.08 189)", "oklch(85% 0.06 190)", "oklch(95% 0.03 190)"] },
+      "accent-ink": { "role": "primary", "displayName": "Tinta sobre acento", "canonical": "oklch(99.5% 0.003 100)" },
+      "accent-soft": { "role": "primary", "displayName": "Agua suave", "canonical": "oklch(93% 0.05 190)", "tonalRamp": ["oklch(15% 0.03 188)", "oklch(27% 0.045 190)", "oklch(38% 0.07 188)", "oklch(50% 0.095 188)", "oklch(70% 0.08 189)", "oklch(85% 0.06 190)", "oklch(89% 0.06 190)", "oklch(93% 0.05 190)"] },
+      "accent-soft-ink": { "role": "primary", "displayName": "Tinta de agua", "canonical": "oklch(27% 0.045 190)" },
+      "error": { "role": "status", "displayName": "Error", "canonical": "oklch(52% 0.19 27)", "tonalRamp": ["oklch(15% 0.05 27)", "oklch(28% 0.1 27)", "oklch(40% 0.15 27)", "oklch(52% 0.19 27)", "oklch(66% 0.14 27)", "oklch(78% 0.08 27)", "oklch(85% 0.05 27)", "oklch(96% 0.02 27)"] },
+      "success": { "role": "status", "displayName": "Éxito", "canonical": "oklch(50% 0.12 150)", "tonalRamp": ["oklch(15% 0.04 150)", "oklch(28% 0.07 150)", "oklch(40% 0.1 150)", "oklch(50% 0.12 150)", "oklch(64% 0.1 150)", "oklch(76% 0.07 150)", "oklch(87% 0.04 150)", "oklch(95% 0.02 150)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el saludo \"Hola, Ana Sofía\" (--a-texto-saludo)." },
+      "headline": { "displayName": "Headline", "purpose": "Título de cada vista (--a-texto-2xl)." },
+      "title": { "displayName": "Title", "purpose": "Nombres de sección, título del login y de formularios (--a-texto-xl)." },
+      "title-sm": { "displayName": "Title chico", "purpose": "Título de diálogo y de entrada del blog (--a-texto-lg)." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido y campos (--a-texto-md)." },
+      "label": { "displayName": "Label", "purpose": "Botones, etiquetas de campo, encabezados de bloque (--a-texto-sm)." },
+      "label-caps": { "displayName": "Label en mayúsculas", "purpose": "Solo el título de las tarjetas de Acceso rápido (--a-texto-xs)." },
+      "caption": { "displayName": "Caption", "purpose": "Metadatos, ayudas y descripciones de foto (--a-texto-xs)." }
+    },
+    "shadows": [
+      { "name": "a-sombra-menu", "value": "0 12px 32px oklch(20% 0.01 190 / 0.14), 0 2px 6px oklch(20% 0.01 190 / 0.06)", "purpose": "Menú Panel." },
+      { "name": "dialogo", "value": "0 24px 64px oklch(20% 0.01 190 / 0.22)", "purpose": "Diálogo nativo; fondo oklch(20% 0.01 190 / 0.35)." },
+      { "name": "login", "value": "0 16px 40px oklch(20% 0.01 190 / 0.08)", "purpose": "Caja de entrar." },
+      { "name": "fila-hover", "value": "0 4px 14px oklch(20% 0.01 190 / 0.07)", "purpose": "Hover de fila enlazada en Acceso rápido." },
+      { "name": "insignia-foto", "value": "0 2px 8px oklch(20% 0 0 / 0.15)", "purpose": "Píldora Portada / Hacer portada sobre la foto." },
+      { "name": "foco-campo", "value": "0 0 0 3px oklch(93% 0.05 190)", "purpose": "Halo de foco de los campos." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Curva de todas las transiciones del admin." },
+      { "name": "dur-micro", "value": "120ms", "purpose": "Hover de botones, filas y campos." },
+      { "name": "dur-short", "value": "220ms", "purpose": "Menú, diálogo, flecha de Panel, píldora Hacer portada, zona de subida." },
+      { "name": "dur-long", "value": "420ms", "purpose": "Acercamiento de foto en tarjeta de servicio." },
+      { "name": "cargando", "value": "1.4s linear infinite", "purpose": "Brillo de carga; respeta prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "celular", "value": "40rem" },
+      { "name": "inicio-una-columna", "value": "60rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de una vista: Subir fotos, Guardar, Publicar.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Subir fotos</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; font: 600 0.875rem/1 Epilogue, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } .ds-btn-primary { background: oklch(50% 0.095 188); color: oklch(99.5% 0.003 100); } .ds-btn-primary:hover { background: oklch(44% 0.095 188); } .ds-btn-primary:active { background: oklch(40% 0.09 188); }"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acciones secundarias: Ver su página, Editar, Cancelar.",
+      "html": "<button class=\"ds-btn-ghost\">Ver su página</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 8px; background: oklch(99.5% 0.003 100); border: 1px solid oklch(89% 0.004 100); color: oklch(16% 0 0); font: 600 0.875rem/1 Epilogue, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ghost:hover { background: oklch(97% 0.004 100); border-color: oklch(82% 0.006 100); } .ds-btn-ghost:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } .ds-btn-ghost:active { background: oklch(94% 0.006 100); }"
+    },
+    {
+      "name": "Botón de peligro",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Borrar una entrada o confirmar un borrado.",
+      "html": "<button class=\"ds-btn-danger\">Eliminar</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; background: oklch(99.5% 0.003 100); border: 1px solid oklch(85% 0.05 27); color: oklch(52% 0.19 27); font: 600 0.875rem/1 Epilogue, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-danger:hover { background: oklch(96% 0.02 27); } .ds-btn-danger:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } .ds-btn-danger:active { background: oklch(93% 0.03 27); }"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Etiqueta arriba, campo de 42px con halo de acento al enfocar.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Título</span><input class=\"ds-field__input\" placeholder=\"Escribe el título\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: Epilogue, ui-sans-serif, system-ui, sans-serif; } .ds-field__label { font-size: 0.875rem; font-weight: 600; color: oklch(28% 0 0); } .ds-field__input { min-height: 42px; padding: 9px 12px; background: oklch(99.5% 0.003 100); color: oklch(16% 0 0); border: 1px solid oklch(89% 0.004 100); border-radius: 8px; font: 400 1rem/1.45 inherit; transition: border-color 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-field__input:hover { border-color: oklch(80% 0.006 100); } .ds-field__input:focus-visible, .ds-field__input:focus { outline: none; border-color: oklch(50% 0.095 188); box-shadow: 0 0 0 3px oklch(93% 0.05 190); } .ds-field__input::placeholder { color: oklch(58% 0 0); }"
+    },
+    {
+      "name": "Barra superior",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Barra de 60px en paper-2 con marca, menú Panel y enlaces a la derecha.",
+      "html": "<header class=\"ds-barra\"><span class=\"ds-barra__marca\">AS Content Media</span><button class=\"ds-barra__boton\" aria-expanded=\"false\">Panel <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg></button><span class=\"ds-barra__derecha\"><a class=\"ds-barra__boton\" href=\"#\">Ver sitio</a><button class=\"ds-barra__boton\">Cerrar sesión</button></span></header>",
+      "css": ".ds-barra { display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 24px; background: oklch(97% 0.004 100); border-bottom: 1px solid oklch(89% 0.004 100); font-family: Epilogue, ui-sans-serif, system-ui, sans-serif; color: oklch(16% 0 0); } .ds-barra__marca { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; } .ds-barra__derecha { display: flex; gap: 4px; margin-left: auto; } .ds-barra__boton { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: 500 0.875rem Epilogue, ui-sans-serif, sans-serif; color: oklch(28% 0 0); text-decoration: none; cursor: pointer; transition: background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-barra__boton:hover, .ds-barra__boton[aria-expanded=\"true\"] { background: oklch(94% 0.006 100); color: oklch(16% 0 0); } .ds-barra__boton:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } .ds-barra__boton:active { background: oklch(91% 0.006 100); }"
+    },
+    {
+      "name": "Tarjeta de acceso rápido",
+      "kind": "card",
+      "refersTo": "quick-card",
+      "description": "Tarjeta paper-2 con título en mayúsculas y filas en papel; la cifra en píldora marca pendientes.",
+      "html": "<section class=\"ds-tarjeta\"><h3 class=\"ds-tarjeta__titulo\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>Pendientes</h3><a class=\"ds-fila\" href=\"#\"><span class=\"ds-fila__texto\"><strong>Fotos sin descripción</strong><small>Google las lee para entender tus fotos.</small></span><span class=\"ds-fila__cifra\">7</span></a></section>",
+      "css": ".ds-tarjeta { padding: 20px; background: oklch(97% 0.004 100); border-radius: 10px; font-family: Epilogue, ui-sans-serif, system-ui, sans-serif; color: oklch(16% 0 0); } .ds-tarjeta__titulo { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(28% 0 0); } .ds-tarjeta__titulo svg { color: oklch(50% 0.095 188); } .ds-fila { display: flex; align-items: center; gap: 14px; padding: 12px; min-height: 56px; background: oklch(99.5% 0.003 100); border: 1px solid oklch(93.5% 0.003 100); border-radius: 8px; text-decoration: none; color: inherit; transition: border-color 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-fila:hover { border-color: oklch(89% 0.004 100); box-shadow: 0 4px 14px oklch(20% 0.01 190 / 0.07); } .ds-fila:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } .ds-fila:active { background: oklch(97% 0.004 100); } .ds-fila__texto { display: grid; gap: 2px; flex: 1; } .ds-fila__texto strong { font-size: 0.875rem; font-weight: 600; } .ds-fila__texto small { font-size: 0.8125rem; color: oklch(44% 0 0); } .ds-fila__cifra { min-width: 2.25rem; padding: 4px 10px; border-radius: 999px; background: oklch(93% 0.05 190); color: oklch(27% 0.045 190); font-size: 0.875rem; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Foto del portafolio",
+      "kind": "custom",
+      "description": "Marco cuadrado con insignia Portada o píldora Hacer portada (hover/foco; siempre visible en táctil).",
+      "html": "<figure class=\"ds-foto\"><div class=\"ds-foto__marco\"><button class=\"ds-foto__pildora ds-foto__hacer\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/></svg>Hacer portada</button></div><figcaption class=\"ds-foto__desc\">Los novios en la playa de Huatabampito</figcaption></figure>",
+      "css": ".ds-foto { margin: 0; width: 200px; display: grid; gap: 10px; font-family: Epilogue, ui-sans-serif, system-ui, sans-serif; } .ds-foto__marco { position: relative; aspect-ratio: 1; border-radius: 8px; background: oklch(94% 0.006 100); overflow: hidden; } .ds-foto__pildora { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 0; border-radius: 999px; background: oklch(99.5% 0.003 100); color: oklch(16% 0 0); font: 600 0.8125rem Epilogue, ui-sans-serif, sans-serif; box-shadow: 0 2px 8px oklch(20% 0 0 / 0.15); cursor: pointer; } .ds-foto__pildora svg { color: oklch(50% 0.095 188); } .ds-foto__hacer { opacity: 0; transform: translateY(-2px); transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-foto__marco:hover .ds-foto__hacer, .ds-foto__hacer:focus-visible { opacity: 1; transform: none; } .ds-foto__hacer:hover { background: oklch(93% 0.05 190); } .ds-foto__hacer:active { background: oklch(89% 0.06 190); } .ds-foto__hacer:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } @media (hover: none) { .ds-foto__hacer { opacity: 1; transform: none; } } .ds-foto__desc { font-size: 0.8125rem; line-height: 1.4; color: oklch(28% 0 0); }"
+    },
+    {
+      "name": "Etiqueta",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Píldora de acento suave para estado en tarjetas de servicio.",
+      "html": "<span class=\"ds-etiqueta\">Portada elegida</span>",
+      "css": ".ds-etiqueta { display: inline-block; padding: 2px 8px; border-radius: 999px; background: oklch(93% 0.05 190); color: oklch(27% 0.045 190); font: 500 0.8125rem Epilogue, ui-sans-serif, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Diálogo",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "<dialog> nativo para escribir una descripción o confirmar un borrado.",
+      "html": "<div class=\"ds-dialogo\"><p class=\"ds-dialogo__titulo\">¿Eliminar esta foto?</p><p class=\"ds-dialogo__texto\">Se quita del portafolio y del sitio.</p><div class=\"ds-dialogo__botones\"><button class=\"ds-dlg-btn\">Cancelar</button><button class=\"ds-dlg-btn ds-dlg-btn--peligro\">Eliminar</button></div></div>",
+      "css": ".ds-dialogo { width: 400px; display: grid; gap: 16px; padding: 24px; background: oklch(99.5% 0.003 100); color: oklch(16% 0 0); border: 1px solid oklch(89% 0.004 100); border-radius: 14px; box-shadow: 0 24px 64px oklch(20% 0.01 190 / 0.22); font-family: Epilogue, ui-sans-serif, system-ui, sans-serif; } .ds-dialogo__titulo { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; } .ds-dialogo__texto { margin: 0; font-size: 0.875rem; color: oklch(44% 0 0); } .ds-dialogo__botones { display: flex; justify-content: flex-end; gap: 10px; } .ds-dlg-btn { min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid oklch(89% 0.004 100); background: oklch(99.5% 0.003 100); font: 600 0.875rem Epilogue, sans-serif; cursor: pointer; } .ds-dlg-btn:hover { background: oklch(97% 0.004 100); } .ds-dlg-btn:focus-visible { outline: 2px solid oklch(50% 0.095 188); outline-offset: 2px; } .ds-dlg-btn:active { background: oklch(94% 0.006 100); } .ds-dlg-btn--peligro { border-color: oklch(85% 0.05 27); color: oklch(52% 0.19 27); } .ds-dlg-btn--peligro:hover { background: oklch(96% 0.02 27); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El escritorio del estudio",
+    "overview": "Un panel claro y ordenado, como la mesa de trabajo de una fotógrafa: papel casi blanco, una segunda capa gris cálida para la barra y las tarjetas, tinta casi negra y filetes finos. La bienvenida reparte el trabajo en tres secciones con sus acciones a la vista y deja lo pendiente en \"Acceso rápido\", al modo del panel de Pixieset. Las fotos de Ana Sofía son el único color fuerte de la pantalla; todo lo demás se queda quieto para que ellas hablen.\n\nReemplaza a un admin oscuro \"de lujo\" que se rechazó, y evita el tablero de métricas: no hay gráficas, ni barra lateral negra, ni listas de doce eventos apilados. Es el mismo mundo de marca que el sitio público, con una escala de texto fija porque es una herramienta de trabajo, no una página que se lee de lejos.",
+    "keyCharacteristics": [
+      "Papel y tinta del sitio público, con `paper-2` como única capa de superficie.",
+      "Una sola familia (Epilogue) en escala fija de rem; los títulos no cambian con la pantalla.",
+      "El verde azulado solo marca acciones primarias y estado.",
+      "Filetes de 1px en lugar de cajas para separar secciones.",
+      "Íconos de trazo uniforme (1.6) dentro de un círculo de acento suave.",
+      "Plano: sombra solo en lo que flota (menú, diálogo, insignia sobre foto)."
+    ],
+    "rules": [
+      { "name": "The Acento con Trabajo Rule", "body": "El verde azulado aparece solo donde hay una acción primaria, un estado o el foco. Si un elemento decorativo lo lleva, sobra.", "section": "colors" },
+      { "name": "The Una Capa Rule", "body": "Hay una sola superficie elevada: `paper-2` sobre `paper`. Dentro de una tarjeta `paper-2`, las filas vuelven a `paper`; nunca hay una tercera capa de fondo.", "section": "colors" },
+      { "name": "The Escala Fija Rule", "body": "El admin usa solo `--a-texto-*` en rem, sin `clamp()`. Las escalas fluidas `--text-display*` del sitio público no entran al panel.", "section": "typography" },
+      { "name": "The Solo lo que Flota Rule", "body": "Las tarjetas, columnas y campos en reposo no llevan sombra. Sombra solo en menú, diálogo, login, la insignia sobre una foto y el hover de una fila enlazada.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do tomar colores, fuente y movimiento de `css/home/tokens.css` y la escala de texto de `--a-texto-*`.",
+      "Do reservar `--color-accent` para la acción primaria, el foco, el progreso y el estado.",
+      "Do separar secciones con filetes de 1px (`--color-rule`, `--color-rule-2`) antes que con cajas.",
+      "Do usar `paper-2` como la única superficie elevada, con filas en `paper` dentro.",
+      "Do usar íconos SVG de trazo 1.6 (`.ico`, 20px; `.ico--chico`, 16px), en círculo de acento suave cuando encabezan una sección.",
+      "Do mostrar siempre en pantallas táctiles lo que en escritorio aparece al pasar el mouse.",
+      "Do cargar con bloques de brillo que imitan la forma final, y respetar `prefers-reduced-motion`.",
+      "Do usar `<dialog>` nativo para pedir texto o confirmar, nunca `prompt()` ni `confirm()`."
+    ],
+    "donts": [
+      "Don't volver al admin oscuro \"de lujo\" ni a la barra lateral negra con eventos apilados.",
+      "Don't convertir el Inicio en un tablero de métricas con gráficas.",
+      "Don't usar las escalas fluidas `--text-display*` ni `clamp()` en el panel.",
+      "Don't poner sombra a tarjetas, columnas o campos en reposo.",
+      "Don't pintar de acento elementos decorativos ni texto corrido.",
+      "Don't usar caracteres o emojis como íconos."
+    ]
+  }
+}

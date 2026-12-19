@@ -1,0 +1,108 @@
+/* Admin: base. Toma colores y fuente de /css/home/tokens.css (los mismos del sitio).
+   Escala de texto fija en rem: en un panel de trabajo los títulos no cambian con la pantalla. */
+:root {
+  --a-texto-xs: 0.8125rem;
+  --a-texto-sm: 0.875rem;
+  --a-texto-md: 1rem;
+  --a-texto-lg: 1.125rem;
+  --a-texto-xl: 1.375rem;
+  --a-texto-2xl: 1.75rem;
+  --a-texto-saludo: 2.125rem;
+  --a-ancho: 1080px;
+  --a-barra-h: 60px;
+  --a-radio: 10px;
+  --a-radio-chico: 8px;
+  --a-sombra-menu: 0 12px 32px oklch(20% 0.01 190 / 0.14), 0 2px 6px oklch(20% 0.01 190 / 0.06);
+  --a-acento-hover: oklch(44% 0.095 188);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-color: var(--color-muted) var(--color-paper-2); scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--a-texto-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-accent);
+}
+::selection { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+/* Íconos de trazo: todos con el mismo grosor */
+.ico {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ico--chico { width: 16px; height: 16px; }
+
+.icono-circulo {
+  display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-soft-ink);
+}
+.icono-circulo--grande { width: 56px; height: 56px; }
+.icono-circulo--grande .ico { width: 24px; height: 24px; }
+
+.arranque {
+  display: grid; place-items: center; min-height: 100vh;
+  color: var(--color-muted); font-size: var(--a-texto-sm);
+}
+
+/* Contenido */
+.vista { width: 100%; max-width: var(--a-ancho); margin-inline: auto; padding: 48px 40px 96px; outline: none; }
+
+.cabeza { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.cabeza__titulo { font-size: var(--a-texto-2xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.cabeza__sub { margin-top: 6px; color: var(--color-muted); font-size: var(--a-texto-sm); max-width: 60ch; }
+.cabeza__acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Botones (las clases las usan también blog.js y promo.js) */
+.btn-primary, .btn-ghost-sm, .btn-danger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px;
+  border-radius: var(--a-radio-chico); border: 1px solid transparent;
+  font-size: var(--a-texto-sm); font-weight: 600; line-height: 1;
+  text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primary:hover { background: var(--a-acento-hover); }
+.btn-ghost-sm { background: var(--color-paper); border-color: var(--color-rule); color: var(--color-ink); }
+.btn-ghost-sm:hover { background: var(--color-paper-2); border-color: oklch(82% 0.006 100); }
+.btn-danger { background: var(--color-paper); border-color: oklch(85% 0.05 27); color: var(--color-error); }
+.btn-danger:hover { background: oklch(96% 0.02 27); }
+.btn-primary:disabled, .btn-ghost-sm:disabled, .btn-danger:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-ancho { width: 100%; }
+
+/* Bloques de carga: la forma de lo que viene, sin girar nada */
+.cargando {
+  background: linear-gradient(90deg, var(--color-paper-3) 0%, var(--color-paper-2) 50%, var(--color-paper-3) 100%);
+  background-size: 200% 100%;
+  animation: cargando 1.4s linear infinite;
+  border-radius: 6px;
+}
+@keyframes cargando { to { background-position: -200% 0; } }
+
+.vacio { padding: 40px 24px; border: 1px dashed var(--color-rule); border-radius: var(--a-radio); color: var(--color-muted); font-size: var(--a-texto-sm); text-align: center; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 40rem) {
+  .vista { padding: 28px 16px 72px; }
+  .cabeza { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
