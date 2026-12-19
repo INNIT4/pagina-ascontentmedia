@@ -111,8 +111,8 @@ if (!/^[a-f0-9]{24}$/.test(id)) {
 } else {
   $('en-form').addEventListener('submit', e => {
     e.preventDefault();
-    const pin = $('en-pin').value.trim();
-    if (!/^\d{6}$/.test(pin)) return mostrarError('Escribe los 6 números del PIN.');
+    const pin = $('en-pin').value.trim().toUpperCase();
+    if (!/^[A-Z2-9]{10}$/.test(pin)) return mostrarError('Escribe las 10 letras y números del PIN.');
     entrar(pin);
   });
   const guardado = sessionStorage.getItem(LLAVE);

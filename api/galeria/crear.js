@@ -12,7 +12,8 @@ module.exports = funcion(async ({ titulo }, req) => {
   titulo = String(titulo || '').trim().slice(0, 120);
   if (!titulo) throw fallo(400, 'Falta el título');
   const id = crypto.randomBytes(12).toString('hex');
-  const pin = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
+  const LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const pin = Array.from({ length: 10 }, () => LETRAS[crypto.randomInt(LETRAS.length)]).join('');
   const sal = crypto.randomBytes(16).toString('hex');
   await escribirJson(rutaManifiesto(id), { titulo, sal, pin: cifrar(pin, sal), creada: new Date().toISOString(), archivos: [] });
   return { id, pin };

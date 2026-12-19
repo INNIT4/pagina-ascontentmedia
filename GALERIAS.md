@@ -1,7 +1,7 @@
 # Galerías de entrega (Backblaze B2)
 
 Las fotos originales viven en un bucket privado de Backblaze B2. El sitio solo da enlaces temporales:
-- `api/galeria/crear` (admin): crea la galería y su PIN de 6 números.
+- `api/galeria/crear` (admin): crea la galería y su PIN de 10 letras y números.
 - `api/galeria/subir` (admin): registra archivos y da enlaces para subirlos directo a Backblaze.
 - `api/galeria/abrir` (cliente): valida PIN y da enlaces de 2 horas para ver y descargar.
 - Admin: `#/galerias` (`js/admin/galerias.js`). Cliente: `/entrega?g=<id>` (`js/entrega.js`, ZIP en `js/entrega-zip.js`).

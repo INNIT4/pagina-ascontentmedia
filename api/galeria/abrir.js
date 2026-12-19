@@ -16,14 +16,15 @@ function contar(clave) {
   return lista;
 }
 
-module.exports = funcion(async ({ id, pin }, req) => {
-  if (!idValido(id) || !/^\d{6}$/.test(String(pin || ''))) throw fallo(400, 'Revisa el enlace y el PIN de 6 números');
+module.exports = funcion(async ({ id, pin: pinEscrito }, req) => {
+  const pin = String(pinEscrito || '').trim().toUpperCase();
+  if (!idValido(id) || !/^[A-Z2-9]{10}$/.test(pin)) throw fallo(400, 'Revisa el enlace y el PIN de 10 letras y números');
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   const claves = [id, id + '|' + ip];
   if (claves.some(c => contar(c).length >= MAX)) throw fallo(429, 'Demasiados intentos. Espera unos minutos.');
 
   const m = await leerJson(rutaManifiesto(id));
-  const bueno = m && crypto.timingSafeEqual(Buffer.from(cifrar(String(pin), m.sal)), Buffer.from(m.pin));
+  const bueno = m && crypto.timingSafeEqual(Buffer.from(cifrar(pin, m.sal)), Buffer.from(m.pin));
   if (!bueno) { claves.forEach(c => contar(c).push(Date.now())); throw fallo(403, 'PIN incorrecto'); }
 
   const seg = 7200;
