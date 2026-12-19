@@ -39,7 +39,8 @@ function pintar(datos) {
     const li = document.createElement('li');
     li.className = 'en__foto';
     const ver = document.createElement('a');
-    ver.className = 'en__ver'; ver.href = a.url; ver.target = '_blank'; ver.rel = 'noopener';
+    // La foto que se abre en grande es la vista con marca; el original sin marca solo sale por "Descargar".
+    ver.className = 'en__ver'; ver.href = a.miniatura || a.url; ver.target = '_blank'; ver.rel = 'noopener';
     if (a.miniatura) {
       const img = document.createElement('img');
       img.src = a.miniatura; img.alt = a.nombre; img.loading = 'lazy';

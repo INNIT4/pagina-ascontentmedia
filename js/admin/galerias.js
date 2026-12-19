@@ -8,7 +8,7 @@ import { ICONOS } from './iconos.js';
 
 const $ = id => document.getElementById(id);
 const lista = $('galeriasLista'), detalle = $('galeriaDetalle'), contador = $('galeriasCount'), error = $('galeriaError');
-const POR_LLAMADA = 20, A_LA_VEZ = 3, LADO_MINIATURA = 900;
+const POR_LLAMADA = 20, A_LA_VEZ = 3, LADO_MINIATURA = 900, MARCA = 'AS Content Media';
 
 let galerias = [];
 let actual = null;
@@ -108,14 +108,32 @@ $('galeriaCopiarMensaje').addEventListener('click', copiar($('galeriaCopiarMensa
   () => `¡Hola! Ya está lista tu galería "${actual.titulo}". Entra aquí: ${enlaceDe(actual)}\nTu PIN es: ${actual.pin}`));
 
 /* ---------- Subida a Backblaze ---------- */
+// Sello "AS Content Media" repetido en diagonal, solo en las vistas; el original se sube sin marca.
+async function marcaDeAgua(ctx, ancho, alto) {
+  const letra = Math.max(14, Math.round(Math.min(ancho, alto) / 16));
+  try { await document.fonts.load(`600 ${letra}px Epilogue`); } catch { /* si no carga, usa la letra por defecto */ }
+  ctx.save();
+  ctx.font = `600 ${letra}px Epilogue, sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(255,255,255,0.32)';
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = letra / 6;
+  ctx.translate(ancho / 2, alto / 2); ctx.rotate(-Math.PI / 8);
+  const pasoX = ctx.measureText(MARCA).width + letra * 2, pasoY = letra * 4, radio = Math.hypot(ancho, alto) / 2;
+  for (let y = -radio, fila = 0; y <= radio; y += pasoY, fila++)
+    for (let x = -radio + (fila % 2) * pasoX / 2; x <= radio; x += pasoX) ctx.fillText(MARCA, x, y);
+  ctx.restore();
+}
+
 async function miniatura(file) {
   const bmp = await createImageBitmap(file);
   const escala = Math.min(1, LADO_MINIATURA / Math.max(bmp.width, bmp.height));
   const lienzo = document.createElement('canvas');
   lienzo.width = Math.round(bmp.width * escala);
   lienzo.height = Math.round(bmp.height * escala);
-  lienzo.getContext('2d').drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
+  const ctx = lienzo.getContext('2d');
+  ctx.drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
   bmp.close();
+  await marcaDeAgua(ctx, lienzo.width, lienzo.height);
   return new Promise((ok, no) => lienzo.toBlob(b => (b ? ok(b) : no(new Error('sin miniatura'))), 'image/jpeg', 0.8));
 }
 
