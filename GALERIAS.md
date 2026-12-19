@@ -10,7 +10,7 @@ Las fotos originales viven en un bucket privado de Backblaze B2. El sitio solo d
 ## Configurar (una sola vez)
 1. **Bucket**: en Backblaze crea un bucket **privado**. En su detalle copia el *Endpoint* (ej. `s3.us-west-004.backblazeb2.com`); la región es la parte de en medio (`us-west-004`).
 2. **Llave de aplicación**: App Keys → Add a New Application Key, **solo para ese bucket**, con lectura y escritura. No uses la Master Application Key. Guarda el `keyID` y el `applicationKey` (se muestra una vez).
-3. **CORS del bucket** (para subir y para armar el ZIP desde el navegador). Reglas personalizadas:
+3. **CORS del bucket** (para subir y para armar el ZIP desde el navegador). La pantalla web de Backblaze solo permite GET/HEAD, así que se pone con la API: `node scripts/b2-cors.mjs` (instrucciones dentro del archivo; pide la Master Application Key en variables de entorno, que conviene regenerar después). Aplica:
    - Origen permitido: `https://www.ascontentmedia.com`
    - Operaciones: `s3_get`, `s3_put`, `s3_head`
    - Encabezados permitidos: `*`; Expuestos: `ETag`; Máximo: `3600`
