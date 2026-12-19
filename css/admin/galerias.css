@@ -1,0 +1,4 @@
+/* Admin: Galerías de entrega */
+.galeria-detalle { display: grid; gap: 24px; }
+.migas__volver { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.18em; font-size: inherit; }
+.cabeza--seccion { margin-bottom: 0; }

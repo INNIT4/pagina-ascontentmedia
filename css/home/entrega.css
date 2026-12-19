@@ -1,0 +1,12 @@
+/* Entrega de galería al cliente: PIN, botones de descarga y cuadrícula de fotos. */
+.en__pin { display: grid; gap: var(--space-md); max-width: 320px; }
+.en__pin input { text-align: center; letter-spacing: 0.4em; font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.en__descargas { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); }
+.en__descargas .btn[disabled] { opacity: 0.6; cursor: progress; }
+.en__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--space-sm); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
+.en__foto { position: relative; margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-control); background: var(--color-paper-2); }
+.en__ver { display: grid; place-items: center; width: 100%; height: 100%; padding: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.en__foto img { width: 100%; height: 100%; object-fit: cover; }
+.en__bajar { position: absolute; right: var(--space-xs); bottom: var(--space-xs); min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; text-decoration: none; box-shadow: 0 1px 4px oklch(20% 0 0 / 0.25); }
+.en__bajar:hover { background: var(--color-paper-2); }
+.en__ver:has(img) { padding: 0; }

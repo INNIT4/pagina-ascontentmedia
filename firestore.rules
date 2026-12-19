@@ -42,6 +42,12 @@ service cloud.firestore {
       allow read, write: if esAdmin();
     }
 
+    // Galerías de entrega: título, PIN y total de archivos, para que el admin se los dé al cliente.
+    // Las fotos viven en Backblaze y el cliente las abre por api/galeria/abrir, no desde Firestore.
+    match /galerias/{id} {
+      allow read, write: if esAdmin();
+    }
+
     // Cuestionario de cada evento. Su id es largo y no se adivina: solo quien recibe el enlace puede
     // abrirlo (get). Solo el admin lo crea y lo lista. El cliente únicamente puede cambiar
     // respuestas, factura y enviado.
