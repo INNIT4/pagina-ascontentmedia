@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cuestionario de tu evento | AS Content Media</title>
+  <link rel="canonical" href="https://www.ascontentmedia.com/cuestionario">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<!-- @comun -->
+  <link rel="stylesheet" href="/css/home/contacto.css">
+  <link rel="stylesheet" href="/css/home/cuestionario.css">
+</head>
+<body>
+<!-- @nav -->
+
+<main id="main">
+
+<section class="ct cq" aria-labelledby="cq-title">
+  <div class="container">
+    <div class="ct__cabeza">
+      <h1 id="cq-title">Cuestionario de tu evento</h1>
+      <p class="lead" id="cq-intro">Cargando…</p>
+    </div>
+
+    <form class="ct__form cq__form" id="form-cuestionario" novalidate hidden>
+      <div class="cq__preguntas" id="cq-preguntas"></div>
+
+      <fieldset class="campo cq__factura">
+        <legend>Factura</legend>
+        <label class="opcion"><input type="checkbox" id="cq-quiere-factura"> Necesito factura</label>
+        <div class="cq__factura-campos" id="cq-factura-campos" hidden></div>
+      </fieldset>
+
+      <p class="campo__error" id="cq-error" role="alert" hidden></p>
+      <button class="btn ct__enviar" type="submit" id="cq-enviar">Enviar mis respuestas</button>
+      <p class="ct__nota">Solo Ana Sofía ve tus respuestas, y las usa para preparar tu evento y, si la pides, tu factura. Más en el <a class="link" href="/politica-privacidad">aviso de privacidad</a>.</p>
+    </form>
+
+    <p class="cq__listo" id="cq-listo" role="status" hidden></p>
+  </div>
+</section>
+
+</main>
+
+<!-- @pie -->
+
+<script type="module" src="/js/cuestionario.js"></script>
+<!-- @scripts -->
+</body>
+</html>

@@ -3,6 +3,7 @@ import { db } from '../firebase-config.js';
 import { collection, getDocs, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
 import { leerPortafolio, fotoDe, miniatura } from './eventos.js';
 import { ICONOS } from './iconos.js';
+import { dinero, saldoDe } from './dinero.js';
 
 const $ = id => document.getElementById(id);
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -63,16 +64,17 @@ function cargandoFilas(lista, n) {
 
 export async function abrirInicio() {
   $('inicioFecha').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
-  const DATOS = ['datoPortafolio', 'datoBlog', 'datoPromo', 'datoFechas'];
+  const DATOS = ['datoPortafolio', 'datoBlog', 'datoPromo', 'datoFechas', 'datoClientes'];
   DATOS.forEach(id => { $(id).textContent = ''; $(id).classList.add('cargando'); });
   cargandoFilas($('inicioRecientes'), 4);
   cargandoFilas($('inicioPendientes'), 2);
 
-  const [portafolio, blog, promo, fechas] = await Promise.allSettled([
+  const [portafolio, blog, promo, fechas, clientes] = await Promise.allSettled([
     leerPortafolio(),
     getDocs(collection(db, 'blog')).then(s => s.docs.map(d => d.data())),
     getDoc(doc(db, 'sitio', 'promo')).then(s => (s.exists() ? s.data() : {})),
     getDocs(collection(db, 'disponibilidad')).then(s => s.docs.flatMap(d => d.data().fechas || [])),
+    getDocs(collection(db, 'eventos')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
   ]);
   DATOS.forEach(id => $(id).classList.remove('cargando'));
 
@@ -93,7 +95,12 @@ export async function abrirInicio() {
     $('datoFechas').textContent = proximas ? `${plural(proximas, 'fecha apartada', 'fechas apartadas')} por venir` : 'Sin fechas apartadas';
   } else $('datoFechas').textContent = 'No se pudo cargar';
 
-  pintarPendientes(portafolio.status === 'fulfilled' ? portafolio.value : null, borradores);
+  const eventos = clientes.status === 'fulfilled' ? clientes.value : null;
+  const hoyIso = new Date().toLocaleDateString('en-CA');
+  const proximos = eventos ? eventos.filter(e => e.estado !== 'cancelado' && e.fecha && e.fecha >= hoyIso).sort((a, b) => a.fecha.localeCompare(b.fecha)) : [];
+  $('datoClientes').textContent = eventos ? (proximos.length ? plural(proximos.length, 'evento próximo', 'eventos próximos') : 'Sin eventos próximos') : 'No se pudo cargar';
+
+  pintarPendientes(portafolio.status === 'fulfilled' ? portafolio.value : null, borradores, eventos, proximos);
 }
 
 function pintarPortafolio(res) {
@@ -122,9 +129,27 @@ function pintarPortafolio(res) {
   })));
 }
 
-function pintarPendientes(servicios, borradores) {
+function pintarPendientes(servicios, borradores, eventos, proximos) {
   const lista = $('inicioPendientes');
   const filas = [];
+  if (eventos) {
+    const conSaldo = eventos.filter(e => saldoDe(e) > 0);
+    if (conSaldo.length) filas.push(fila({
+      href: '#/clientes',
+      titulo: 'Saldos por cobrar',
+      detalle: `${dinero(conSaldo.reduce((s, e) => s + saldoDe(e), 0))} en total`,
+      cifra: conSaldo.length,
+    }));
+    if (proximos[0]) {
+      const dias = Math.round((new Date(proximos[0].fecha + 'T12:00:00') - new Date(new Date().toLocaleDateString('en-CA') + 'T12:00:00')) / 864e5);
+      filas.push(fila({
+        href: '#/clientes',
+        titulo: 'Próximo evento',
+        detalle: `${proximos[0].cliente || 'Sin nombre'} · ${proximos[0].tipo || ''}`,
+        cifra: dias === 0 ? 'Hoy' : dias === 1 ? 'Mañana' : `${dias} días`,
+      }));
+    }
+  }
   if (servicios) {
     const sinDesc = servicios.reduce((s, e) => s + e.sinDescripcion, 0);
     if (sinDesc) {

@@ -1,0 +1,10 @@
+/* Cuestionario del cliente: usa los campos de contacto.css; aquí solo lo propio. */
+.cq__form { grid-column: 1 / -1; max-width: 720px; grid-template-columns: minmax(0, 1fr); }
+.cq__preguntas { display: grid; gap: var(--space-lg); }
+.cq__factura { gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.cq__factura legend { font-size: var(--text-lg); font-weight: 700; padding: 0; }
+.cq__factura-campos { display: grid; gap: var(--space-lg); }
+.campo input[type="email"] { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); }
+.campo input[type="email"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); }
+.cq__listo { max-width: 720px; padding: var(--space-lg); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); font-weight: 600; }
+.cq__listo[hidden] { display: none; }

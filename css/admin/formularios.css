@@ -9,7 +9,7 @@
 .login__form { display: grid; gap: 16px; margin-top: 28px; text-align: left; }
 
 /* Campos */
-.field { display: grid; gap: 6px; min-width: 0; }
+.field { display: grid; align-content: start; gap: 6px; min-width: 0; }
 .field label, .field-label { font-size: var(--a-texto-sm); font-weight: 600; color: var(--color-ink-2); }
 .field input, .field textarea, .field select {
   width: 100%; min-height: 42px; padding: 9px 12px;

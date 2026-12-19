@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/css/admin/formularios.css">
   <link rel="stylesheet" href="/css/admin/dialogo.css">
   <link rel="stylesheet" href="/css/admin/fechas.css">
+  <link rel="stylesheet" href="/css/admin/clientes.css">
 </head>
 <body>
 
@@ -68,6 +69,10 @@
           <a class="menu-panel__item" href="#/promo" data-seccion="promo">
             <span class="icono-circulo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2"/></svg></span>
             <span><strong>Promo</strong><small>La promoción que sale en el sitio</small></span>
+          </a>
+          <a class="menu-panel__item" href="#/clientes" data-seccion="clientes">
+            <span class="icono-circulo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span>
+            <span><strong>Clientes</strong><small>Eventos, pagos y mensajes</small></span>
           </a>
           <a class="menu-panel__item" href="#/fechas" data-seccion="fechas">
             <span class="icono-circulo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
@@ -130,6 +135,17 @@
             <ul class="seccion__acciones">
               <li><a href="#/promo">Editar promo</a></li>
               <li><a href="/promo" target="_blank" rel="noopener">Ver la página de promo</a></li>
+            </ul>
+          </li>
+          <li class="seccion">
+            <a class="seccion__cabeza" href="#/clientes">
+              <span class="icono-circulo icono-circulo--grande"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span>
+              <span class="seccion__nombre">Clientes</span>
+            </a>
+            <p class="seccion__dato" id="datoClientes">&nbsp;</p>
+            <ul class="seccion__acciones">
+              <li><a href="#/clientes/nuevo">Nuevo evento</a></li>
+              <li><a href="#/clientes">Ver clientes</a></li>
             </ul>
           </li>
           <li class="seccion">
@@ -413,6 +429,116 @@
             <ul class="fechas-lista" id="fechasLista"></ul>
           </section>
         </div>
+      </section>
+
+      <!-- Clientes y eventos: lo maneja js/admin/clientes.js -->
+      <section class="panel" id="panel-clientes" aria-labelledby="clientesTitulo" hidden>
+        <header class="cabeza">
+          <div>
+            <h1 class="cabeza__titulo" id="clientesTitulo">Clientes</h1>
+            <p class="cabeza__sub" id="clientesCount">Cargando…</p>
+          </div>
+          <div class="cabeza__acciones">
+            <button class="btn-primary" type="button" id="clientesNuevo">Nuevo evento</button>
+          </div>
+        </header>
+
+        <div id="clientesLista"></div>
+
+        <form class="blog-form" id="clientesForm" novalidate hidden>
+          <h2 class="blog-form__titulo" id="clientesFormTitulo">Nuevo evento</h2>
+
+          <div class="blog-form__fila">
+            <div class="field">
+              <label for="cCliente">Nombre del cliente</label>
+              <input type="text" id="cCliente" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="cTelefono">WhatsApp</label>
+              <input type="tel" id="cTelefono" inputmode="tel" maxlength="20" placeholder="647 123 4567">
+            </div>
+          </div>
+          <div class="blog-form__fila">
+            <div class="field">
+              <label for="cTipo">Tipo de evento</label>
+              <select id="cTipo"></select>
+            </div>
+            <div class="field">
+              <label for="cFecha">Fecha</label>
+              <input type="date" id="cFecha">
+              <p class="field-ayuda">Al guardar, ese día queda apartado en Fechas.</p>
+            </div>
+          </div>
+          <div class="blog-form__fila">
+            <div class="field">
+              <label for="cLugar">Lugar</label>
+              <input type="text" id="cLugar" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="cHorario">Horario</label>
+              <input type="text" id="cHorario" maxlength="60" placeholder="5 pm a 11 pm">
+            </div>
+          </div>
+          <div class="blog-form__fila">
+            <div class="field">
+              <label for="cPaquete">Paquete</label>
+              <input type="text" id="cPaquete" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="cEstado">Estado</label>
+              <select id="cEstado">
+                <option value="cotizando">Cotizando</option>
+                <option value="apartado">Apartado</option>
+                <option value="realizado">Realizado</option>
+                <option value="entregado">Entregado</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </div>
+          </div>
+          <div class="blog-form__fila">
+            <div class="field">
+              <label for="cPrecio">Precio total (MXN)</label>
+              <input type="number" id="cPrecio" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="cAnticipo">Pagado hasta hoy (MXN)</label>
+              <input type="number" id="cAnticipo" min="0" step="1" inputmode="numeric">
+              <p class="field-ayuda" id="cSaldo" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cGaleria">Enlace de la galería</label>
+            <input type="url" id="cGaleria" maxlength="300" placeholder="https://…">
+            <p class="field-ayuda">Cuando entregues las fotos, pega aquí el enlace para mandárselo al cliente.</p>
+          </div>
+          <div class="field">
+            <label for="cNotas">Notas</label>
+            <textarea id="cNotas" rows="3" maxlength="1000"></textarea>
+          </div>
+
+          <section class="clientes-bloque" id="cCuestionario" aria-labelledby="cCuestionarioTitulo" hidden>
+            <h3 class="clientes-bloque__titulo" id="cCuestionarioTitulo">Cuestionario del cliente</h3>
+            <p class="field-ayuda" id="cCuestionarioEstado"></p>
+            <div class="clientes-bloque__fila">
+              <input type="text" id="cEnlace" readonly aria-label="Enlace del cuestionario">
+              <button class="btn-ghost-sm" type="button" id="cCopiar">Copiar enlace</button>
+            </div>
+            <dl class="respuestas" id="cRespuestas"></dl>
+          </section>
+
+          <section class="clientes-bloque" id="cMensajes" aria-labelledby="cMensajesTitulo" hidden>
+            <h3 class="clientes-bloque__titulo" id="cMensajesTitulo">Mensajes por WhatsApp</h3>
+            <p class="field-ayuda">Se abre WhatsApp con el mensaje escrito; lo revisas y lo envías tú.</p>
+            <div class="mensajes" id="cMensajesBotones"></div>
+          </section>
+
+          <p class="login-error" id="clientesError" role="alert"></p>
+          <div class="blog-form__botones">
+            <button class="btn-primary" type="submit" id="clientesGuardar">Guardar</button>
+            <button class="btn-ghost-sm" type="button" id="clientesCancelar">Cancelar</button>
+            <button class="btn-danger" type="button" id="clientesBorrar" hidden>Borrar evento</button>
+          </div>
+        </form>
       </section>
 
     </main>

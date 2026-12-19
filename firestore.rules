@@ -36,5 +36,23 @@ service cloud.firestore {
       allow read: if true;
       allow write: if esAdmin();
     }
+
+    // Clientes y eventos: solo el admin (nombres, teléfonos, precios).
+    match /eventos/{id} {
+      allow read, write: if esAdmin();
+    }
+
+    // Cuestionario de cada evento. Su id es largo y no se adivina: solo quien recibe el enlace puede
+    // abrirlo (get). Solo el admin lo crea y lo lista. El cliente únicamente puede cambiar
+    // respuestas, factura y enviado.
+    match /cuestionarios/{id} {
+      allow get: if true;
+      allow list, create, delete: if esAdmin();
+      allow update: if esAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['respuestas', 'factura', 'enviado'])
+        && request.resource.data.respuestas is map && request.resource.data.respuestas.size() <= 40
+        && request.resource.data.factura is map && request.resource.data.factura.size() <= 12
+      );
+    }
   }
 }

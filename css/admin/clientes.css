@@ -1,0 +1,19 @@
+/* Admin: Clientes (los bloques de cuestionario y mensajes dentro del formulario del evento) */
+.clientes-bloque { display: grid; gap: 12px; padding: 20px; background: var(--color-paper-2); border-radius: var(--a-radio); }
+.clientes-bloque__titulo { font-size: var(--a-texto-md); font-weight: 600; }
+.clientes-bloque__fila { display: flex; gap: 8px; }
+.clientes-bloque__fila input {
+  flex: 1; min-width: 0; min-height: 40px; padding: 0 12px;
+  border: 1px solid var(--color-rule); border-radius: var(--a-radio-chico);
+  background: var(--color-paper); font-size: var(--a-texto-sm);
+}
+
+.respuestas { display: grid; gap: 12px; margin: 4px 0 0; }
+.respuestas dt { font-size: var(--a-texto-xs); font-weight: 600; color: var(--color-muted); }
+.respuestas dd { margin: 2px 0 0; font-size: var(--a-texto-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.mensajes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 40rem) {
+  .clientes-bloque__fila { flex-direction: column; }
+}
