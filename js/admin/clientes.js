@@ -9,6 +9,7 @@ import { confirmar } from './dialogo.js';
 import { dinero, saldoDe } from './dinero.js';
 import { ESTADOS, pintarTablero } from './clientes-tablero.js';
 import { pintarContrato, iniciarPlantilla } from './contrato.js';
+import { pintarCotizacion } from './cotizacion.js';
 import { MENSAJES, SITIO, fechaLarga, urlWhatsApp, numeroWhatsApp } from './mensajes.js';
 import { TIPOS, preguntasDe, CAMPOS_FACTURA } from '../cuestionario-preguntas.js';
 
@@ -127,7 +128,8 @@ function abrirForm(e = null) {
   pintarSaldo();
   pintarMensajes();
   $('cContrato').hidden = !e;
-  if (e) { pintarCuestionario(e); pintarContrato(e); }
+  $('cCotizacion').hidden = !e;
+  if (e) { pintarCuestionario(e); pintarContrato(e); pintarCotizacion(e, aplicarCotizacion); }
   lista.hidden = true;
   $('contratoPlantilla').hidden = true;
   $('clientesNuevo').hidden = true;
@@ -208,6 +210,14 @@ async function sincronizarFecha(nueva, vieja, id) {
   if (nueva) await setDoc(doc(db, 'disponibilidad', mes(nueva)), { fechas: arrayUnion(nueva) }, { merge: true });
 }
 
+// La cotización aceptada pasa al formulario del evento (paquete y precio); Ana Sofía pulsa Guardar
+function aplicarCotizacion(paquete, total) {
+  c.paquete.value = paquete;
+  c.precio.value = total;
+  pintarSaldo();
+  pintarMensajes();
+}
+
 // Cambia solo la etapa desde el tablero; si pasa a/de Cancelado, la fecha se libera/aparta
 async function moverEtapa(e, estado) {
   const antes = e.estado;
@@ -261,6 +271,11 @@ form.addEventListener('submit', async ev => {
 iniciarPlantilla();
 $('clientesNuevo').addEventListener('click', () => abrirForm());
 $('clientesCancelar').addEventListener('click', abrirClientes);
+
+$('cotCopiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('cotEnlace').value); $('cotCopiar').textContent = 'Copiado'; }
+  catch { $('cotEnlace').select(); }
+});
 
 $('cContratoCopiar').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('cContratoEnlace').value); $('cContratoCopiar').textContent = 'Copiado'; }

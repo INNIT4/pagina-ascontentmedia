@@ -15,7 +15,8 @@ async function huella(texto) {
 
 function mostrarFirmado(c) {
   $('ctr-form').hidden = true;
-  $('ctr-firma-img').src = txt(c, 'firma');
+  const firma = txt(c, 'firma');
+  if (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(firma)) $('ctr-firma-img').src = firma; // solo una imagen PNG, nunca otra dirección
   const cuando = new Date(txt(c, 'firmado')).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
   $('ctr-firmado-texto').textContent = `Firmado por ${txt(c, 'nombreFirma')}, el ${cuando}`;
   $('ctr-firmado').hidden = false;

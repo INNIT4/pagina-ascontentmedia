@@ -16,6 +16,12 @@ export const MENSAJES = [
     texto: e => `Hola ${primerNombre(e.cliente)}, para preparar tu ${evento(e.tipo)} te pido que llenes este cuestionario. Toma unos 5 minutos: ${SITIO}/cuestionario?c=${e.id}`,
   },
   {
+    id: 'cotizacion',
+    titulo: 'Mandar la cotización',
+    disponible: e => Boolean(e.id),
+    texto: e => `Hola ${primerNombre(e.cliente)}, te comparto la cotización de tu ${evento(e.tipo)} con los paquetes y extras para que elijas el que más te guste: ${SITIO}/cotizacion?c=${e.id}`,
+  },
+  {
     id: 'contrato',
     titulo: 'Mandar el contrato para firmar',
     disponible: e => Boolean(e.id),

@@ -626,6 +626,36 @@
             <dl class="respuestas" id="cRespuestas"></dl>
           </section>
 
+          <section class="clientes-bloque" id="cCotizacion" aria-labelledby="cCotizacionTitulo" hidden>
+            <h3 class="clientes-bloque__titulo" id="cCotizacionTitulo">Cotización</h3>
+            <p class="field-ayuda" id="cotEstado"></p>
+            <div class="clientes-bloque__fila" id="cotEnlaceFila" hidden>
+              <input type="text" id="cotEnlace" readonly aria-label="Enlace de la cotización">
+              <button class="btn-ghost-sm" type="button" id="cotCopiar">Copiar enlace</button>
+            </div>
+            <div class="mensajes">
+              <button class="btn-ghost-sm" type="button" id="cotArmar">Armar cotización</button>
+              <a class="btn-ghost-sm" id="cotAbrir" target="_blank" rel="noopener" hidden>Ver cotización</a>
+              <button class="btn-primary" type="button" id="cotAplicar" hidden>Poner paquete y precio en el evento</button>
+            </div>
+            <div class="cot-forma" id="cotForma" hidden>
+              <p class="field-ayuda">El cliente elige un paquete y, si quiere, extras. Ponles nombres distintos entre sí.</p>
+              <h4 class="cot-subtitulo">Paquetes</h4>
+              <div id="cotPaquetes"></div>
+              <button class="btn-ghost-sm" type="button" id="cotAgregarPaquete">Agregar paquete</button>
+              <h4 class="cot-subtitulo">Extras (opcionales)</h4>
+              <div id="cotExtras"></div>
+              <button class="btn-ghost-sm" type="button" id="cotAgregarExtra">Agregar extra</button>
+              <div class="field"><label for="cotVence">Vigente hasta (opcional)</label><input type="date" id="cotVence"></div>
+              <div class="field"><label for="cotNota">Nota para el cliente (opcional)</label><textarea id="cotNota" rows="2" maxlength="400"></textarea></div>
+              <p class="login-error" id="cotError" role="alert"></p>
+              <div class="mensajes">
+                <button class="btn-primary" type="button" id="cotGuardar">Guardar cotización</button>
+                <button class="btn-ghost-sm" type="button" id="cotComoBase">Usar estos paquetes como base para las próximas</button>
+              </div>
+            </div>
+          </section>
+
           <section class="clientes-bloque" id="cContrato" aria-labelledby="cContratoTitulo" hidden>
             <h3 class="clientes-bloque__titulo" id="cContratoTitulo">Contrato</h3>
             <p class="field-ayuda" id="cContratoEstado"></p>

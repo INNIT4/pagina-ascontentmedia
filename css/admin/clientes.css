@@ -43,3 +43,11 @@
 .plantilla > summary { cursor: pointer; font-weight: 600; font-size: var(--a-texto-sm); }
 .plantilla[open] > summary { margin-bottom: 4px; }
 .plantilla textarea { width: 100%; padding: 12px; border: 1px solid var(--color-rule); border-radius: var(--a-radio-chico); background: var(--color-paper); font: inherit; font-size: var(--a-texto-sm); line-height: 1.5; resize: vertical; }
+
+/* Cotización */
+.cot-forma { display: grid; gap: 12px; }
+.cot-subtitulo { font-size: var(--a-texto-sm); font-weight: 600; margin: 4px 0 0; }
+.cot-fila { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr) auto; gap: 8px; align-items: start; margin-bottom: 8px; }
+.cot-forma input, .cot-forma textarea { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--color-rule); border-radius: var(--a-radio-chico); background: var(--color-paper); font: inherit; font-size: var(--a-texto-sm); }
+#cotExtras .cot-fila { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto; }
+@media (max-width: 40rem) { .cot-fila, #cotExtras .cot-fila { grid-template-columns: 1fr; } }

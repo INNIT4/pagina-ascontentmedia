@@ -70,8 +70,24 @@ service cloud.firestore {
         !('firmado' in resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firma', 'nombreFirma', 'firmado', 'huella'])
         && request.resource.data.firma is string && request.resource.data.firma.size() < 200000
-        && request.resource.data.nombreFirma is string && request.resource.data.nombreFirma.size() <= 120
-        && request.resource.data.firmado is string && request.resource.data.huella is string
+        && request.resource.data.firma.matches('^data:image/png;base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.nombreFirma is string && request.resource.data.nombreFirma.size() >= 3 && request.resource.data.nombreFirma.size() <= 120
+        && request.resource.data.firmado.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$')
+        && request.resource.data.huella.matches('^[a-f0-9]{64}$')
+      );
+    }
+
+    // Cotización de cada evento (mismo id largo). El cliente la abre (get) y, una única vez, la acepta:
+    // solo puede escribir eleccion (el paquete y los extras que eligió) y aceptada. El total lo recalcula el admin con los precios guardados.
+    match /cotizaciones/{id} {
+      allow get: if true;
+      allow list, create, delete: if esAdmin();
+      allow update: if esAdmin() || (
+        !('aceptada' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['eleccion', 'aceptada'])
+        && request.resource.data.eleccion is map && request.resource.data.eleccion.paquete is string
+        && request.resource.data.eleccion.extras is list && request.resource.data.eleccion.extras.size() <= 20
+        && request.resource.data.aceptada.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$')
       );
     }
   }

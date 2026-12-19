@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cotización de tu evento | AS Content Media</title>
+  <link rel="canonical" href="https://www.ascontentmedia.com/cotizacion">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<!-- @comun -->
+  <link rel="stylesheet" href="/css/home/contacto.css">
+  <link rel="stylesheet" href="/css/home/cotizacion.css">
+</head>
+<body>
+<!-- @nav -->
+
+<main id="main">
+
+<section class="ct cot" aria-labelledby="cot-title">
+  <div class="container">
+    <div class="ct__cabeza">
+      <h1 id="cot-title">Cotización de tu evento</h1>
+      <p class="lead" id="cot-intro">Cargando…</p>
+    </div>
+
+    <form class="cot__form" id="cot-form" novalidate hidden>
+      <fieldset class="campo">
+        <legend>Elige tu paquete</legend>
+        <div class="cot__opciones" id="cot-paquetes"></div>
+      </fieldset>
+      <fieldset class="campo" id="cot-extras-caja" hidden>
+        <legend>Extras (opcionales)</legend>
+        <div class="cot__opciones" id="cot-extras"></div>
+      </fieldset>
+      <p class="cot__nota" id="cot-nota" hidden></p>
+      <p class="cot__total" id="cot-total" aria-live="polite">Total: elige un paquete</p>
+      <p class="campo__error" id="cot-error" role="alert" hidden></p>
+      <button class="btn ct__enviar" type="submit" id="cot-enviar">Aceptar esta cotización</button>
+      <p class="ct__nota">Aceptar no es un contrato ni un pago: Ana Sofía te contactará para confirmar la fecha, mandarte el contrato y darte los datos del anticipo. Más en el <a class="link" href="/politica-privacidad">aviso de privacidad</a>.</p>
+    </form>
+
+    <p class="cot__listo" id="cot-listo" role="status" hidden></p>
+  </div>
+</section>
+
+</main>
+
+<!-- @pie -->
+
+<script type="module" src="/js/cotizacion.js"></script>
+<!-- @scripts -->
+</body>
+</html>
