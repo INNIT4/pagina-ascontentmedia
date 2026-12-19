@@ -2,7 +2,7 @@
 const { funcion, fallo } = require('../_http');
 const { verificarAdmin } = require('../_auth');
 const { firmar } = require('../_s3');
-const { rutaManifiesto, leerJson, leerFavoritos, idValido } = require('../_b2');
+const { rutaManifiesto, leerJson, leerFavoritos, leerEstadisticas, idValido } = require('../_b2');
 
 module.exports = funcion(async ({ id }, req) => {
   try { await verificarAdmin(req); } catch { throw fallo(401, 'Inicia sesión en el admin'); }
@@ -12,6 +12,7 @@ module.exports = funcion(async ({ id }, req) => {
   return {
     titulo: m.titulo,
     favoritos: await leerFavoritos(id),
+    estadisticas: await leerEstadisticas(id),
     archivos: m.archivos.map(a => ({
       nombre: a.n, tipo: a.t, peso: a.p,
       miniatura: firmar({ clave: `galerias/${id}/t/${a.n}.jpg`, segundos: 7200 }),

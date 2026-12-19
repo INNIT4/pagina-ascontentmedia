@@ -3,11 +3,12 @@
 const { funcion } = require('../_http');
 const { firmar } = require('../_s3');
 const { validarPin } = require('../_pin');
-const { leerFavoritos } = require('../_b2');
+const { leerFavoritos, sumarEstadistica } = require('../_b2');
 
 module.exports = funcion(async ({ id, pin }, req) => {
   const m = await validarPin(id, pin, req);
   const seg = 7200;
+  await sumarEstadistica(id, { visitas: 1 });
   return {
     titulo: m.titulo,
     favoritos: await leerFavoritos(id),

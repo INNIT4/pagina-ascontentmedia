@@ -106,6 +106,7 @@ function pintar(datos) {
     const bajar = document.createElement('a');
     bajar.className = 'en__bajar'; bajar.href = a.descarga;
     bajar.textContent = 'Descargar';
+    bajar.addEventListener('click', () => contarDescarga(1));
     bajar.setAttribute('aria-label', 'Descargar ' + a.nombre);
     li.append(ver, bajar, botonFavorita(a.nombre));
     return li;
@@ -121,6 +122,11 @@ function pintar(datos) {
     b.addEventListener('click', () => bajarZip(b, etiqueta, grupo, `${datos.titulo}${grupos.length > 1 ? ' - parte ' + (i + 1) : ''}.zip`));
     return b;
   }));
+}
+
+// Avisa cuántas fotos se bajaron para el conteo de Ana Sofía; si falla, no pasa nada
+function contarDescarga(cantidad) {
+  fetch('/api/galeria/descargado', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, pin: sessionStorage.getItem(LLAVE), cantidad }), keepalive: true }).catch(() => {});
 }
 
 async function bajarZip(boton, etiqueta, grupo, nombreZip) {
@@ -140,6 +146,7 @@ async function bajarZip(boton, etiqueta, grupo, nombreZip) {
     const enlace = Object.assign(document.createElement('a'), { href: url, download: nombreZip });
     document.body.appendChild(enlace); enlace.click(); enlace.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
+    contarDescarga(grupo.length);
     estado.textContent = 'Listo: revisa tus descargas. Si no ves el ZIP, usa "Descargar" en cada foto.';
   } catch (e) {
     console.error(e);

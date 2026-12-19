@@ -13,6 +13,12 @@ export async function mostrarArchivos(g, api, alCambiar) {
   try { datos = await api('ver', { id: g.id }); }
   catch (e) { $('galeriaTotal').textContent = 'No se pudieron cargar los archivos: ' + e.message; return; }
   const favoritas = new Set(datos.favoritos || []);
+  const st = datos.estadisticas || {};
+  const vez = n => `${n} ${n === 1 ? 'vez' : 'veces'}`;
+  $('galeriaStats').hidden = false;
+  $('galeriaStats').textContent = st.visitas
+    ? `Abierta ${vez(st.visitas)} · ${st.descargas || 0} descarga${st.descargas === 1 ? '' : 's'} · última visita: ${new Date(st.ultima).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}`
+    : 'Tu cliente todavía no ha abierto la galería.';
   let soloFavoritas = false;
   const solo = $('galeriaFavsSolo');
   solo.setAttribute('aria-pressed', 'false');

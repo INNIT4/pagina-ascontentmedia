@@ -3,7 +3,7 @@
 const { funcion, fallo } = require('../_http');
 const { verificarAdmin } = require('../_auth');
 const { firmar } = require('../_s3');
-const { rutaManifiesto, rutaFavoritos, leerJson, leerFavoritos, escribirJson, idValido } = require('../_b2');
+const { rutaManifiesto, rutaFavoritos, rutaEstadisticas, leerJson, leerFavoritos, escribirJson, idValido } = require('../_b2');
 
 async function quitar(clave) {
   const res = await fetch(firmar({ metodo: 'DELETE', clave, segundos: 60 }), { method: 'DELETE' });
@@ -26,6 +26,7 @@ module.exports = funcion(async ({ id, nombres, galeria }, req) => {
   if (galeria === true) {
     await quitarTodo(m.archivos.flatMap(a => clavesDe(id, a)));
     await quitar(rutaFavoritos(id));
+    await quitar(rutaEstadisticas(id));
     await quitar(rutaManifiesto(id));
     return { total: 0 };
   }
