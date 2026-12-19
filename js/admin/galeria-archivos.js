@@ -1,11 +1,12 @@
 // Lista de archivos ya subidos a una galería (con vista previa), para quitarlos uno por uno y ver cuáles marcó el cliente como favoritas.
 import { ICONOS } from './iconos.js';
 import { confirmar } from './dialogo.js';
+import { iniciarExpiracion } from './galeria-expira.js';
 
 const $ = id => document.getElementById(id);
 
 // api(ruta, cuerpo): llamada autenticada a /api/galeria/*. alCambiar(total): se avisa cuando cambia la cantidad.
-export async function mostrarArchivos(g, api, alCambiar) {
+export async function mostrarArchivos(g, api, alCambiar, alExpirar) {
   const ul = $('galeriaArchivos');
   ul.replaceChildren();
   $('galeriaTotal').textContent = 'Cargando…';
@@ -13,6 +14,7 @@ export async function mostrarArchivos(g, api, alCambiar) {
   try { datos = await api('ver', { id: g.id }); }
   catch (e) { $('galeriaTotal').textContent = 'No se pudieron cargar los archivos: ' + e.message; return; }
   const favoritas = new Set(datos.favoritos || []);
+  iniciarExpiracion(g, api, datos.expira || '', alExpirar);
   const st = datos.estadisticas || {};
   const vez = n => `${n} ${n === 1 ? 'vez' : 'veces'}`;
   $('galeriaStats').hidden = false;

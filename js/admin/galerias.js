@@ -5,6 +5,7 @@ import { collection, getDocs, doc, setDoc, deleteDoc } from 'https://www.gstatic
 import { pedirTexto, confirmar } from './dialogo.js';
 import { mostrarArchivos } from './galeria-archivos.js';
 import { miniatura } from './galeria-miniatura.js';
+import { textoVence } from './galeria-expira.js';
 import { SITIO } from './mensajes.js';
 import { ICONOS } from './iconos.js';
 
@@ -57,7 +58,7 @@ function fila(g) {
   t.textContent = g.titulo;
   const m = document.createElement('p');
   m.className = 'blog-lista__meta';
-  m.textContent = `${g.total || 0} archivo${g.total === 1 ? '' : 's'}`;
+  m.textContent = [`${g.total || 0} archivo${g.total === 1 ? '' : 's'}`, textoVence(g.expira)].filter(Boolean).join(' · ');
   info.append(t, m);
   const b = document.createElement('button');
   b.type = 'button';
@@ -103,6 +104,8 @@ function cargarArchivos() {
   return mostrarArchivos(g, api, async total => {
     g.total = total;
     try { await setDoc(doc(db, 'galerias', g.id), { total }, { merge: true }); } catch (e) { console.error(e); }
+  }, async expira => {
+    try { await setDoc(doc(db, 'galerias', g.id), { expira }, { merge: true }); } catch (e) { console.error(e); }
   });
 }
 

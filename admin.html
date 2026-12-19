@@ -478,6 +478,14 @@
               <button class="btn-ghost-sm" type="button" id="galeriaCopiarPin">Copiar PIN</button>
             </div>
             <div><button class="btn-ghost-sm" type="button" id="galeriaCopiarMensaje">Copiar mensaje para WhatsApp</button></div>
+            <p class="galeria-stats" id="galeriaStats" hidden></p>
+            <div class="galeria-expira">
+              <label for="galeriaExpira">La galería vence el</label>
+              <input type="date" id="galeriaExpira">
+              <button class="btn-ghost-sm" type="button" id="galeriaExpiraGuardar">Guardar fecha</button>
+              <button class="btn-ghost-sm" type="button" id="galeriaExpiraQuitar" hidden>Quitar fecha</button>
+              <span class="galeria-stats" id="galeriaExpiraEstado" role="status"></span>
+            </div>
           </section>
 
           <div class="cabeza cabeza--seccion">
@@ -498,7 +506,6 @@
           </div>
           <p class="login-error" id="galeriaError" role="alert"></p>
           <ul class="cola" id="galeriaCola" aria-live="polite"></ul>
-          <p class="galeria-stats" id="galeriaStats" hidden></p>
           <div class="galeria-favs" id="galeriaFavsBarra" hidden>
             <span id="galeriaFavsTexto"></span>
             <button class="btn-ghost-sm" type="button" id="galeriaFavsSolo" aria-pressed="false">Ver solo favoritas</button>

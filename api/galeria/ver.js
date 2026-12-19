@@ -12,6 +12,7 @@ module.exports = funcion(async ({ id }, req) => {
   return {
     titulo: m.titulo,
     favoritos: await leerFavoritos(id),
+    expira: m.expira || '',
     estadisticas: await leerEstadisticas(id),
     archivos: m.archivos.map(a => ({
       nombre: a.n, tipo: a.t, peso: a.p,
