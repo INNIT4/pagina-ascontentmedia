@@ -8,6 +8,7 @@ import {
 import { confirmar } from './dialogo.js';
 import { dinero, saldoDe } from './dinero.js';
 import { ESTADOS, pintarTablero } from './clientes-tablero.js';
+import { pintarContrato, iniciarPlantilla } from './contrato.js';
 import { MENSAJES, SITIO, fechaLarga, urlWhatsApp, numeroWhatsApp } from './mensajes.js';
 import { TIPOS, preguntasDe, CAMPOS_FACTURA } from '../cuestionario-preguntas.js';
 
@@ -35,6 +36,7 @@ const mes = f => f.slice(0, 7);
 export async function abrirClientes() {
   form.hidden = true;
   lista.hidden = false;
+  $('contratoPlantilla').hidden = false;
   $('clientesNuevo').hidden = false;
   contador.textContent = 'Cargando…';
   lista.replaceChildren();
@@ -124,8 +126,10 @@ function abrirForm(e = null) {
   $('cMensajes').hidden = false;
   pintarSaldo();
   pintarMensajes();
-  if (e) pintarCuestionario(e);
+  $('cContrato').hidden = !e;
+  if (e) { pintarCuestionario(e); pintarContrato(e); }
   lista.hidden = true;
+  $('contratoPlantilla').hidden = true;
   $('clientesNuevo').hidden = true;
   form.hidden = false;
   c.cliente.focus();
@@ -254,8 +258,14 @@ form.addEventListener('submit', async ev => {
   }
 });
 
+iniciarPlantilla();
 $('clientesNuevo').addEventListener('click', () => abrirForm());
 $('clientesCancelar').addEventListener('click', abrirClientes);
+
+$('cContratoCopiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('cContratoEnlace').value); $('cContratoCopiar').textContent = 'Copiado'; }
+  catch { $('cContratoEnlace').select(); }
+});
 
 $('cCopiar').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('cEnlace').value); $('cCopiar').textContent = 'Copiado'; }

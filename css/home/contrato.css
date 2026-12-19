@@ -1,0 +1,19 @@
+/* Contrato del cliente: usa los campos de contacto.css; aquí solo lo propio. */
+.ctr__papel { max-width: 720px; padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper); }
+.ctr__texto { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.ctr__firmado { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-sm); }
+.ctr__firmado img { width: 300px; max-width: 100%; height: auto; }
+.ctr__form { max-width: 720px; display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
+.ctr__lienzo { width: 100%; max-width: 600px; height: auto; aspect-ratio: 3 / 1; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: #fff; touch-action: none; cursor: crosshair; }
+.ctr__borrar { justify-self: start; }
+.ctr__acciones { margin-top: var(--space-lg); }
+.ctr__papel[hidden], .ctr__form[hidden], .ctr__acciones[hidden], .ctr__firmado[hidden] { display: none; }
+
+@media print {
+  .skip, .nav, .pie, .ct__cabeza .lead, .ctr__acciones, .ctr__form { display: none !important; }
+  .ctr__papel { border: 0; padding: 0; max-width: none; }
+}
+
+@media (max-width: 40rem) {
+  .ctr__papel { padding: var(--space-md); }
+}

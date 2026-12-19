@@ -60,5 +60,19 @@ service cloud.firestore {
         && request.resource.data.factura is map && request.resource.data.factura.size() <= 12
       );
     }
+
+    // Contrato de cada evento (mismo id largo que el cuestionario). El cliente solo lo abre (get) y, una única vez,
+    // lo firma: puede escribir firma, nombreFirma, firmado y huella mientras el contrato siga sin firmar.
+    match /contratos/{id} {
+      allow get: if true;
+      allow list, create, delete: if esAdmin();
+      allow update: if esAdmin() || (
+        !('firmado' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firma', 'nombreFirma', 'firmado', 'huella'])
+        && request.resource.data.firma is string && request.resource.data.firma.size() < 200000
+        && request.resource.data.nombreFirma is string && request.resource.data.nombreFirma.size() <= 120
+        && request.resource.data.firmado is string && request.resource.data.huella is string
+      );
+    }
   }
 }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Contrato de tu evento | AS Content Media</title>
+  <link rel="canonical" href="https://www.ascontentmedia.com/contrato">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<!-- @comun -->
+  <link rel="stylesheet" href="/css/home/contacto.css">
+  <link rel="stylesheet" href="/css/home/contrato.css">
+</head>
+<body>
+<!-- @nav -->
+
+<main id="main">
+
+<section class="ct ctr" aria-labelledby="ctr-title">
+  <div class="container">
+    <div class="ct__cabeza">
+      <h1 id="ctr-title">Contrato de tu evento</h1>
+      <p class="lead" id="ctr-intro">Cargando…</p>
+    </div>
+
+    <article class="ctr__papel" id="ctr-papel" hidden>
+      <div class="ctr__texto" id="ctr-texto"></div>
+      <div class="ctr__firmado" id="ctr-firmado" hidden>
+        <img id="ctr-firma-img" alt="Firma del cliente" width="300" height="100">
+        <p id="ctr-firmado-texto"></p>
+      </div>
+    </article>
+
+    <form class="ctr__form" id="ctr-form" novalidate hidden>
+      <div class="campo">
+        <label for="ctr-nombre">Tu nombre completo</label>
+        <input type="text" id="ctr-nombre" maxlength="120" autocomplete="name">
+      </div>
+      <div class="campo">
+        <span id="ctr-firma-etq">Tu firma (dibújala con el dedo o el mouse)</span>
+        <canvas class="ctr__lienzo" id="ctr-lienzo" width="600" height="200" role="img" aria-labelledby="ctr-firma-etq"></canvas>
+        <button class="btn btn--quiet ctr__borrar" type="button" id="ctr-borrar">Borrar firma</button>
+      </div>
+      <label class="opcion"><input type="checkbox" id="ctr-acepto"> He leído el contrato y estoy de acuerdo</label>
+      <p class="campo__error" id="ctr-error" role="alert" hidden></p>
+      <button class="btn ct__enviar" type="submit" id="ctr-enviar">Firmar contrato</button>
+      <p class="ct__nota">Se guardan tu firma, tu nombre, la fecha y la hora. Más en el <a class="link" href="/politica-privacidad">aviso de privacidad</a>.</p>
+    </form>
+
+    <div class="ctr__acciones" id="ctr-acciones" hidden>
+      <button class="btn" type="button" id="ctr-pdf">Guardar como PDF o imprimir</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @pie -->
+
+<script type="module" src="/js/contrato.js"></script>
+<!-- @scripts -->
+</body>
+</html>

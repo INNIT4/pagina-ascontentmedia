@@ -534,6 +534,17 @@
 
         <div id="clientesLista"></div>
 
+        <details class="plantilla" id="contratoPlantilla">
+          <summary>Texto del contrato (plantilla)</summary>
+          <p class="field-ayuda">Es el texto que se copia a cada contrato nuevo. Los {{campos}} se llenan solos con los datos del evento: cliente, tipo, fecha, lugar, horario, paquete, precio, anticipo y saldo. Cada [COMPLETAR: …] hay que escribirlo antes de crear contratos. Es un borrador de ejemplo: que lo revise un abogado antes de usarlo.</p>
+          <textarea id="contratoTexto" rows="22" aria-label="Texto del contrato"></textarea>
+          <div class="mensajes">
+            <button class="btn-primary" type="button" id="contratoGuardarPlantilla">Guardar plantilla</button>
+            <button class="btn-ghost-sm" type="button" id="contratoRestaurar">Poner el texto de ejemplo</button>
+          </div>
+          <p class="field-ayuda" id="contratoPlantillaEstado" role="status"></p>
+        </details>
+
         <form class="blog-form" id="clientesForm" novalidate hidden>
           <h2 class="blog-form__titulo" id="clientesFormTitulo">Nuevo evento</h2>
 
@@ -613,6 +624,19 @@
               <button class="btn-ghost-sm" type="button" id="cCopiar">Copiar enlace</button>
             </div>
             <dl class="respuestas" id="cRespuestas"></dl>
+          </section>
+
+          <section class="clientes-bloque" id="cContrato" aria-labelledby="cContratoTitulo" hidden>
+            <h3 class="clientes-bloque__titulo" id="cContratoTitulo">Contrato</h3>
+            <p class="field-ayuda" id="cContratoEstado"></p>
+            <div class="clientes-bloque__fila" id="cContratoEnlaceFila" hidden>
+              <input type="text" id="cContratoEnlace" readonly aria-label="Enlace del contrato">
+              <button class="btn-ghost-sm" type="button" id="cContratoCopiar">Copiar enlace</button>
+            </div>
+            <div class="mensajes">
+              <button class="btn-ghost-sm" type="button" id="cContratoCrear" hidden>Crear contrato</button>
+              <a class="btn-ghost-sm" id="cContratoVer" target="_blank" rel="noopener" hidden>Ver contrato</a>
+            </div>
           </section>
 
           <section class="clientes-bloque" id="cMensajes" aria-labelledby="cMensajesTitulo" hidden>
