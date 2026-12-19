@@ -2,7 +2,7 @@
 const { funcion, fallo } = require('../_http');
 const { verificarAdmin } = require('../_auth');
 const { firmar } = require('../_s3');
-const { rutaManifiesto, leerJson, idValido } = require('../_b2');
+const { rutaManifiesto, leerJson, leerFavoritos, idValido } = require('../_b2');
 
 module.exports = funcion(async ({ id }, req) => {
   try { await verificarAdmin(req); } catch { throw fallo(401, 'Inicia sesión en el admin'); }
@@ -11,10 +11,10 @@ module.exports = funcion(async ({ id }, req) => {
   if (!m) throw fallo(404, 'No existe esa galería');
   return {
     titulo: m.titulo,
-    favoritos: m.favoritos || [],
+    favoritos: await leerFavoritos(id),
     archivos: m.archivos.map(a => ({
       nombre: a.n, tipo: a.t, peso: a.p,
-      miniatura: a.t === 'foto' ? firmar({ clave: `galerias/${id}/t/${a.n}.jpg`, segundos: 7200 }) : null,
+      miniatura: firmar({ clave: `galerias/${id}/t/${a.n}.jpg`, segundos: 7200 }),
     })),
   };
 });

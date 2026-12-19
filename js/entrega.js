@@ -29,6 +29,25 @@ function partes(archivos) {
   return r;
 }
 
+// Video: se ve en un reproductor dentro de la página (el archivo original, directo de Backblaze)
+const JUEGO = '<span class="en__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>';
+function reproducir(a) {
+  const dlg = $('en-video'), v = $('en-reproductor');
+  $('en-video-error').hidden = true;
+  v.src = a.url;
+  dlg.showModal();
+  v.play().catch(() => {}); // si el navegador pide un toque para empezar, el control está a la vista
+}
+function cerrarVideo() {
+  const v = $('en-reproductor');
+  v.pause(); v.removeAttribute('src'); v.load();
+  if ($('en-video').open) $('en-video').close();
+}
+$('en-video-cerrar').addEventListener('click', cerrarVideo);
+$('en-video').addEventListener('click', e => { if (e.target === $('en-video')) cerrarVideo(); });
+$('en-video').addEventListener('close', () => { const v = $('en-reproductor'); v.pause(); v.removeAttribute('src'); v.load(); });
+$('en-reproductor').addEventListener('error', () => { if ($('en-reproductor').getAttribute('src')) $('en-video-error').hidden = false; });
+
 // Corazón para marcar la foto favorita: se pinta al instante y se guarda en la galería (api/galeria/favorito)
 const favoritas = new Set();
 const CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
@@ -70,15 +89,20 @@ function pintar(datos) {
   $('en-grid').replaceChildren(...datos.archivos.map(a => {
     const li = document.createElement('li');
     li.className = 'en__foto';
-    const ver = document.createElement('a');
+    const esVideo = a.tipo === 'video';
+    const ver = document.createElement(esVideo ? 'button' : 'a');
     // La foto que se abre en grande es la vista con marca; el original sin marca solo sale por "Descargar".
-    ver.className = 'en__ver'; ver.href = a.miniatura || a.url; ver.target = '_blank'; ver.rel = 'noopener';
+    ver.className = 'en__ver';
+    if (esVideo) { ver.type = 'button'; ver.setAttribute('aria-label', 'Reproducir ' + a.nombre); ver.addEventListener('click', () => reproducir(a)); }
+    else { ver.href = a.miniatura || a.url; ver.target = '_blank'; ver.rel = 'noopener'; }
+    const sinVista = () => { ver.replaceChildren(document.createTextNode((esVideo ? 'Video: ' : '') + a.nombre)); if (esVideo) ver.classList.add('en__ver--sin'); };
     if (a.miniatura) {
       const img = document.createElement('img');
-      img.src = a.miniatura; img.alt = a.nombre; img.loading = 'lazy';
-      img.addEventListener('error', () => { img.remove(); ver.textContent = a.nombre; });
+      img.src = a.miniatura; img.alt = esVideo ? '' : a.nombre; img.loading = 'lazy';
+      img.addEventListener('error', () => { sinVista(); if (esVideo) ver.insertAdjacentHTML('beforeend', JUEGO); });
       ver.appendChild(img);
-    } else ver.textContent = (a.tipo === 'video' ? 'Video: ' : '') + a.nombre;
+      if (esVideo) ver.insertAdjacentHTML('beforeend', JUEGO);
+    } else { sinVista(); if (esVideo) ver.insertAdjacentHTML('beforeend', JUEGO); }
     const bajar = document.createElement('a');
     bajar.className = 'en__bajar'; bajar.href = a.descarga;
     bajar.textContent = 'Descargar';

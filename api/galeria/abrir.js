@@ -3,16 +3,17 @@
 const { funcion } = require('../_http');
 const { firmar } = require('../_s3');
 const { validarPin } = require('../_pin');
+const { leerFavoritos } = require('../_b2');
 
 module.exports = funcion(async ({ id, pin }, req) => {
   const m = await validarPin(id, pin, req);
   const seg = 7200;
   return {
     titulo: m.titulo,
-    favoritos: m.favoritos || [],
+    favoritos: await leerFavoritos(id),
     archivos: m.archivos.map(a => ({
       nombre: a.n, tipo: a.t, tamano: a.p,
-      miniatura: a.t === 'foto' ? firmar({ clave: `galerias/${id}/t/${a.n}.jpg`, segundos: seg }) : null,
+      miniatura: firmar({ clave: `galerias/${id}/t/${a.n}.jpg`, segundos: seg }),
       url: firmar({ clave: `galerias/${id}/${a.n}`, segundos: seg }),
       descarga: firmar({ clave: `galerias/${id}/${a.n}`, segundos: seg, extra: { 'response-content-disposition': `attachment; filename="${a.n.replace(/"/g, '')}"` } }),
     })),

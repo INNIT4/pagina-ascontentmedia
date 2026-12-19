@@ -5,6 +5,7 @@ Las fotos originales viven en un bucket privado de Backblaze B2. El sitio solo d
 - `api/galeria/subir` (admin): registra archivos y da enlaces para subirlos directo a Backblaze.
 - `api/galeria/abrir` (cliente): valida PIN y da enlaces de 2 horas para ver y descargar.
 - Admin: `#/galerias` (`js/admin/galerias.js`). Cliente: `/entrega?g=<id>` (`js/entrega.js`, ZIP en `js/entrega-zip.js`).
+- Las favoritas del cliente se guardan en `galerias/<id>/_favoritos.json`, aparte de la lista de archivos (`_galeria.json`), para que el cliente nunca reescriba lo que maneja el admin.
 - Firestore `galerias/<id>` (solo admin) guarda título, PIN y total para dárselos al cliente.
 
 ## Configurar (una sola vez)
@@ -25,5 +26,5 @@ Las fotos originales viven en un bucket privado de Backblaze B2. El sitio solo d
 - No hay borrar galería ni borrar archivos todavía (los archivos siguen ocupando espacio en el bucket).
 - Los intentos de PIN se limitan en memoria de cada instancia (8 en 15 minutos): frena adivinar, pero quien tenga el enlace puede bloquear un rato a otro que lo tenga.
 - El ZIP se arma en el navegador en partes de ~40 archivos u ~800 MB. En iPhone puede fallar con archivos muy pesados; queda la descarga foto por foto.
-- Los videos no tienen vista previa (solo el nombre).
+- Los videos se reproducen en la galería con el original (sin recomprimir) y su vista previa sale de un cuadro del video, sacado en el navegador al subirlo. Si ese navegador no sabe leer el formato (ej. algunos .MOV de iPhone en Chrome), la tarjeta queda sin imagen, pero el video se ve y se descarga igual. Funcionan mejor los .MP4 (H.264). Cada reproducción gasta descarga del tope diario de Backblaze.
 - Las pruebas de firma (contra el ejemplo oficial de AWS), de sesión y del flujo se hicieron sin Backblaze real; la primera prueba con la cuenta real está pendiente.

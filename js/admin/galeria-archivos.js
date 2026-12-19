@@ -51,11 +51,15 @@ function tarjeta(a, quitar, esFavorita) {
   li.className = 'foto';
   const marco = document.createElement('div');
   marco.className = 'foto__marco';
+  const esVideo = a.tipo === 'video';
+  const icono = () => marco.insertAdjacentHTML('beforeend', `<div class="foto__play"><span>${esVideo ? ICONOS.play : ICONOS.foto}</span></div>`);
   if (a.miniatura) {
     const img = document.createElement('img');
     img.src = a.miniatura; img.alt = a.nombre; img.loading = 'lazy';
+    img.addEventListener('error', () => { img.remove(); if (!esVideo) icono(); }); // video sin vista previa (el navegador no pudo leerlo al subirlo)
     marco.appendChild(img);
-  } else marco.insertAdjacentHTML('beforeend', `<div class="foto__play"><span>${a.tipo === 'video' ? ICONOS.play : ICONOS.foto}</span></div>`);
+    if (esVideo) icono();
+  } else icono();
   if (esFavorita) marco.insertAdjacentHTML('beforeend', '<span class="foto__corazon" title="Favorita del cliente"><svg viewBox="0 0 24 24" aria-label="Favorita del cliente"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>');
   const pie = document.createElement('div');
   pie.className = 'foto__pie';

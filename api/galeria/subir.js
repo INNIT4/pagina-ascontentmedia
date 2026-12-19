@@ -29,7 +29,7 @@ module.exports = funcion(async ({ id, archivos }, req) => {
     return {
       nombre, tipo,
       urlArchivo: firmar({ metodo: 'PUT', clave: `galerias/${id}/${nombre}`, segundos: 3600 }),
-      urlMiniatura: tipo === 'foto' ? firmar({ metodo: 'PUT', clave: `galerias/${id}/t/${nombre}.jpg`, segundos: 3600 }) : null,
+      urlMiniatura: firmar({ metodo: 'PUT', clave: `galerias/${id}/t/${nombre}.jpg`, segundos: 3600 }),
     };
   });
   await escribirJson(rutaManifiesto(id), manifiesto);

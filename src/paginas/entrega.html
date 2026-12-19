@@ -33,6 +33,12 @@
       <button class="btn" type="submit" id="en-entrar">Ver mi galería</button>
     </form>
 
+    <dialog class="en__video" id="en-video" aria-label="Reproductor de video">
+      <button class="en__cerrar" type="button" id="en-video-cerrar" aria-label="Cerrar video">&times;</button>
+      <video id="en-reproductor" controls playsinline></video>
+      <p class="ct__nota en__video-error" id="en-video-error" role="alert" hidden>Tu navegador no puede reproducir este video. Usa "Descargar" para verlo en tu dispositivo.</p>
+    </dialog>
+
     <div id="en-galeria" hidden>
       <div class="en__descargas" id="en-descargas"></div>
       <p class="ct__nota" id="en-favs" role="status"></p>
