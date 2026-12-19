@@ -1,4 +1,4 @@
-// Lista de archivos ya subidos a una galería (con vista previa), para quitarlos uno por uno.
+// Lista de archivos ya subidos a una galería (con vista previa), para quitarlos uno por uno y ver cuáles marcó el cliente como favoritas.
 import { ICONOS } from './iconos.js';
 import { confirmar } from './dialogo.js';
 
@@ -12,8 +12,23 @@ export async function mostrarArchivos(g, api, alCambiar) {
   let datos;
   try { datos = await api('ver', { id: g.id }); }
   catch (e) { $('galeriaTotal').textContent = 'No se pudieron cargar los archivos: ' + e.message; return; }
+  const favoritas = new Set(datos.favoritos || []);
+  let soloFavoritas = false;
+  const solo = $('galeriaFavsSolo');
+  solo.setAttribute('aria-pressed', 'false');
+  solo.onclick = () => { soloFavoritas = !soloFavoritas; solo.setAttribute('aria-pressed', soloFavoritas); pintar(); };
+  $('galeriaFavsCopiar').onclick = async () => {
+    const boton = $('galeriaFavsCopiar');
+    try { await navigator.clipboard.writeText([...favoritas].join('\n')); boton.textContent = 'Copiado'; setTimeout(() => { boton.textContent = 'Copiar lista'; }, 1800); }
+    catch { $('galeriaError').textContent = 'No se pudo copiar la lista.'; }
+  };
   const pintar = () => {
-    ul.replaceChildren(...datos.archivos.map(a => tarjeta(a, quitar)));
+    for (const n of [...favoritas]) if (!datos.archivos.some(a => a.nombre === n)) favoritas.delete(n);
+    if (!favoritas.size) soloFavoritas = false;
+    $('galeriaFavsBarra').hidden = !favoritas.size;
+    $('galeriaFavsTexto').textContent = `♥ ${favoritas.size} favorita${favoritas.size === 1 ? '' : 's'} del cliente`;
+    solo.setAttribute('aria-pressed', soloFavoritas);
+    ul.replaceChildren(...datos.archivos.filter(a => !soloFavoritas || favoritas.has(a.nombre)).map(a => tarjeta(a, quitar, favoritas.has(a.nombre))));
     $('galeriaTotal').textContent = datos.archivos.length
       ? `${datos.archivos.length} archivo${datos.archivos.length === 1 ? '' : 's'} subido${datos.archivos.length === 1 ? '' : 's'}`
       : 'Todavía no hay archivos. Sube las fotos y videos del evento.';
@@ -31,7 +46,7 @@ export async function mostrarArchivos(g, api, alCambiar) {
   if (datos.archivos.length !== (g.total || 0)) alCambiar(datos.archivos.length);
 }
 
-function tarjeta(a, quitar) {
+function tarjeta(a, quitar, esFavorita) {
   const li = document.createElement('li');
   li.className = 'foto';
   const marco = document.createElement('div');
@@ -41,6 +56,7 @@ function tarjeta(a, quitar) {
     img.src = a.miniatura; img.alt = a.nombre; img.loading = 'lazy';
     marco.appendChild(img);
   } else marco.insertAdjacentHTML('beforeend', `<div class="foto__play"><span>${a.tipo === 'video' ? ICONOS.play : ICONOS.foto}</span></div>`);
+  if (esFavorita) marco.insertAdjacentHTML('beforeend', '<span class="foto__corazon" title="Favorita del cliente"><svg viewBox="0 0 24 24" aria-label="Favorita del cliente"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>');
   const pie = document.createElement('div');
   pie.className = 'foto__pie';
   const desc = document.createElement('p');

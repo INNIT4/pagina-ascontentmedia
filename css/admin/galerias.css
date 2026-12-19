@@ -2,3 +2,7 @@
 .galeria-detalle { display: grid; gap: 24px; }
 .migas__volver { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 0.18em; font-size: inherit; }
 .cabeza--seccion { margin-bottom: 0; }
+.galeria-favs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: var(--a-texto-sm); color: var(--color-ink-2); }
+.galeria-favs [aria-pressed="true"] { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
+.foto__corazon { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: oklch(99% 0 0 / 0.92); color: oklch(55% 0.2 20); }
+.foto__corazon svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 2; }

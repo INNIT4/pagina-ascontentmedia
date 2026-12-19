@@ -8,6 +8,7 @@ const POR_PARTE = 40, MAX_BYTES = 800 * 1024 * 1024;
 const LLAVE = 'entrega-pin-' + id;
 
 const mostrarError = t => { const e = $('en-error'); e.textContent = t; e.hidden = !t; };
+const mostrarEstado = t => { $('en-estado').textContent = t; };
 const peso = b => (b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB');
 
 async function abrir(pin) {
@@ -28,7 +29,38 @@ function partes(archivos) {
   return r;
 }
 
+// Corazón para marcar la foto favorita: se pinta al instante y se guarda en la galería (api/galeria/favorito)
+const favoritas = new Set();
+const CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+
+function contarFavoritas() {
+  const n = favoritas.size;
+  $('en-favs').textContent = n ? `♥ ${n} favorita${n !== 1 ? 's' : ''}. Ana Sofía puede verlas.` : '';
+}
+
+function botonFavorita(nombre) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'en__fav'; b.innerHTML = CORAZON;
+  const poner = on => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'Quitar de favoritas: ' : 'Marcar como favorita: ') + nombre); };
+  poner(favoritas.has(nombre));
+  b.addEventListener('click', async () => {
+    const marcado = !favoritas.has(nombre);
+    if (marcado) favoritas.add(nombre); else favoritas.delete(nombre);
+    poner(marcado); contarFavoritas(); mostrarEstado('');
+    try {
+      const res = await fetch('/api/galeria/favorito', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, pin: sessionStorage.getItem(LLAVE), nombre, marcado }) });
+      if (!res.ok) throw new Error();
+    } catch {
+      if (marcado) favoritas.delete(nombre); else favoritas.add(nombre);
+      poner(!marcado); contarFavoritas();
+      mostrarEstado('No se pudo guardar tu favorita. Revisa tu conexión e inténtalo otra vez.');
+    }
+  });
+  return b;
+}
+
 function pintar(datos) {
+  favoritas.clear(); (datos.favoritos || []).forEach(n => favoritas.add(n));
   document.title = datos.titulo + ' | AS Content Media';
   $('en-title').textContent = datos.titulo;
   $('en-intro').textContent = `${datos.archivos.length} archivo${datos.archivos.length !== 1 ? 's' : ''}. Toca una foto para verla completa o usa "Descargar".`;
@@ -51,9 +83,10 @@ function pintar(datos) {
     bajar.className = 'en__bajar'; bajar.href = a.descarga;
     bajar.textContent = 'Descargar';
     bajar.setAttribute('aria-label', 'Descargar ' + a.nombre);
-    li.append(ver, bajar);
+    li.append(ver, bajar, botonFavorita(a.nombre));
     return li;
   }));
+  contarFavoritas();
 
   const grupos = partes(datos.archivos);
   $('en-descargas').replaceChildren(...grupos.map((grupo, i) => {

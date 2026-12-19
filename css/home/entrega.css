@@ -10,3 +10,7 @@
 .en__bajar { position: absolute; right: var(--space-xs); bottom: var(--space-xs); min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; text-decoration: none; box-shadow: 0 1px 4px oklch(20% 0 0 / 0.25); }
 .en__bajar:hover { background: var(--color-paper-2); }
 .en__ver:has(img) { padding: 0; }
+.en__fav { position: absolute; left: var(--space-xs); top: var(--space-xs); width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: oklch(99% 0 0 / 0.9); color: var(--color-ink); cursor: pointer; box-shadow: 0 1px 4px oklch(20% 0 0 / 0.25); }
+.en__fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.en__fav[aria-pressed="true"] { color: oklch(55% 0.2 20); }
+.en__fav[aria-pressed="true"] svg { fill: currentColor; }

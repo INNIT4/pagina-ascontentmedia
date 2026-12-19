@@ -32,6 +32,7 @@ module.exports = funcion(async ({ id, nombres, galeria }, req) => {
   const fuera = new Set(nombres);
   const borrados = m.archivos.filter(a => fuera.has(a.n));
   m.archivos = m.archivos.filter(a => !fuera.has(a.n));
+  if (m.favoritos) m.favoritos = m.favoritos.filter(n => !fuera.has(n));
   await escribirJson(rutaManifiesto(id), m); // primero la lista: si falla el borrado, solo queda un archivo huérfano sin verse
   await quitarTodo(borrados.flatMap(a => clavesDe(id, a)));
   return { total: m.archivos.length };

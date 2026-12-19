@@ -11,6 +11,7 @@ module.exports = funcion(async ({ id }, req) => {
   if (!m) throw fallo(404, 'No existe esa galería');
   return {
     titulo: m.titulo,
+    favoritos: m.favoritos || [],
     archivos: m.archivos.map(a => ({
       nombre: a.n, tipo: a.t, peso: a.p,
       miniatura: a.t === 'foto' ? firmar({ clave: `galerias/${id}/t/${a.n}.jpg`, segundos: 7200 }) : null,
