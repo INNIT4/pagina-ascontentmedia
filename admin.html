@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/css/admin/portafolio.css">
   <link rel="stylesheet" href="/css/admin/formularios.css">
   <link rel="stylesheet" href="/css/admin/dialogo.css">
+  <link rel="stylesheet" href="/css/admin/fechas.css">
 </head>
 <body>
 
@@ -67,6 +68,10 @@
           <a class="menu-panel__item" href="#/promo" data-seccion="promo">
             <span class="icono-circulo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2"/></svg></span>
             <span><strong>Promo</strong><small>La promoción que sale en el sitio</small></span>
+          </a>
+          <a class="menu-panel__item" href="#/fechas" data-seccion="fechas">
+            <span class="icono-circulo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <span><strong>Fechas</strong><small>Los días que ya tienes apartados</small></span>
           </a>
           <a class="menu-panel__pie" href="#/" data-seccion="inicio">
             <svg class="ico ico--chico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
@@ -125,6 +130,16 @@
             <ul class="seccion__acciones">
               <li><a href="#/promo">Editar promo</a></li>
               <li><a href="/promo" target="_blank" rel="noopener">Ver la página de promo</a></li>
+            </ul>
+          </li>
+          <li class="seccion">
+            <a class="seccion__cabeza" href="#/fechas">
+              <span class="icono-circulo icono-circulo--grande"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+              <span class="seccion__nombre">Fechas</span>
+            </a>
+            <p class="seccion__dato" id="datoFechas">&nbsp;</p>
+            <ul class="seccion__acciones">
+              <li><a href="#/fechas">Marcar días ocupados</a></li>
             </ul>
           </li>
         </ul>
@@ -364,6 +379,40 @@
             <button class="btn-primary" type="submit" id="promoGuardar">Guardar</button>
           </div>
         </form>
+      </section>
+
+      <!-- Fechas apartadas: lo maneja js/admin/fechas.js -->
+      <section class="panel" id="panel-fechas" aria-labelledby="fechasTitulo" hidden>
+        <header class="cabeza">
+          <div>
+            <h1 class="cabeza__titulo" id="fechasTitulo">Fechas</h1>
+            <p class="cabeza__sub">Haz clic en un día para apartarlo; otro clic lo deja libre. Si alguien elige un día apartado en el formulario de contacto, verá un aviso de que ya está ocupado.</p>
+          </div>
+        </header>
+
+        <div class="fechas">
+          <div class="cal">
+            <div class="cal__cabeza">
+              <button class="cal__flecha" type="button" id="fechasAntes" aria-label="Mes anterior">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <h2 class="cal__mes" id="fechasMes" aria-live="polite"></h2>
+              <button class="cal__flecha" type="button" id="fechasDespues" aria-label="Mes siguiente">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <div class="cal__dias" id="fechasCal"></div>
+            <p class="cal__leyenda"><span class="cal__muestra" aria-hidden="true"></span> Apartada</p>
+            <p class="fechas__estado" id="fechasEstado" role="status"></p>
+            <p class="login-error" id="fechasError" role="alert"></p>
+          </div>
+
+          <section class="tarjeta fechas__proximas" aria-labelledby="fechasProximasTitulo">
+            <h2 class="tarjeta__titulo" id="fechasProximasTitulo">Próximas fechas apartadas</h2>
+            <p class="fechas__cuantas" id="fechasCuantas"></p>
+            <ul class="fechas-lista" id="fechasLista"></ul>
+          </section>
+        </div>
       </section>
 
     </main>

@@ -19,7 +19,7 @@ Los `.html` de la raíz son **salida del build**: no se editan a mano, se edita 
 - CSS en `css/home/` (tokens y fuente en `tokens.css`, Epilogue propia en `fonts/`). JS sin bundler en `js/`; el admin (`admin.html`, `js/admin.js`, `js/admin/`) es una página aparte con `noindex`.
 
 ## Contenido que viene de Firestore (se pinta con JavaScript)
-- Proyecto Firebase `anafotos-f945f`. Colecciones: `portafolio/<evento>` (fotos en Cloudinary), `blog`, `sitio/promo`. Las administra Ana Sofía en `/admin`; las reglas están en `firestore.rules` y se pegan a mano en la consola de Firebase.
+- Proyecto Firebase `anafotos-f945f`. Colecciones: `portafolio/<evento>` (fotos en Cloudinary), `blog`, `sitio/promo`, `disponibilidad/<AAAA-MM>` (fechas apartadas, `{fechas: ['AAAA-MM-DD']}`; el formulario de contacto avisa si el día elegido está ocupado). Las administra Ana Sofía en `/admin`; las reglas están en `firestore.rules` y se pegan a mano en la consola de Firebase.
 - El sitio las lee por la API REST (`js/home-portafolio.js`, `blog-firestore.js`, `promo-firestore.js`), sin el SDK. Cada foto del portafolio puede llevar un `alt` (botón "Agregar descripción" en el admin); si no, el sitio pone un texto genérico.
 - Los buscadores de IA no ejecutan JS: lo que solo existe por Firestore no lo ven. Las entradas del blog (`/blog/<slug>`, reescrito a `entrada.html` en `vercel.json`) ponen título, canonical y JSON-LD por JS.
 

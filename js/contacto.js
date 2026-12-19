@@ -34,11 +34,39 @@
     if (fecha) lineas.push('Fecha: ' + fecha + '.');
     var ciudad = form.elements.ciudad.value.trim();
     if (ciudad) lineas.push('Ciudad: ' + ciudad + '.');
+    var lugar = form.elements.lugar.value.trim();
+    if (lugar) lineas.push('Lugar: ' + lugar + '.');
+    var horario = form.elements.horario.value.trim();
+    if (horario) lineas.push('Horario: ' + horario + '.');
+    var invitados = form.elements.invitados.value.trim();
+    if (invitados) lineas.push('Invitados: ' + invitados + '.');
+    if (form.elements.origen.value) lineas.push(form.elements.origen.value);
     lineas.push('Prefiero que me contacten por ' + form.elements.via.value + '.');
     var mensaje = form.elements.mensaje.value.trim();
     if (mensaje) lineas.push(mensaje);
 
     window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
+  });
+
+  // Fechas apartadas: Ana Sofía las marca en el admin (disponibilidad/<AAAA-MM> en Firestore).
+  // Solo avisa si el día está ocupado; nunca dice "libre", por si el calendario no está al día.
+  var MESES = 'https://firestore.googleapis.com/v1/projects/anafotos-f945f/databases/(default)/documents/disponibilidad/';
+  var campoFecha = form.elements.fecha;
+  var aviso = document.getElementById('c-fecha-aviso');
+  campoFecha.addEventListener('change', function () {
+    var valor = campoFecha.value;
+    aviso.textContent = '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return;
+    fetch(MESES + valor.slice(0, 7))
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (d) {
+        var fechas = (d && d.fields && d.fields.fechas && d.fields.fechas.arrayValue.values) || [];
+        var ocupada = fechas.some(function (v) { return v.stringValue === valor; });
+        if (ocupada && campoFecha.value === valor) {
+          aviso.textContent = 'Esa fecha ya está apartada. Si es una sesión corta o tu fecha puede moverse, escríbenos de todos modos y lo vemos.';
+        }
+      })
+      .catch(function () {});
   });
 
   // Al corregir un campo marcado, el aviso se va

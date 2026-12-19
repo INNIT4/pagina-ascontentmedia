@@ -1,4 +1,4 @@
-// Qué panel se ve según la dirección: #/ (Inicio), #/portafolio, #/portafolio/<servicio>, #/blog, #/blog/nueva, #/promo.
+// Qué panel se ve según la dirección: #/ (Inicio), #/portafolio, #/portafolio/<servicio>, #/blog, #/blog/nueva, #/promo, #/fechas.
 // Al recargar la página se queda en la misma sección.
 import { EVENTOS } from './eventos.js';
 import { abrirInicio } from './inicio.js';
@@ -6,8 +6,9 @@ import { abrirPortafolio } from './portafolio.js';
 import { abrirEvento } from './evento.js';
 import { abrirBlog } from './blog.js';
 import { abrirPromo } from './promo.js';
+import { abrirFechas } from './fechas.js';
 
-const TITULOS = { inicio: 'Panel', portafolio: 'Portafolio', blog: 'Blog', promo: 'Promo' };
+const TITULOS = { inicio: 'Panel', portafolio: 'Portafolio', blog: 'Blog', promo: 'Promo', fechas: 'Fechas' };
 
 function mostrar(panel) {
   document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== `panel-${panel}`; });
@@ -35,6 +36,7 @@ async function ir() {
   if (nombre === 'portafolio' && sub) { mostrar('evento'); return abrirEvento(sub); }
   if (nombre === 'portafolio') { mostrar('portafolio'); return abrirPortafolio(); }
   if (nombre === 'promo') { mostrar('promo'); return abrirPromo(); }
+  if (nombre === 'fechas') { mostrar('fechas'); return abrirFechas(); }
   mostrar('blog');
   await abrirBlog();
   if (sub === 'nueva') document.getElementById('blogNueva').click();

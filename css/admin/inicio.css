@@ -6,7 +6,7 @@
 .bloque-titulo { margin: 48px 0 16px; font-size: var(--a-texto-sm); font-weight: 600; color: var(--color-ink-2); }
 
 /* Secciones: columnas separadas por filetes, sin cajas */
-.secciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-rule); }
+.secciones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--color-rule); }
 .seccion { padding: 24px 24px 8px 0; }
 .seccion + .seccion { padding-left: 24px; border-left: 1px solid var(--color-rule-2); }
 .seccion__cabeza { display: flex; align-items: center; gap: 14px; text-decoration: none; }

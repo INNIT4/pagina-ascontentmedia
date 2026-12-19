@@ -63,16 +63,18 @@ function cargandoFilas(lista, n) {
 
 export async function abrirInicio() {
   $('inicioFecha').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
-  ['datoPortafolio', 'datoBlog', 'datoPromo'].forEach(id => { $(id).textContent = ''; $(id).classList.add('cargando'); });
+  const DATOS = ['datoPortafolio', 'datoBlog', 'datoPromo', 'datoFechas'];
+  DATOS.forEach(id => { $(id).textContent = ''; $(id).classList.add('cargando'); });
   cargandoFilas($('inicioRecientes'), 4);
   cargandoFilas($('inicioPendientes'), 2);
 
-  const [portafolio, blog, promo] = await Promise.allSettled([
+  const [portafolio, blog, promo, fechas] = await Promise.allSettled([
     leerPortafolio(),
     getDocs(collection(db, 'blog')).then(s => s.docs.map(d => d.data())),
     getDoc(doc(db, 'sitio', 'promo')).then(s => (s.exists() ? s.data() : {})),
+    getDocs(collection(db, 'disponibilidad')).then(s => s.docs.flatMap(d => d.data().fechas || [])),
   ]);
-  ['datoPortafolio', 'datoBlog', 'datoPromo'].forEach(id => $(id).classList.remove('cargando'));
+  DATOS.forEach(id => $(id).classList.remove('cargando'));
 
   pintarPortafolio(portafolio);
   const borradores = blog.status === 'fulfilled' ? blog.value.filter(e => !e.publicado).length : 0;
@@ -85,6 +87,11 @@ export async function abrirInicio() {
   $('datoPromo').textContent = promo.status === 'fulfilled'
     ? (promo.value.activa ? `Activa: ${promo.value.titulo || 'sin título'}` : 'Apagada: no se ve en el sitio')
     : 'No se pudo cargar';
+  if (fechas.status === 'fulfilled') {
+    const hoy = new Date().toLocaleDateString('en-CA');
+    const proximas = fechas.value.filter(f => f >= hoy).length;
+    $('datoFechas').textContent = proximas ? `${plural(proximas, 'fecha apartada', 'fechas apartadas')} por venir` : 'Sin fechas apartadas';
+  } else $('datoFechas').textContent = 'No se pudo cargar';
 
   pintarPendientes(portafolio.status === 'fulfilled' ? portafolio.value : null, borradores);
 }

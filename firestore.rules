@@ -29,5 +29,12 @@ service cloud.firestore {
       allow read: if true;
       allow write: if esAdmin();
     }
+
+    // Fechas apartadas, un documento por mes (disponibilidad/2027-03 = { fechas: ['2027-03-14'] }).
+    // El formulario de contacto las lee para avisar si un día ya está ocupado. Solo son fechas, sin nombres.
+    match /disponibilidad/{mes} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
   }
 }

@@ -81,10 +81,35 @@
       <div class="campo campo--mitad">
         <label for="c-fecha">Fecha <span class="campo__opc">(si ya la tienes)</span></label>
         <input id="c-fecha" name="fecha" type="date">
+        <p class="campo__aviso" id="c-fecha-aviso" role="status"></p>
       </div>
       <div class="campo campo--mitad">
         <label for="c-ciudad">Ciudad <span class="campo__opc">(opcional)</span></label>
         <input id="c-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Huatabampo">
+      </div>
+      <div class="campo campo--mitad">
+        <label for="c-lugar">Lugar o salón <span class="campo__opc">(opcional)</span></label>
+        <input id="c-lugar" name="lugar" type="text">
+      </div>
+      <div class="campo campo--mitad">
+        <label for="c-horario">Horario <span class="campo__opc">(opcional)</span></label>
+        <input id="c-horario" name="horario" type="text" placeholder="5 pm a 11 pm">
+      </div>
+      <div class="campo campo--mitad">
+        <label for="c-invitados">Número de invitados <span class="campo__opc">(opcional)</span></label>
+        <input id="c-invitados" name="invitados" type="text" inputmode="numeric" placeholder="150">
+      </div>
+      <div class="campo campo--mitad">
+        <label for="c-origen">¿Cómo nos encontraste? <span class="campo__opc">(opcional)</span></label>
+        <select id="c-origen" name="origen">
+          <option value="">Elige una opción</option>
+          <option value="Los encontré en Instagram.">Instagram</option>
+          <option value="Los encontré en Facebook.">Facebook</option>
+          <option value="Los encontré en Google.">Google</option>
+          <option value="Me los recomendaron.">Me recomendaron</option>
+          <option value="Ya fui su cliente antes.">Ya fui cliente</option>
+          <option value="">Otro</option>
+        </select>
       </div>
       <fieldset class="campo">
         <legend>¿Cómo prefieres que te contactemos?</legend>
@@ -95,7 +120,7 @@
       </fieldset>
       <div class="campo">
         <label for="c-mensaje">Mensaje <span class="campo__opc">(opcional)</span></label>
-        <textarea id="c-mensaje" name="mensaje" rows="4" placeholder="Horario, número de invitados, lo que te gustaría"></textarea>
+        <textarea id="c-mensaje" name="mensaje" rows="4" placeholder="Lo que te gustaría: momentos importantes, estilo, dudas"></textarea>
       </div>
       <button class="btn ct__enviar" type="submit"><!-- @icono-wa --> Enviar por WhatsApp</button>
       <p class="ct__nota">No guardamos tus datos: el mensaje se envía desde tu WhatsApp.</p>

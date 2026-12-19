@@ -5,7 +5,7 @@
 .ct__cabeza .lead { color: var(--color-ink-2); }
 
 .ct__form { grid-column: 1 / 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-content: start; }
-.campo { grid-column: 1 / -1; display: grid; gap: var(--space-xs); min-width: 0; margin: 0; padding: 0; border: 0; }
+.campo { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--space-xs); min-width: 0; margin: 0; padding: 0; border: 0; }
 .campo--mitad { grid-column: auto; }
 .campo > label, .campo > legend { padding: 0; font-weight: 600; }
 .campo__opc { font-weight: 400; color: var(--color-muted); }
@@ -16,6 +16,8 @@
 .campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); }
 .campo [aria-invalid="true"] { border-color: var(--color-error); }
 .campo__error { font-size: var(--text-sm); font-weight: 600; color: var(--color-error); }
+.campo__aviso { padding: var(--space-xs) var(--space-sm); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); font-size: var(--text-sm); color: var(--color-ink-2); }
+.campo__aviso:empty { display: none; }
 .opciones { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
 .opcion { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); font-weight: 600; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
 .opcion:hover { background: var(--color-paper-2); }
