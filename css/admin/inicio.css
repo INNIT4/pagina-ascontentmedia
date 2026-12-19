@@ -14,7 +14,7 @@
 .seccion__cabeza { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .seccion__nombre { font-size: var(--a-texto-xl); font-weight: 600; letter-spacing: -0.015em; }
 .seccion__cabeza:hover .seccion__nombre { text-decoration: underline; }
-.seccion__cabeza:hover .icono-circulo { background: oklch(89% 0.06 190); }
+.seccion__cabeza:hover .icono-circulo { background: oklch(43% 0.095 188); }
 .seccion__dato { margin: 12px 0 14px; min-height: 1.5em; font-size: var(--a-texto-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .seccion__dato.cargando { width: 60%; min-height: 1.1em; }
 .seccion__acciones { display: grid; gap: 2px; }

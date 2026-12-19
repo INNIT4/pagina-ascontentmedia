@@ -1,8 +1,9 @@
 // Galerías de entrega: crear una galería con PIN y subirle las fotos originales a Backblaze (por api/galeria/*).
 // Firestore (galerias/<id>, solo admin) guarda título, PIN y cuántos archivos hay, para dárselos al cliente.
 import { db, auth } from '../firebase-config.js';
-import { collection, getDocs, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
-import { pedirTexto } from './dialogo.js';
+import { collection, getDocs, doc, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
+import { pedirTexto, confirmar } from './dialogo.js';
+import { mostrarArchivos } from './galeria-archivos.js';
 import { SITIO } from './mensajes.js';
 import { ICONOS } from './iconos.js';
 
@@ -87,15 +88,35 @@ function abrirDetalle(g) {
   $('galeriaTitulo').textContent = g.titulo;
   $('galeriaEnlace').value = enlaceDe(g);
   $('galeriaPin').value = g.pin;
-  $('galeriaTotal').textContent = `${g.total || 0} archivos subidos`;
   error.textContent = '';
   $('galeriaCola').replaceChildren();
+  cargarArchivos();
   lista.hidden = true;
   $('galeriasNueva').hidden = true;
   detalle.hidden = false;
 }
 
+// Muestra los archivos de la galería abierta y mantiene al día el total que se guarda en Firestore.
+function cargarArchivos() {
+  const g = actual;
+  return mostrarArchivos(g, api, async total => {
+    g.total = total;
+    try { await setDoc(doc(db, 'galerias', g.id), { total }, { merge: true }); } catch (e) { console.error(e); }
+  });
+}
+
 $('galeriaVolver').addEventListener('click', abrirGalerias);
+
+$('galeriaBorrar').addEventListener('click', async () => {
+  const g = actual;
+  if (!(await confirmar({ titulo: '¿Borrar la galería "' + g.titulo + '"?', texto: 'Se borran todas sus fotos y videos, y el enlace y el PIN dejan de servir. No se puede deshacer.', boton: 'Borrar galería' }))) return;
+  error.textContent = '';
+  try {
+    await api('borrar', { id: g.id, galeria: true });
+    await deleteDoc(doc(db, 'galerias', g.id));
+    abrirGalerias();
+  } catch (e) { error.textContent = 'No se pudo borrar: ' + e.message; }
+});
 
 const copiar = (boton, texto) => async () => {
   const antes = boton.textContent;
@@ -168,7 +189,6 @@ async function subirTodo(files) {
   const filas = new Map(validos.map(f => [f, filaCola(f)]));
   $('galeriaCola').append(...filas.values());
   error.textContent = '';
-  let subidos = 0;
   for (let i = 0; i < validos.length; i += POR_LLAMADA) {
     const lote = validos.slice(i, i + POR_LLAMADA);
     let respuesta;
@@ -195,7 +215,6 @@ async function subirTodo(files) {
           barra.style.width = '100%';
           estado.textContent = 'Listo';
           el.classList.add('listo');
-          subidos++;
         } catch (err) {
           console.error('Error al subir', f.name, err);
           estado.textContent = 'No se pudo subir. Revisa tu conexión e inténtalo otra vez.';
@@ -205,9 +224,7 @@ async function subirTodo(files) {
     };
     await Promise.all(Array.from({ length: Math.min(A_LA_VEZ, lote.length) }, trabajador));
   }
-  g.total = (g.total || 0) + subidos;
-  $('galeriaTotal').textContent = `${g.total} archivos subidos`;
-  try { await setDoc(doc(db, 'galerias', g.id), { total: g.total }, { merge: true }); } catch (e) { console.error(e); }
+  if (actual === g) await cargarArchivos(); // la lista y el total salen de lo que de verdad hay en Backblaze
 }
 
 const input = $('galeriaArchivo'), zona = $('galeriaZona');

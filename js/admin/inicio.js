@@ -64,17 +64,18 @@ function cargandoFilas(lista, n) {
 
 export async function abrirInicio() {
   $('inicioFecha').textContent = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
-  const DATOS = ['datoPortafolio', 'datoBlog', 'datoPromo', 'datoFechas', 'datoClientes'];
+  const DATOS = ['datoPortafolio', 'datoBlog', 'datoPromo', 'datoFechas', 'datoClientes', 'datoGalerias'];
   DATOS.forEach(id => { $(id).textContent = ''; $(id).classList.add('cargando'); });
   cargandoFilas($('inicioRecientes'), 4);
   cargandoFilas($('inicioPendientes'), 2);
 
-  const [portafolio, blog, promo, fechas, clientes] = await Promise.allSettled([
+  const [portafolio, blog, promo, fechas, clientes, galerias] = await Promise.allSettled([
     leerPortafolio(),
     getDocs(collection(db, 'blog')).then(s => s.docs.map(d => d.data())),
     getDoc(doc(db, 'sitio', 'promo')).then(s => (s.exists() ? s.data() : {})),
     getDocs(collection(db, 'disponibilidad')).then(s => s.docs.flatMap(d => d.data().fechas || [])),
     getDocs(collection(db, 'eventos')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
+    getDocs(collection(db, 'galerias')).then(s => s.size),
   ]);
   DATOS.forEach(id => $(id).classList.remove('cargando'));
 
@@ -99,6 +100,8 @@ export async function abrirInicio() {
   const hoyIso = new Date().toLocaleDateString('en-CA');
   const proximos = eventos ? eventos.filter(e => e.estado !== 'cancelado' && e.fecha && e.fecha >= hoyIso).sort((a, b) => a.fecha.localeCompare(b.fecha)) : [];
   $('datoClientes').textContent = eventos ? (proximos.length ? plural(proximos.length, 'evento próximo', 'eventos próximos') : 'Sin eventos próximos') : 'No se pudo cargar';
+
+  $('datoGalerias').textContent = galerias.status === 'fulfilled' ? (galerias.value ? plural(galerias.value, 'galería', 'galerías') : 'Aún no hay galerías') : 'No se pudo cargar';
 
   pintarPendientes(portafolio.status === 'fulfilled' ? portafolio.value : null, borradores, eventos, proximos);
 }

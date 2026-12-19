@@ -46,6 +46,8 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1p
   stroke-linecap: round; stroke-linejoin: round;
 }
 .ico--chico { width: 16px; height: 16px; }
+/* Íconos de dos tonos (Phosphor Icons, licencia MIT): relleno en vez de trazo */
+.ico--duo { fill: currentColor; stroke: none; }
 
 .icono-circulo {
   display: inline-grid; place-items: center; flex: none;
@@ -53,7 +55,10 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1p
   background: var(--color-accent-soft); color: var(--color-accent-soft-ink);
 }
 .icono-circulo--grande { width: 56px; height: 56px; }
+.icono-circulo:has(.ico--duo) { background: var(--color-accent); color: var(--color-accent-ink); }
 .icono-circulo--grande .ico { width: 24px; height: 24px; }
+.icono-circulo .ico--duo { width: 22px; height: 22px; }
+.icono-circulo--grande .ico--duo { width: 30px; height: 30px; }
 
 .arranque {
   display: grid; place-items: center; min-height: 100vh;
