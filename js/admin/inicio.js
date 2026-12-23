@@ -4,6 +4,7 @@ import { collection, getDocs, doc, getDoc } from 'https://www.gstatic.com/fireba
 import { leerPortafolio, fotoDe, miniatura } from './eventos.js';
 import { ICONOS } from './iconos.js';
 import { dinero, saldoDe } from './dinero.js';
+import { pendientesDeNegocio } from './pendientes.js';
 
 const $ = id => document.getElementById(id);
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -69,13 +70,15 @@ export async function abrirInicio() {
   cargandoFilas($('inicioRecientes'), 4);
   cargandoFilas($('inicioPendientes'), 2);
 
-  const [portafolio, blog, promo, fechas, clientes, galerias] = await Promise.allSettled([
+  const porId = c => getDocs(collection(db, c)).then(s => new Map(s.docs.map(d => [d.id, d.data()])));
+  const [portafolio, blog, promo, fechas, clientes, galerias, contratos, cotizaciones, cuestionarios] = await Promise.allSettled([
     leerPortafolio(),
     getDocs(collection(db, 'blog')).then(s => s.docs.map(d => d.data())),
     getDoc(doc(db, 'sitio', 'promo')).then(s => (s.exists() ? s.data() : {})),
     getDocs(collection(db, 'disponibilidad')).then(s => s.docs.flatMap(d => d.data().fechas || [])),
     getDocs(collection(db, 'eventos')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
-    getDocs(collection(db, 'galerias')).then(s => s.size),
+    getDocs(collection(db, 'galerias')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
+    porId('contratos'), porId('cotizaciones'), porId('cuestionarios'),
   ]);
   DATOS.forEach(id => $(id).classList.remove('cargando'));
 
@@ -101,9 +104,11 @@ export async function abrirInicio() {
   const proximos = eventos ? eventos.filter(e => e.estado !== 'cancelado' && e.fecha && e.fecha >= hoyIso).sort((a, b) => a.fecha.localeCompare(b.fecha)) : [];
   $('datoClientes').textContent = eventos ? (proximos.length ? plural(proximos.length, 'evento próximo', 'eventos próximos') : 'Sin eventos próximos') : 'No se pudo cargar';
 
-  $('datoGalerias').textContent = galerias.status === 'fulfilled' ? (galerias.value ? plural(galerias.value, 'galería', 'galerías') : 'Aún no hay galerías') : 'No se pudo cargar';
+  $('datoGalerias').textContent = galerias.status === 'fulfilled' ? (galerias.value.length ? plural(galerias.value.length, 'galería', 'galerías') : 'Aún no hay galerías') : 'No se pudo cargar';
 
-  pintarPendientes(portafolio.status === 'fulfilled' ? portafolio.value : null, borradores, eventos, proximos);
+  const ok = r => (r.status === 'fulfilled' ? r.value : null);
+  const negocio = pendientesDeNegocio({ eventos, contratos: ok(contratos), cotizaciones: ok(cotizaciones), cuestionarios: ok(cuestionarios), galerias: ok(galerias) });
+  pintarPendientes(ok(portafolio), borradores, eventos, proximos, negocio);
 }
 
 function pintarPortafolio(res) {
@@ -132,9 +137,9 @@ function pintarPortafolio(res) {
   })));
 }
 
-function pintarPendientes(servicios, borradores, eventos, proximos) {
+function pintarPendientes(servicios, borradores, eventos, proximos, negocio) {
   const lista = $('inicioPendientes');
-  const filas = [];
+  const filas = negocio.map(fila); // lo del negocio primero: es lo que espera respuesta de alguien
   if (eventos) {
     const conSaldo = eventos.filter(e => saldoDe(e) > 0);
     if (conSaldo.length) filas.push(fila({
