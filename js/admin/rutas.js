@@ -1,4 +1,4 @@
-// Qué panel se ve según la dirección: #/ (Inicio), #/portafolio, #/portafolio/<servicio>, #/blog, #/blog/nueva, #/promo, #/fechas, #/clientes, #/galerias.
+// Qué panel se ve según la dirección: #/ (Inicio), #/portafolio, #/portafolio/<servicio>, #/blog, #/blog/nueva, #/promo, #/fechas, #/clientes, #/galerias, #/minisesiones.
 // Al recargar la página se queda en la misma sección.
 import { EVENTOS } from './eventos.js';
 import { abrirInicio } from './inicio.js';
@@ -9,8 +9,9 @@ import { abrirPromo } from './promo.js';
 import { abrirFechas } from './fechas.js';
 import { abrirClientes } from './clientes.js';
 import { abrirGalerias } from './galerias.js';
+import { abrirMinisesiones } from './minisesiones.js';
 
-const TITULOS = { inicio: 'Panel', portafolio: 'Portafolio', blog: 'Blog', promo: 'Promo', fechas: 'Fechas', clientes: 'Clientes', galerias: 'Galerías' };
+const TITULOS = { inicio: 'Panel', portafolio: 'Portafolio', blog: 'Blog', promo: 'Promo', fechas: 'Fechas', clientes: 'Clientes', galerias: 'Galerías', minisesiones: 'Mini sesiones' };
 
 function mostrar(panel) {
   document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== `panel-${panel}`; });
@@ -40,6 +41,7 @@ async function ir() {
   if (nombre === 'promo') { mostrar('promo'); return abrirPromo(); }
   if (nombre === 'fechas') { mostrar('fechas'); return abrirFechas(); }
   if (nombre === 'galerias') { mostrar('galerias'); return abrirGalerias(); }
+  if (nombre === 'minisesiones') { mostrar('minisesiones'); return abrirMinisesiones(); }
   if (nombre === 'clientes') {
     mostrar('clientes');
     await abrirClientes();

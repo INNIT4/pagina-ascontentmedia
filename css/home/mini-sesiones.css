@@ -1,0 +1,18 @@
+/* Mini sesiones: jornadas con sus horarios para apartar. Usa los campos de contacto.css. */
+.ms__jornadas { display: grid; gap: var(--space-2xl, 48px); max-width: 760px; }
+.ms__jornada { display: grid; gap: var(--space-md); padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: var(--color-paper); }
+.ms__titulo { margin: 0; font-size: var(--text-xl, 1.5rem); }
+.ms__datos { margin: 0; color: var(--color-ink-2); }
+.ms__detalles { margin: 0; white-space: pre-wrap; }
+.ms__horas { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: 0; padding: 0; border: 0; }
+.ms__horas legend { padding: 0; margin-bottom: var(--space-sm); font-weight: 600; }
+.ms__hora { min-width: 7.5rem; min-height: 48px; padding: var(--space-xs) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: 0; background: var(--color-paper); color: var(--color-ink); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ms__hora:hover:not(:disabled) { border-color: var(--color-ink); }
+.ms__hora[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.ms__hora:disabled { color: var(--color-muted); text-decoration: line-through; cursor: not-allowed; background: var(--color-paper-2); }
+.ms__hora:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ms__form { display: grid; gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.ms__form[hidden], .ms__listo[hidden] { display: none; }
+.ms__listo { display: grid; gap: var(--space-sm); padding: var(--space-lg); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); }
+.ms__listo p { margin: 0; font-weight: 600; }
+@media (max-width: 40rem) { .ms__jornada { padding: var(--space-md); } .ms__hora { min-width: calc(50% - var(--space-sm)); } }

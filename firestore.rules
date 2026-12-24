@@ -110,5 +110,31 @@ service cloud.firestore {
         && (!('origen' in request.resource.data) || (request.resource.data.origen is string && request.resource.data.origen.size() <= 80))
         && (!('via' in request.resource.data) || (request.resource.data.via is string && request.resource.data.via.size() <= 80));
     }
+
+    // Mini sesiones: cada jornada (minisesiones/<id>) es pública y solo el admin la crea o cambia.
+    // Para apartar, el cliente crea en una sola escritura ocupados/<hora> (vacío, público) y reservas/<hora> (nombre y WhatsApp, solo admin).
+    // Si la hora ya está ocupada la escritura falla, así que dos personas no pueden apartar el mismo horario.
+    match /minisesiones/{j} {
+      allow read: if true;
+      allow write: if esAdmin();
+      function jornada() { return get(/databases/$(database)/documents/minisesiones/$(j)).data; }
+      match /ocupados/{h} {
+        allow read: if true;
+        allow delete: if esAdmin();
+        allow create: if jornada().abierta == true && h in jornada().horarios
+          && request.resource.data.keys().size() == 0
+          && existsAfter(/databases/$(database)/documents/minisesiones/$(j)/reservas/$(h));
+      }
+      match /reservas/{h} {
+        allow read, update, delete: if esAdmin();
+        allow create: if jornada().abierta == true && h in jornada().horarios
+          && existsAfter(/databases/$(database)/documents/minisesiones/$(j)/ocupados/$(h))
+          && request.resource.data.keys().hasOnly(['nombre', 'telefono', 'creada'])
+          && request.resource.data.keys().hasAll(['nombre', 'telefono', 'creada'])
+          && request.resource.data.nombre is string && request.resource.data.nombre.size() > 1 && request.resource.data.nombre.size() <= 80
+          && request.resource.data.telefono is string && request.resource.data.telefono.size() >= 10 && request.resource.data.telefono.size() <= 20
+          && request.resource.data.creada.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$');
+      }
+    }
   }
 }
