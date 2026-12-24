@@ -64,6 +64,14 @@
         <p class="campo__error" id="c-nombre-error" hidden>Escribe tu nombre.</p>
       </div>
       <div class="campo">
+        <label for="c-telefono">Tu WhatsApp <span class="campo__opc">(opcional, por si no nos llega tu mensaje)</span></label>
+        <input id="c-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="647 123 4567">
+      </div>
+      <div class="visually-hidden" aria-hidden="true">
+        <label for="c-web">No llenes este campo</label>
+        <input id="c-web" name="web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="campo">
         <label for="c-tipo">Tipo de evento o sesión</label>
         <select id="c-tipo" name="tipo" required>
           <option value="">Elige uno</option>
@@ -123,7 +131,7 @@
         <textarea id="c-mensaje" name="mensaje" rows="4" placeholder="Lo que te gustaría: momentos importantes, estilo, dudas"></textarea>
       </div>
       <button class="btn ct__enviar" type="submit"><!-- @icono-wa --> Enviar por WhatsApp</button>
-      <p class="ct__nota">No guardamos tus datos: el mensaje se envía desde tu WhatsApp.</p>
+      <p class="ct__nota">El mensaje se envía desde tu WhatsApp. Ana Sofía guarda una copia de estos datos solo para darle seguimiento a tu solicitud. Más en el <a class="link" href="/politica-privacidad">aviso de privacidad</a>.</p>
     </form>
 
     <aside class="ct__lado" aria-label="Otras formas de contacto">

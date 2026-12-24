@@ -90,5 +90,25 @@ service cloud.firestore {
         && request.resource.data.aceptada.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$')
       );
     }
+
+    // Solicitudes del formulario de contacto. Cualquiera puede crear una (sin leer ninguna); solo el admin las ve y las borra.
+    // Solo se aceptan estos campos, como texto y con largo limitado, para que nadie meta otra cosa.
+    match /solicitudes/{id} {
+      allow read, update, delete: if esAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['nombre', 'telefono', 'tipo', 'fecha', 'ciudad', 'lugar', 'horario', 'invitados', 'origen', 'via', 'mensaje', 'creada'])
+        && request.resource.data.keys().hasAll(['nombre', 'tipo', 'creada'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 80
+        && request.resource.data.tipo is string && request.resource.data.tipo.size() > 0 && request.resource.data.tipo.size() <= 80
+        && request.resource.data.creada.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$')
+        && (!('mensaje' in request.resource.data) || (request.resource.data.mensaje is string && request.resource.data.mensaje.size() <= 1000))
+        && (!('telefono' in request.resource.data) || (request.resource.data.telefono is string && request.resource.data.telefono.size() <= 80))
+        && (!('fecha' in request.resource.data) || (request.resource.data.fecha is string && request.resource.data.fecha.size() <= 80))
+        && (!('ciudad' in request.resource.data) || (request.resource.data.ciudad is string && request.resource.data.ciudad.size() <= 80))
+        && (!('lugar' in request.resource.data) || (request.resource.data.lugar is string && request.resource.data.lugar.size() <= 80))
+        && (!('horario' in request.resource.data) || (request.resource.data.horario is string && request.resource.data.horario.size() <= 80))
+        && (!('invitados' in request.resource.data) || (request.resource.data.invitados is string && request.resource.data.invitados.size() <= 80))
+        && (!('origen' in request.resource.data) || (request.resource.data.origen is string && request.resource.data.origen.size() <= 80))
+        && (!('via' in request.resource.data) || (request.resource.data.via is string && request.resource.data.via.size() <= 80));
+    }
   }
 }

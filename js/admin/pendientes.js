@@ -9,8 +9,9 @@ const nombres = lista => {
 const dias = f => Math.round((new Date(f + 'T12:00:00Z') - new Date(hoySonora() + 'T12:00:00Z')) / 864e5);
 
 // eventos: [{id, ...}]; contratos, cotizaciones, cuestionarios: Map id → datos; galerias: [{id, titulo, expira}]
-export function pendientesDeNegocio({ eventos, contratos, cotizaciones, cuestionarios, galerias }) {
+export function pendientesDeNegocio({ eventos, contratos, cotizaciones, cuestionarios, galerias, solicitudes }) {
   const filas = [];
+  if (solicitudes?.length) filas.push({ href: '#/clientes', titulo: 'Solicitudes nuevas del formulario', detalle: `Conviértelas en evento o descártalas: ${nombres(solicitudes.map(s => ({ cliente: s.nombre })))}.`, cifra: solicitudes.length });
   const hoy = hoySonora();
   const activos = (eventos || []).filter(e => e.estado !== 'cancelado' && (!e.fecha || e.fecha >= hoy));
 

@@ -71,7 +71,7 @@ export async function abrirInicio() {
   cargandoFilas($('inicioPendientes'), 2);
 
   const porId = c => getDocs(collection(db, c)).then(s => new Map(s.docs.map(d => [d.id, d.data()])));
-  const [portafolio, blog, promo, fechas, clientes, galerias, contratos, cotizaciones, cuestionarios] = await Promise.allSettled([
+  const [portafolio, blog, promo, fechas, clientes, galerias, contratos, cotizaciones, cuestionarios, solicitudes] = await Promise.allSettled([
     leerPortafolio(),
     getDocs(collection(db, 'blog')).then(s => s.docs.map(d => d.data())),
     getDoc(doc(db, 'sitio', 'promo')).then(s => (s.exists() ? s.data() : {})),
@@ -79,6 +79,7 @@ export async function abrirInicio() {
     getDocs(collection(db, 'eventos')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
     getDocs(collection(db, 'galerias')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
     porId('contratos'), porId('cotizaciones'), porId('cuestionarios'),
+    getDocs(collection(db, 'solicitudes')).then(s => s.docs.map(d => d.data())),
   ]);
   DATOS.forEach(id => $(id).classList.remove('cargando'));
 
@@ -107,7 +108,7 @@ export async function abrirInicio() {
   $('datoGalerias').textContent = galerias.status === 'fulfilled' ? (galerias.value.length ? plural(galerias.value.length, 'galería', 'galerías') : 'Aún no hay galerías') : 'No se pudo cargar';
 
   const ok = r => (r.status === 'fulfilled' ? r.value : null);
-  const negocio = pendientesDeNegocio({ eventos, contratos: ok(contratos), cotizaciones: ok(cotizaciones), cuestionarios: ok(cuestionarios), galerias: ok(galerias) });
+  const negocio = pendientesDeNegocio({ eventos, contratos: ok(contratos), cotizaciones: ok(cotizaciones), cuestionarios: ok(cuestionarios), galerias: ok(galerias), solicitudes: ok(solicitudes) });
   pintarPendientes(ok(portafolio), borradores, eventos, proximos, negocio);
 }
 

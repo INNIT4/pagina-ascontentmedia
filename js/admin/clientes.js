@@ -10,6 +10,7 @@ import { dinero, saldoDe } from './dinero.js';
 import { ESTADOS, pintarTablero } from './clientes-tablero.js';
 import { pintarContrato, iniciarPlantilla } from './contrato.js';
 import { pintarCotizacion } from './cotizacion.js';
+import { pintarSolicitudes, borrarSolicitud, notasDe } from './solicitudes.js';
 import { MENSAJES, SITIO, fechaLarga, urlWhatsApp, numeroWhatsApp } from './mensajes.js';
 import { TIPOS, preguntasDe, CAMPOS_FACTURA } from '../cuestionario-preguntas.js';
 
@@ -26,6 +27,7 @@ let vista = 'lista'; // 'lista' (próximos y anteriores) o 'etapas' (columnas)
 let eventos = [];
 let editando = null; // el evento que se edita; null si es nuevo
 let idNuevo = '';    // id del evento nuevo (largo, no se adivina: es el del enlace del cuestionario)
+let deSolicitud = null; // id de la solicitud del formulario con la que se está creando el evento
 
 TIPOS.forEach(t => c.tipo.add(new Option(t, t)));
 
@@ -38,7 +40,9 @@ export async function abrirClientes() {
   form.hidden = true;
   lista.hidden = false;
   $('contratoPlantilla').hidden = false;
+  $('clientesSolicitudes').hidden = false;
   $('clientesNuevo').hidden = false;
+  pintarSolicitudes($('clientesSolicitudes'), desdeSolicitud);
   contador.textContent = 'Cargando…';
   lista.replaceChildren();
   try {
@@ -106,6 +110,7 @@ function fila(e) {
 /* ---------- Formulario ---------- */
 function abrirForm(e = null) {
   editando = e;
+  deSolicitud = null;
   idNuevo = e ? '' : nuevoId();
   $('clientesFormTitulo').textContent = e ? 'Evento de ' + (e.cliente || 'cliente') : 'Nuevo evento';
   c.cliente.value = e?.cliente || '';
@@ -132,9 +137,24 @@ function abrirForm(e = null) {
   if (e) { pintarCuestionario(e); pintarContrato(e); pintarCotizacion(e, aplicarCotizacion); }
   lista.hidden = true;
   $('contratoPlantilla').hidden = true;
+  $('clientesSolicitudes').hidden = true;
   $('clientesNuevo').hidden = true;
   form.hidden = false;
   c.cliente.focus();
+}
+
+// Evento nuevo con los datos de una solicitud del formulario; al guardarlo, la solicitud se borra
+function desdeSolicitud(s) {
+  abrirForm();
+  deSolicitud = s.id;
+  c.cliente.value = s.nombre || '';
+  c.telefono.value = s.telefono || '';
+  if (TIPOS.includes(s.tipo)) c.tipo.value = s.tipo;
+  c.fecha.value = /^\d{4}-\d{2}-\d{2}$/.test(s.fecha || '') ? s.fecha : '';
+  c.lugar.value = s.lugar || '';
+  c.horario.value = s.horario || '';
+  c.notas.value = notasDe(s);
+  pintarMensajes();
 }
 
 // Lo que hay escrito en el formulario ahora mismo
@@ -258,6 +278,7 @@ form.addEventListener('submit', async ev => {
     if (editando) await setDoc(doc(db, 'cuestionarios', id), { tipo: e.tipo, nombre: e.cliente.split(/\s+/)[0] }, { merge: true });
     else await setDoc(doc(db, 'cuestionarios', id), { tipo: e.tipo, nombre: e.cliente.split(/\s+/)[0], creado: new Date().toISOString() });
     await sincronizarFecha(fechaApartada(e), fechaApartada(editando), id);
+    if (deSolicitud) await borrarSolicitud(deSolicitud).catch(err => console.error('No se pudo borrar la solicitud:', err));
     abrirClientes();
   } catch (err) {
     console.error('Error al guardar el evento:', err);

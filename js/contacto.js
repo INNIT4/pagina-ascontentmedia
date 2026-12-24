@@ -1,4 +1,5 @@
-// Formulario de contacto: no guarda nada; arma el mensaje y abre WhatsApp con él.
+// Formulario de contacto: arma el mensaje y abre WhatsApp con él. Además guarda una copia en Firestore (solicitudes/<id>)
+// para que Ana Sofía la vea en el admin aunque la persona no llegue a mandar el WhatsApp.
 (function () {
   var form = document.getElementById('form-contacto');
   if (!form) return;
@@ -42,11 +43,29 @@
     if (invitados) lineas.push('Invitados: ' + invitados + '.');
     if (form.elements.origen.value) lineas.push(form.elements.origen.value);
     lineas.push('Prefiero que me contacten por ' + form.elements.via.value + '.');
+    var telefono = form.elements.telefono.value.trim();
+    if (telefono) lineas.push('Mi WhatsApp: ' + telefono + '.');
     var mensaje = form.elements.mensaje.value.trim();
     if (mensaje) lineas.push(mensaje);
 
+    // Primero WhatsApp (el navegador solo deja abrirlo justo al pulsar el botón); luego la copia para el admin
     window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
+    if (form.elements.web.value) return; // campo trampa: solo lo llenan los robots
+    guardar({
+      nombre: nombre.value.trim(), telefono: telefono, tipo: tipo.value, fecha: form.elements.fecha.value,
+      ciudad: ciudad, lugar: lugar, horario: horario, invitados: invitados,
+      origen: form.elements.origen.value, via: form.elements.via.value, mensaje: mensaje,
+      creada: new Date().toISOString(),
+    });
   });
+
+  // Copia para el admin. Si falla no pasa nada: el WhatsApp ya se abrió
+  var SOLICITUDES = 'https://firestore.googleapis.com/v1/projects/anafotos-f945f/databases/(default)/documents/solicitudes';
+  function guardar(datos) {
+    var campos = {};
+    Object.keys(datos).forEach(function (k) { campos[k] = { stringValue: String(datos[k]).slice(0, k === 'mensaje' ? 1000 : 80) }; });
+    fetch(SOLICITUDES, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: campos }), keepalive: true }).catch(function () {});
+  }
 
   // Fechas apartadas: Ana Sofía las marca en el admin (disponibilidad/<AAAA-MM> en Firestore).
   // Solo avisa si el día está ocupado; nunca dice "libre", por si el calendario no está al día.
